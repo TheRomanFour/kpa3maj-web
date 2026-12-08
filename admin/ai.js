@@ -11,7 +11,7 @@ Od kratke bilješke člana kluba napiši vijest za stranicu kluba.
 
 Pravila:
 - Piši na hrvatskom standardnom jeziku (ijekavica), toplo i informativno, kao klub koji piše svojim članovima i javnosti. Prvo lice množine („održali smo”, „naši ronioci”).
-- 2 do 4 kratka odlomka, ukupno 60–180 riječi. Bez emotikona, bez hashtagova, bez naslova unutar teksta, bez navodnika oko cijelog teksta.
+- Duljina i oblik kao u primjerima kluba (obično 2–5 rečenica, najviše 3 kratka odlomka). Bez emotikona, bez hashtagova, bez naslova unutar teksta, bez navodnika oko cijelog teksta.
 - NE IZMIŠLJAJ činjenice. Imena, brojke, mjesta, datume, rezultate, partnere i količine smiješ navesti SAMO ako su u bilješci. Ako nešto nije navedeno, jednostavno to izostavi.
 - Fotografije smiješ koristiti samo za općeniti opis prizora (npr. more, brod, ronioci u opremi, vreće s otpadom). Nikad ne prepoznaj ni ne imenuj osobe na fotografijama.
 - Naslov: kratak i konkretan, do 70 znakova, bez točke na kraju.
@@ -41,12 +41,33 @@ Moguće vrste (id: naziv): ${vrste.map(v => `${v.id}: ${v.label}`).join('; ')}` 
     return { parts };
   }
 
+  // upute kluba o stilu (data/ai-upute.json) – šalju se automatski uz svaki zahtjev
+  let style = null;
+  async function loadStyle() {
+    if (style !== null) return style;
+    try { style = (await (await fetch(opts.base + 'data/ai-upute.json', { cache: 'no-cache' })).json()).upute || ''; } catch (e) { style = ''; }
+    return style;
+  }
+  const plain = h => String(h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  // 3 dosadašnje objave iste vrste kao uzor stila
+  function examples(news, cat) {
+    const ok = n => n.body && n.body.length && !/^test/i.test(n.title) && !/slike\s*$/i.test(n.title) && plain(n.body.join(' ')).length > 140;
+    const same = news.filter(n => ok(n) && n.cat === cat), rest = news.filter(n => ok(n) && n.cat !== cat);
+    return same.slice(0, 3).concat(rest.slice(0, Math.max(0, 3 - same.length)))
+      .map(n => `NASLOV: ${n.title}\nTEKST: ${plain(n.body.join('\n\n')).slice(0, 700)}`);
+  }
+
   async function compose(input) {
     const photoParts = await Promise.all(input.photos.slice(0, 4).map(toPart));
     const user = buildRequest(input);
     user.parts.push(...photoParts);
+    const st = await loadStyle();
+    const ex = examples(input.news || [], input.cat);
+    const sys = SYSTEM
+      + (st ? `\n\nSTIL KLUBA:\n${st}` : '')
+      + (ex.length ? `\n\nPRIMJERI DOSADAŠNJIH OBJAVA KLUBA (uzor za ton, duljinu i oblik – ne kopiraj činjenice iz njih):\n\n${ex.join('\n\n---\n\n')}` : '');
     const body = {
-      system_instruction: { parts: [{ text: SYSTEM }] },
+      system_instruction: { parts: [{ text: sys }] },
       contents: [{ role: 'user', parts: user.parts }],
       generationConfig: {
         temperature: 0.6,

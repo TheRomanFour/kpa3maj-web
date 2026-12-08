@@ -41,6 +41,7 @@ U formi za vijest napiši par riječi (tko, što, gdje), dodaj fotografije i kli
 - Besplatni ključ: https://aistudio.google.com/apikey → Create API key.
 - **GitHub / demo:** ključ se upisuje u adminu i sprema samo u preglednik tog urednika.
 - **Plus Hosting:** ključ se jednom upiše u adminu i sprema na server (`api/config.local.php`), pa ga urednici ne trebaju. Zahtjevi idu preko `api/ai.php`.
+- Upute o stilu kluba šalju se automatski uz svaki zahtjev (urednik ih ne vidi): `data/ai-upute.json`. Uz njih idu i 3 dosadašnje objave iste vrste kao uzor stila.
 - Model i rezervni model su u `data/admin.json` (`ai.model`, `ai.rezerva`); ako je glavni preopterećen ili je dnevna kvota potrošena, koristi se rezervni.
 
 ## Stanje mora i temperatura ispred kluba

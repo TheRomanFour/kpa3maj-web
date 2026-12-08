@@ -285,7 +285,7 @@
   function getAI() {
     if (ai) return ai;
     ai = KPAAI({
-      model: aiCfg.model, fallback: aiCfg.rezerva, getKey: aiKey,
+      model: aiCfg.model, fallback: aiCfg.rezerva, getKey: aiKey, base: '../',
       viaServer: mode === 'server' ? async (model, body) => {
         const r = await fetch(API + 'ai.php', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-CSRF': csrf }, body: JSON.stringify({ action: 'generate', model, body }) });
         const j = await r.json().catch(() => ({}));
@@ -323,7 +323,8 @@
       const date = parseHR(form.date.value) || today();
       const res = await getAI().compose({
         note, date: toHR(date), title: form.title.value.trim(),
-        vrste, photos: photos.filter(p => p.url).map(p => p.url), dive: readDive()
+        vrste, photos: photos.filter(p => p.url).map(p => p.url), dive: readDive(),
+        cat: form.cat.value, news
       });
       aiUndo = { title: form.title.value, body: form.body.value, cat: form.cat.value };
       if (res.title) form.title.value = res.title;

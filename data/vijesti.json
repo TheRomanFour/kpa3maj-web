@@ -3786,6 +3786,38 @@
   "cat": "eko"
  },
  {
+  "id": "2019-06-03-eko-akcija-slike-2",
+  "date": "2019-06-03",
+  "dateLabel": "03.06.2019.",
+  "title": "EKO Akcija slike",
+  "body": [
+   "Evo par slika sa ekološke akcije u Njivice."
+  ],
+  "images": [
+   [
+    "images/2019/eko2019njivice_01",
+    1280,
+    622
+   ],
+   [
+    "images/2019/eko2019njivice_02",
+    1280,
+    622
+   ],
+   [
+    "images/2019/eko2019njivice_03",
+    1280,
+    622
+   ],
+   [
+    "images/2019/eko2019njivice_04",
+    1280,
+    622
+   ]
+  ],
+  "cat": "eko"
+ },
+ {
   "id": "2019-05-29-eko-akcija",
   "date": "2019-05-29",
   "dateLabel": "29.05.2019.",
@@ -5339,6 +5371,43 @@
   "cat": "eko"
  },
  {
+  "id": "2017-06-19-eko-akcija-slike-2",
+  "date": "2017-06-19",
+  "dateLabel": "19.06.2017.",
+  "title": "EKO Akcija slike",
+  "body": [
+   "Evo par slika sa ekološke akcije na Biviu."
+  ],
+  "images": [
+   [
+    "images/2017/eko2017bivio_01",
+    960,
+    720
+   ],
+   [
+    "images/2017/eko2017bivio_02",
+    960,
+    720
+   ],
+   [
+    "images/2017/eko2017bivio_03",
+    800,
+    450
+   ],
+   [
+    "images/2017/eko2017bivio_05",
+    800,
+    450
+   ],
+   [
+    "images/2017/eko2017bivio_07",
+    800,
+    450
+   ]
+  ],
+  "cat": "eko"
+ },
+ {
   "id": "2017-06-16-eko-akcija-slike",
   "date": "2017-06-16",
   "dateLabel": "16.06.2017.",
@@ -5367,6 +5436,17 @@
   "title": "EKO Akcija",
   "body": [
    "U subotu 17.06. odrzava se Eko akcija Morski Prasac. Ovaj put na novoj lokaciji Bivio Cafe Bar Empeduja, okupljanje je u 9:00 ispred prostorija kluba, ako ima zainteresiranih neka se jave Vekiu"
+  ],
+  "images": [],
+  "cat": "eko"
+ },
+ {
+  "id": "2017-06-14-eko-akcija-2",
+  "date": "2017-06-14",
+  "dateLabel": "14.06.2017.",
+  "title": "EKO Akcija",
+  "body": [
+   "U nedjelju 18.6.2017.godine KPA ADRIA Kraljevica u suradnji sa TZ Grada Kraljevice i Gradom Kraljevica organizira eko akciju čišćenja podmorja u luci Kraljevica. Svi zainteresirani neka se jave voditelju ekološke sekcije, Veki-u"
   ],
   "images": [],
   "cat": "eko"
@@ -5475,6 +5555,18 @@
   "body": [
    "Pozivamo sve članove na eko akciju čišćenja podmorja Bakra! Tradicionalna akcija čišćenja podmorja biti će provedena ove godine u subotu, 03. lipnja 2017. godine. Svi zainteresirani neka se jave voditelju ekološke sekcije",
    "<a href=\"docs/eko2017bakar.docx\">Detalji Eko Akcije</a>"
+  ],
+  "images": [],
+  "cat": "eko"
+ },
+ {
+  "id": "2017-05-18-eko-akcija-2",
+  "date": "2017-05-18",
+  "dateLabel": "18.05.2017",
+  "title": "Eko Akcija",
+  "body": [
+   "Pozivamo sve članove na eko akciju čišćenja podmorja riječke luke, RiMar 2017! Čisti se područje od Gata Karoline Riječke, do Rive Boduli i područje uz Boonker na Istarskom pristaništu. Svi zainteresirani neka se jave voditelju ekološke sekcije",
+   "<a href=\"docs/eko2017luka.docx\">Detalji Eko Akcije</a>"
   ],
   "images": [],
   "cat": "eko"
@@ -6086,6 +6178,38 @@
     "images/2016/R1_07",
     1600,
     900
+   ]
+  ],
+  "cat": "tecaj"
+ },
+ {
+  "id": "2016-07-05-tecaj-r1-2",
+  "date": "2016-07-05",
+  "dateLabel": "05.07.2016.",
+  "title": "Tečaj R1",
+  "body": [
+   "Evo par slika sa tečaja R1, koji je još uvijek u tijeku"
+  ],
+  "images": [
+   [
+    "images/2016/R1_01",
+    1280,
+    720
+   ],
+   [
+    "images/2016/R1_02",
+    1280,
+    720
+   ],
+   [
+    "images/2016/R1_03",
+    1280,
+    720
+   ],
+   [
+    "images/2016/R1_04",
+    800,
+    450
    ]
   ],
   "cat": "tecaj"
@@ -7833,6 +7957,32 @@
   "cat": "klub"
  },
  {
+  "id": "2012-04-16-remont-broda-2012",
+  "date": "2012-04-16",
+  "dateLabel": "16.04.2012",
+  "title": "Remont broda 2012",
+  "body": [
+   "Nikola je napravio spisak radova i okvirno postavio ljude koji bi mogli odraditi iste (to su prjedlozi,ako se netko dobrovoljno javlja za neki posao biti ce veselo prihvaćen)",
+   "Remont broda počinje čim se brod izvadi iz mora (kroz sljedećih par dana) te bi radovi trebali završiti najkasnije do 05.05.2012 kada se kreće na prstenovanje supova.",
+   "Zamolio bi sve člacnove koji imaju volje i slobodnog vremena da se odazovu na radne akcije kako bi se potrebni radovi u što kraćem roku napravili",
+   "<a href=\"docs/Remont2012.docx\">Popis radova za remont</a>"
+  ],
+  "images": [],
+  "cat": "klub"
+ },
+ {
+  "id": "2012-03-27-skupstina-2012",
+  "date": "2012-03-27",
+  "dateLabel": "27.03.2012",
+  "title": "Skupština 2012",
+  "body": [
+   "U subotu 31.03.2012 održati će se 15. Redovna skupština kluba. Na službenom dijelu skupštine iznjeti će se izvještaji o radu kluba po sekcijama te planovi za 2012 godinu. Nakon službenog dijela, uslijediti ce tradicionalna zakuska i tombola te zabava uz bend i delicije sa roštilja, koja će potrajati sve do ranih jutarnjih sati.",
+   "<a href=\"docs/Poziv za skupstinu.doc\">Službena pozivnica</a>"
+  ],
+  "images": [],
+  "cat": "klub"
+ },
+ {
   "id": "2012-01-05-cestit-bozic-i-sretna-nova-godina-svim-sadasnjim-i",
   "date": "2012-01-05",
   "dateLabel": "05.01.2012",
@@ -8076,7 +8226,7 @@
   "title": "Aeromiting 2011",
   "body": [
    "I ove godine KPA 3. Maj je sudjelovao na Aeromitingu kao osiguranje u slučaju pada avio ili padobranca, evo i par slika...",
-   "Sljedaće fotografije napravio je Leo Lović i možete ih naći i na ovoj internet stranici <a href=\"http://www.leolovic.com\" target=\"_blank\" rel=\"noopener\"> www.leolovic.com</a>"
+   "Sljedeće fotografije napravio je Leo Lović."
   ],
   "images": [
    [
@@ -8242,6 +8392,17 @@
   "title": "EKO Akcija",
   "body": [
    "U petak 03.06.2011 održava se Eko Akcija u Kraljevici svi članovi koji žele prisustovati moraju se javiti Vedranu Ljubetiću. Sve dodatne informacija možete naći ovdje..."
+  ],
+  "images": [],
+  "cat": "eko"
+ },
+ {
+  "id": "2011-05-31-eko-akcija-2",
+  "date": "2011-05-31",
+  "dateLabel": "31.05.2011.",
+  "title": "EKO Akcija",
+  "body": [
+   "U subotu 11.06.2011 održava se Eko Akcija u Kostreni svi članovi koji žele prisustovati moraju se javiti Vedranu Ljubetiću do 06.06.2011. Sve dodatne informacija možete naći <a href=\"docs/Program i poziv 2011.doc\">ovdje...</a>"
   ],
   "images": [],
   "cat": "eko"
@@ -8434,6 +8595,17 @@
   "cat": "eko"
  },
  {
+  "id": "2011-05-08-eko-akcija-2",
+  "date": "2011-05-08",
+  "dateLabel": "08.05.2011.",
+  "title": "EKO Akcija",
+  "body": [
+   "U subotu 11.06.2011 održava se Eko Akcija Mrežnica 2011 svi članovi koji žele prisustovati moraju se javiti Vedranu Ljubetiću. Sve dodatne informacija možete naći <a href=\"docs/Poziv eko akcija Mreznica 2011.pdf\">ovdje...</a>"
+  ],
+  "images": [],
+  "cat": "eko"
+ },
+ {
   "id": "2011-05-05-19-otvoreno-pojedinacno-drzavno-prvenstvo-republik",
   "date": "2011-05-05",
   "dateLabel": "05.05.2011.",
@@ -8502,6 +8674,23 @@
    [
     "images/kompresorska3",
     800,
+    600
+   ]
+  ],
+  "cat": "klub"
+ },
+ {
+  "id": "2011-03-15-skupstina-2011",
+  "date": "2011-03-15",
+  "dateLabel": "15.03.2011.",
+  "title": "Skupština 2011",
+  "body": [
+   "U subotu 12.03.2011. u klubu je održana 14. Redovna skupština kluba, na kojoj je obilježena 40 godišnjica kluba. Uz veliki broj gostiju i prijatelja, Skupštini je prisustvovalo stotinjak članova kluba. Prije službenog dijela Skupštine predsjedavajući je iznio kratku povijest kluba, a u nastavku su slijedili izvještaji o radu kluba po sekcijama te planovi za 2011. godinu. Nakon službenog dijela, uslijedila je tradicionalna zakuska i tombola te zabava uz bend i delicije sa roštilja, koja je u dobrom raspoloženju potrajala sve do ranih jutarnjih sati. Hvala svima koji su pomogli u dobroj organizaciji Skupštine, a posebno hvala: Speleološkoj udruzi Estavela, Wakeboard centeru Cable Krk, Kiropraktici D. Jelušić i instruktoru I. Glavičiću."
+  ],
+  "images": [
+   [
+    "images/Skupstina2011stol",
+    450,
     600
    ]
   ],
@@ -9121,7 +9310,6 @@
   "body": [
    "Hrvatski ronilački savez kao organizator i P.I.K. 'Mornar'kao domaćin organiziraju Otvoreno Prvenstvo Republike Hrvatske u podvodnoj fotografiji Vis, 01.-03. svibnja 2009.",
    "Propozicije natjecanja možete vidjeti <a href=\"docs/168.09 Propozicije za DPPF, 2009. VIS.doc\">ovdje...</a>",
-   "Službenu stranicu natjecanja možete pogledati <a href=\"http://www.fotografija2009.pik-mornar.hr/\" target=\"_blank\" rel=\"noopener\">ovdje...</a>",
    "Za sva dodatna pitanja i informacije javiti se Kristijanu Viteziću ili kontakt osobama.",
    "<em><strong>Ekološka akcija</strong></em>",
    "09.05.SUBOTA - EKO AKCIJA GLAVOTOK (OTOK KRK) - ORGANIZATOR CONECT DIVING i TZ GRADA KRKA.",
@@ -9228,6 +9416,17 @@
   "cat": "tecaj"
  },
  {
+  "id": "2009-02-09-sastanak-u-vezi-svjetskog-kupa-u-po-fuzine-2009",
+  "date": "2009-02-09",
+  "dateLabel": "09.02.2009.",
+  "title": "Sastanak u vezi svjetskog kupa u PO - Fužine 2009.",
+  "body": [
+   "Dana 09.02.2009. u 19 sati u prostorijama kluba održati će se sastanak u vezi svjetskog kupa u podvodnoj orijentaciji koji organizira naš klub. Organizacija nam je ponovno povjerena nakon što smo pohvaljeni za izvanrednu organizaciju svjetskog kupa na jezeru Lepenice u Fužinama 2007. godine. Molimo članove da se odazovu u što većem broju."
+  ],
+  "images": [],
+  "cat": "natjecanje"
+ },
+ {
   "id": "2008-11-03-tecaj-za-trenere-ronjenja",
   "date": "2008-11-03",
   "dateLabel": "03.11.2008.",
@@ -9240,6 +9439,50 @@
   ],
   "images": [],
   "cat": "tecaj"
+ },
+ {
+  "id": "2008-10-14-otvoreno-prvenstvo-hrvatske-u-podvodnoj-fotografij",
+  "date": "2008-10-14",
+  "dateLabel": "14.10.2008.",
+  "title": "Otvoreno prvenstvo Hrvatske u podvodnoj fotografiji Selce 2008",
+  "body": [
+   "Na natjecanju su nastupila ukupno 4 člana našeg kluba:",
+   "1. Đordano Bucci - kao fotograf",
+   "2. Kristijan Vitezić - kao fotograf",
+   "3. Nikša Moretti - kao model",
+   "4. Darko Blažević - kao model",
+   "Kristijan Vitezić osvojio je <strong>2. mjesto</strong> u prvenstvu Hrvatske u kategoriji kompaktni aparati, dok smo ekipno zauzeli <strong>3.mjesto</strong> u kategoriji kompaktni aparati.",
+   "Bilten natjecanja možete vidjeti <a href=\"docs/PF_Selce_2008.pdf\">ovdje...</a> A ovo su neke od predanih slika naših fotografa:",
+   "A ovo su neke od predanih slika naših fotografa:"
+  ],
+  "images": [
+   [
+    "images/7a1",
+    1152,
+    1536
+   ],
+   [
+    "images/8a1",
+    1024,
+    768
+   ],
+   [
+    "images/8m3",
+    1024,
+    768
+   ],
+   [
+    "images/7r1",
+    1536,
+    1152
+   ],
+   [
+    "images/8m1",
+    1024,
+    768
+   ]
+  ],
+  "cat": "foto"
  },
  {
   "id": "2008-09-23-otvoreno-prvenstvo-hrvatske-u-podvodnoj-fotografij",
@@ -9441,11 +9684,12 @@
   "id": "2008-05-05-ekoloska-akcija-rovinj-sluzbeni-poziv",
   "date": "2008-05-05",
   "dateLabel": "05.05.2008.",
-  "title": "Ekološka akcija Rovinj - službeni poziv. →",
+  "title": "Ekološka akcija Rovinj",
   "body": [
    "Svi članovi zainteresirani za odlazak na akciju neka se jave voditelju ekološke sekcije Vedranu Ljubetiću (mob. 09X XXX XXXX) najkasnije do 15.05.2008.",
    "<strong>EKOLOŠKA AKCIJA čišćenja podmorja u Puntu-otok Krk.</strong>",
-   "u subotu 10.05.2008. u 10:00h je Okupljanje učesnika u centru Punta. Svi zainteresirani članovi kluba neka dođu ispred kluba u subotu u 8:15h ili neka se jave Vedranu Ljubetiću radi dogovora."
+   "u subotu 10.05.2008. u 10:00h je Okupljanje učesnika u centru Punta. Svi zainteresirani članovi kluba neka dođu ispred kluba u subotu u 8:15h ili neka se jave Vedranu Ljubetiću radi dogovora.",
+   "<a href=\"docs/Eko_akcija_Rovinj.doc\">Službeni poziv</a>"
   ],
   "images": [],
   "cat": "eko"
@@ -9565,30 +9809,108 @@
   "id": "2008-02-13-tecaj-za-instruktore-ronjenja-07-03-16-03-2008",
   "date": "2008-02-13",
   "dateLabel": "13.02.2008.",
-  "title": "- TEČAJ ZA INSTRUKTORE RONJENJA 07.03. - 16.03.2008.",
+  "title": "Tečaj za instruktore ronjenja 07.03. – 16.03.2008.",
   "body": [
    "<strong>- Pozivamo sve članove da dođu pomoći urediti klubsku predavaonu. </strong>Predavaonu moramo urediti do 01.03.2008 zbog organizaranja tečaja za instruktore. Nalazimo se u klubu svaki radni dan poslije 16i30h. Uz malo rada i druženje vjerujemo da ćemo sve završiti prije zacrtanog roka. Sve informacije možete dobiti kod Nikole Kestena i Marina Perana.",
    "Uz Hrvatsku olimpijsku akademiju i Hrvatski ronilački savez sudjelujemo u organizaciji tečaja za instruktore ronjenja. Tečaj će se održati u prostorijama Kluba podvodnih aktivnosti \"3.MAJ\". Sve detalje i informacije o tečaju možete vidjeti <a href=\"docs/RASPIS - INSTRUKTORI RONJENJA.doc\">ovdje</a> ili kontaktirati Marina Perana.",
-   "<strong>- Dana 07.02.2008 </strong>uspješno je provedena akcija spremanja klubskog spremišta - kontejnera. Zahvaljujemo svima koji su sudjelovali i molimo sve članove da se i na sljedeću akciju odazovu u što većem broju.",
-   "<em>21.01.2008.</em>",
-   "U srijedu 23.01.2008 biti će klupsko druženje u sklopu kojeg ćemo stvari iz klupskog kontejnera prebaciti u kompresorsku. Druženje će početi u 17h.",
-   "<em>09.01.2008.</em>",
-   "Proteklog vikenda, 15.12.2007. članovi kluba sudjelovali su na Otvorenom prvenstvu Slovenije u plivanju perajama i brzinskom ronjenju. Kao i uvijek, često smo se penjali na postolja svih visina. Iako su nas dočekale niske temperature i snijeg, nije bilo ničeg što bi spustilo motivaciju za medaljama. Najmlađa i najtrofejnija bila je Ivona Margetić: - 1. na 50 PP kat. mlađe juniorke, 3. juniorke; - 1. na 100 PP, 3. apsolutno; - 2. mlađa juniorka, 2. apsolutno na 800 PP - 1. mlađa juniorka, 4. apsolutno 50 AP Vanja Doboviček osvojio je: - 2. mjesto na 200m PP i - 3. mjesto na 400m PP Sudjelovala je i naša najnovija članica Wendy Herceg (1991) koja je očekivano ispunila sve zadatke koji su pred nju bili postavljeni.",
-   "<em>17.12.2007.</em>",
-   "U funkciji je e-mail kluba <a href=\"mailto:kpa3maj@kpa3maj.hr\"><strong> kpa3maj@kpa3maj.hr</strong> </a>",
-   "<em>09.10.2007.</em>",
+   "<strong>- Dana 07.02.2008 </strong>uspješno je provedena akcija spremanja klubskog spremišta - kontejnera. Zahvaljujemo svima koji su sudjelovali i molimo sve članove da se i na sljedeću akciju odazovu u što većem broju."
+  ],
+  "images": [],
+  "cat": "tecaj"
+ },
+ {
+  "id": "2008-01-21-klupsko-druzenje-i-preseljenje-kontejnera",
+  "date": "2008-01-21",
+  "dateLabel": "21.01.2008.",
+  "title": "Klupsko druženje i preseljenje kontejnera",
+  "body": [
+   "U srijedu 23.01.2008 biti će klupsko druženje u sklopu kojeg ćemo stvari iz klupskog kontejnera prebaciti u kompresorsku. Druženje će početi u 17h."
+  ],
+  "images": [],
+  "cat": "klub"
+ },
+ {
+  "id": "2008-01-09-otvoreno-prvenstvo-slovenije-u-plivanju-perajama-i",
+  "date": "2008-01-09",
+  "dateLabel": "09.01.2008.",
+  "title": "Otvoreno prvenstvo Slovenije u plivanju perajama i brzinskom ronjenju",
+  "body": [
+   "Proteklog vikenda, 15.12.2007. članovi kluba sudjelovali su na Otvorenom prvenstvu Slovenije u plivanju perajama i brzinskom ronjenju. Kao i uvijek, često smo se penjali na postolja svih visina. Iako su nas dočekale niske temperature i snijeg, nije bilo ničeg što bi spustilo motivaciju za medaljama. Najmlađa i najtrofejnija bila je Ivona Margetić: - 1. na 50 PP kat. mlađe juniorke, 3. juniorke; - 1. na 100 PP, 3. apsolutno; - 2. mlađa juniorka, 2. apsolutno na 800 PP - 1. mlađa juniorka, 4. apsolutno 50 AP Vanja Doboviček osvojio je: - 2. mjesto na 200m PP i - 3. mjesto na 400m PP Sudjelovala je i naša najnovija članica Wendy Herceg (1991) koja je očekivano ispunila sve zadatke koji su pred nju bili postavljeni."
+  ],
+  "images": [],
+  "cat": "natjecanje"
+ },
+ {
+  "id": "2007-12-17-novi-e-mail-kluba",
+  "date": "2007-12-17",
+  "dateLabel": "17.12.2007.",
+  "title": "Novi e-mail kluba",
+  "body": [
+   "U funkciji je e-mail kluba <a href=\"mailto:kpa3maj@kpa3maj.hr\">kpa3maj@kpa3maj.hr</a>."
+  ],
+  "images": [],
+  "cat": "klub"
+ },
+ {
+  "id": "2007-10-09-fotografija-kristijana-vitezica-najbolja-na-natjec",
+  "date": "2007-10-09",
+  "dateLabel": "09.10.2007.",
+  "title": "Fotografija Kristijana Vitezića najbolja na natjecanju u Kraljevici",
+  "body": [
    "Na \"Otvorenom prvenstvu u podvodnoj fotografiji Kraljevica 2007.\" član našeg kluba Kristijan Vitezić ostvario je izniman uspjeh jer je između ukupno 144 fotografije njegova bila proglašena najboljom fotografijom natjecanja. Natjecalo se 11 domaćih i 5 stranih fotografa u 3 kategorije: ambijent, makro i riba. Na žiriranje se predalo po 3 fotografije iz svake kategorije te se ukupan plasman određivao zbrojem bodova za svih 9 fotografija svakog natjecatelja. Na natjecanju su sudjelovala 3 člana našeg kluba: Kristijan Vitezić, Dado Pandža i Mile Čubra. Najbolja fotografija prikazana je ispod teksta, a rezultate natjecanja i fotografije svih natjecatelja možete pogledati na linku ispod.",
-   "<a href=\"http://www.adriasub.com/natjecanje.html\" target=\"_blank\" rel=\"noopener\">Rezultati i fotografije...</a> →",
-   "Kliknite za veću fotografiju <em>09.10.2007.</em> Uspjela je!! Naša najmlađa i najaktivnija takmičarka Ivona Margetić postala je pobjednica Kupa Hrvatske u daljinskom plivanju perajama u kategoriji mlađih juniorki. Proteklog vikenda u Varaždinu se održala finalna utrka Kupa Hrvatske. Ivona je u svojoj kategoriji osvojila prvo mjesto, dok je u apsolutnoj kategoriji za žene bila treća. Za ukupnu pobjedu trebala je nastupiti po dvije utrke u moru, dvije na mirnim vodama (jezera) i dvije u tekućim (rijeke). Pobjedama na svim utrkama sakupila je maksimalnih 400 bodova što joj je donijelo titulu prvakinje. Na finalnom proglašenju Ivona se čak tri puta penjala na postolje. Za pobjedu u svojoj kategoriji, za drugo mjesto u kategoriji juniorki i treće u apsolutnom poretku. Čestitamo!!! <em>05.10.2007.</em> U Zagrebu 19.09.2007. na 7. utrci za kup Hrvatske u daljinskom plivanju perajama naša najmlađa takmičarka Ivona Margetić zauzela je 1. mjesto u konkurenciji mlađih juniora, a 2. mjesto u apsolutnoj konkurenciji za žene. U Medulinu 27. i 28.09.2007. održan je 39. kup HR u podvodnim vještinama na moru. KPA \"3.Maj\" su na takmičenju predstavljali dva ženska (Nika Keller, Dina Drakulić i Ivona Margetić, Dolores Oštarić) i jedan muški par (Nikola Lustig, Vanja Doboviček) te su bili najuspješniji klub takmičenja sa tri pehara, dva za prva mjesta i jednim za drugo mjesto. Muški par je po prvi put nastupio i na posljednjem 6. memorijalu „Tomislav Stipančić - Deda\" i zauzeo 6. mjesto. <a href=\"natjecanja.html\">više...</a> → <em>21.09.2007.</em> Promijenio se termin dežurstava srijedom. Od sada su dežurstva punjenja boca i ronjenja srijedom od 16:30 do 17:30. Vrijeme dežurstva punjenja boca vikendom neće se mijenjati. <a href=\"vijesti.html\">Arhiva vijesti</a> → <em>20.09.2007.</em> Otvoreno prvenstvo Hrvatske u podvodnoj fotografiji - Kraljevica, 06-10-2007 1. Pravo sudjelovanja: Na državnom prvenstvu imaju svi ronioci sa minimalno R1, koji pri verifikaciji mogu predočiti sljedeće : 1. Člansku iskaznicu jednog od klubova učlanjenih u HRS, ili u jedan od stranih nacionalnih saveza koji su članovi CMAS-a; 2. Ronilačku iskaznicu HRS-a, 3. Ovjereni liječnički pregled, ne stariji od 6 mjeseci (odnosi se na natjecatelje HRS-a, za CMAS 1 godina) 4. Potpisanu izjavu odgovornosti; 5. Potvrdu o uplaćenoj kotizaciji- startnini . Pravo sudjelovanja u otvorenom dijelu imaju uz navedene uvjete (osim pod 1.) i članovi ostalih ronilačkih federacija (SSI, PADI i dr.). 2. Prijave: Ovo natjecanje boduje se za izbor hrvatske reprezentacije u PF. Prijave treba poslati najkasnije do 01. 10. 2007. g. Svi koji žele sudjelovati kao fotografi ili kao modeli neka se jave Kristijanu Viteziću. <a href=\"docs/drz_prv_2007_PF.doc\">Propozicije natjecanja...</a> → <em>17.09.2007.</em> U organizaciji Hrvatskog ronilačkog saveza i Kluba podvodnih aktivnosti 3.Maj na jezeru Lepenice u Fužinama održana je 5. utrka svjetskog kupa u podvodnoj orijentaciji. Prisustvovalo je ukupno 77 natjecatelja i natjecateljki iz 9 država: Austrija, Češka, Rusija, Estonija, Ukrajina, Španjolska, Njemačka, Hrvatska, Italija. Slike sa natjecanja uskoro ćete moći vidjeti i u fotogaleriji. Rezultate možete pogledati <a href=\"docs/Results World Cup 3.Maj.pdf\">ovdje...</a> → Results of the WORLD CUP “3. MAJ” 5th RACE IN UNDERWATER ORIENTEERING 2007 CROATIA, FUŽINE can be viewed <a href=\"docs/Results World Cup 3.Maj.pdf\">here...</a> → <em>10.09.2007.</em> Zajednica teh. Kulture Dubrovačko-Neretvanske županije poziva nas na „Jadranske susrete ZTK“ u Dubrovnik 29.09.-30.09. Svi zainteresirani mogu se javiti Vedranu Ljubetiću. Opširnije informacije nalaze se na linku ispod. <a href=\"docs/prijedlog vikend ronjenja.doc\">više...</a> → <em>05.09.2007.</em> <strong><em>Dear friends, sportsmen and all lovers of underwater orienteering </em></strong> <strong><em>INVITATION</em></strong> We would like to inform you that CROATIAN DIVING FEDERATION and KPA «3. MAJ» RIJEKA are organising (organized) <em>World cup “3.Maj” – 5th world race in underwater orienteering 2007 </em>, <strong>date: 14.09. – 16.09.2007. </strong> We have the pleasure to invite you at this world cup. <strong><em>Dragi takmičari, treneri i svi ljubitelji podvodne orijentacije </em></strong> <strong><em>POZIV</em></strong> Želimo Vas obavijestiti da HRVATSKI RONILAČKI SAVEZ i KPA “3. MAJ” RIJEKA ORGANIZIRA <em>5. utrku svjetskog kupa “3. Maj” u podvodnoj orijentaciji 2007., </em> <strong>datum: 14.09. – 16.09.2007. </strong> Zadovoljstvo nam je pozvati Vas na ovaj svjetski kup. Director of The World Cup Veljko Karabaić <em>25.07.2007.</em> Dodani su tekstovi o sportu, natjecateljskoj sekciji, te rezultati natjecateljske sekcije i podvodne fotografije, izvještaj o ekološkim akcijama, slike broda te su izvršene manje korekcije na tekstovima. <em>24.07.2007.</em> Tečaj plivanja perajama i ronjenja na dah za djecu i mlade s teškoćama u razvoju uspješno su završili svi polaznici. Tečaj je završen u subotu 21.07.2007. odlaskom sa MB \"Stari Ive\" u uvalu Voz na otoku te potom u Omišalj na zajednički ručak u sklopu kojeg su se podijelila priznanja. Polazak na gitu klupskim brodom je 27.07.2007. Gita će trajati najmanje 2 tjedna, za sve informacije obratiti se Nikoli Kestenu ili Letriciji Linardić. <em>12.06.2007.</em> Tečaj plivanja perajama i ronjenja na dah za djecu i mlade s teškoćama u razvoju započinje 16.07.2007. i traje tjedan dana. Na kraju tečaja ići će se na jednodnevni izlet brodom u sklopu kojeg će se podijeliti priznanja. Za sve informacije obratiti se Nataši Bačić. Korisnici \"Centra za rehabilitaciju Rijeka\" i KPA 3.Maj 30.06.2007. odlaze na jednodnevni izlet brodom na otok Cres u Eko centar Beli u sklopu radionice \"Kvarner je živ\". Za sve informacije obratiti se Nataši Bačić. Članovi našeg kluba sudjelovali su na OTVORENOM KUPU HRVATSKE U PODVODNOJ FOTOGRAFIJI 5. MEMORIJAL ANTUN GAVRANIĆ koji se održao od 08.-10. lipnja 2007. godine na otoku Rabu. Na put se krenulo klupskim brodom 07. lipnja 2007. te se dan iskoristilo za trening ronjenje i slikanje na otoku Prviću. Natjecatelj našeg kluba Dado Pandža zauzeo je 5. mjesto. <em>11.06.2007.</em> Danas je održan sastanak s kandidatima za tečaj ronjenja za R1. Tečaj počinje 18.06.2007. u 20 sati. Za sve informacije obratiti se Kristini Crancich ili Nikoli Kestenu. <a href=\"vijesti.html\">Natrag na vijesti</a> →",
-   "Uspjela je!! Naša najmlađa i najaktivnija takmičarka Ivona Margetić postala je pobjednica Kupa Hrvatske u daljinskom plivanju perajama u kategoriji mlađih juniorki. Proteklog vikenda u Varaždinu se održala finalna utrka Kupa Hrvatske. Ivona je u svojoj kategoriji osvojila prvo mjesto, dok je u apsolutnoj kategoriji za žene bila treća. Za ukupnu pobjedu trebala je nastupiti po dvije utrke u moru, dvije na mirnim vodama (jezera) i dvije u tekućim (rijeke). Pobjedama na svim utrkama sakupila je maksimalnih 400 bodova što joj je donijelo titulu prvakinje. Na finalnom proglašenju Ivona se čak tri puta penjala na postolje. Za pobjedu u svojoj kategoriji, za drugo mjesto u kategoriji juniorki i treće u apsolutnom poretku. Čestitamo!!!",
-   "<em>05.10.2007.</em>",
+   "<a href=\"http://www.adriasub.com/natjecanje.html\" target=\"_blank\" rel=\"noopener\">Rezultati i fotografije...</a>",
+   "Kliknite za veću fotografiju"
+  ],
+  "images": [
+   [
+    "Fotogalerija/800x600/9r1",
+    1024,
+    768
+   ]
+  ],
+  "cat": "foto"
+ },
+ {
+  "id": "2007-10-09-ivona-margetic-pobjednica-kupa-hrvatske-u-daljinsk",
+  "date": "2007-10-09",
+  "dateLabel": "09.10.2007.",
+  "title": "Ivona Margetić pobjednica Kupa Hrvatske u daljinskom plivanju perajama",
+  "body": [
+   "Uspjela je!! Naša najmlađa i najaktivnija takmičarka Ivona Margetić postala je pobjednica Kupa Hrvatske u daljinskom plivanju perajama u kategoriji mlađih juniorki. Proteklog vikenda u Varaždinu se održala finalna utrka Kupa Hrvatske. Ivona je u svojoj kategoriji osvojila prvo mjesto, dok je u apsolutnoj kategoriji za žene bila treća. Za ukupnu pobjedu trebala je nastupiti po dvije utrke u moru, dvije na mirnim vodama (jezera) i dvije u tekućim (rijeke). Pobjedama na svim utrkama sakupila je maksimalnih 400 bodova što joj je donijelo titulu prvakinje. Na finalnom proglašenju Ivona se čak tri puta penjala na postolje. Za pobjedu u svojoj kategoriji, za drugo mjesto u kategoriji juniorki i treće u apsolutnom poretku. Čestitamo!!!"
+  ],
+  "images": [],
+  "cat": "natjecanje"
+ },
+ {
+  "id": "2007-10-05-ivona-margetic-prva-na-7-utrci-kupa-hrvatske-u-dal",
+  "date": "2007-10-05",
+  "dateLabel": "05.10.2007.",
+  "title": "Ivona Margetić prva na 7. utrci Kupa Hrvatske u daljinskom plivanju perajama",
+  "body": [
    "U Zagrebu 19.09.2007. na 7. utrci za kup Hrvatske u daljinskom plivanju perajama naša najmlađa takmičarka Ivona Margetić zauzela je 1. mjesto u konkurenciji mlađih juniora, a 2. mjesto u apsolutnoj konkurenciji za žene.",
    "U Medulinu 27. i 28.09.2007. održan je 39. kup HR u podvodnim vještinama na moru. KPA \"3.Maj\" su na takmičenju predstavljali dva ženska (Nika Keller, Dina Drakulić i Ivona Margetić, Dolores Oštarić) i jedan muški par (Nikola Lustig, Vanja Doboviček) te su bili najuspješniji klub takmičenja sa tri pehara, dva za prva mjesta i jednim za drugo mjesto. Muški par je po prvi put nastupio i na posljednjem 6. memorijalu „Tomislav Stipančić - Deda\" i zauzeo 6. mjesto.",
-   "<a href=\"natjecanja.html\">više...</a> →",
-   "<em>21.09.2007.</em>",
-   "Promijenio se termin dežurstava srijedom. Od sada su dežurstva punjenja boca i ronjenja srijedom od 16:30 do 17:30. Vrijeme dežurstva punjenja boca vikendom neće se mijenjati.",
-   "<a href=\"vijesti.html\">Arhiva vijesti</a> →",
-   "<em>20.09.2007.</em>",
+   "<a href=\"natjecanja.html\">više...</a>"
+  ],
+  "images": [],
+  "cat": "natjecanje"
+ },
+ {
+  "id": "2007-09-21-novi-termin-dezurstava-srijedom",
+  "date": "2007-09-21",
+  "dateLabel": "21.09.2007.",
+  "title": "Novi termin dežurstava srijedom",
+  "body": [
+   "Promijenio se termin dežurstava srijedom. Od sada su dežurstva punjenja boca i ronjenja srijedom od 16:30 do 17:30. Vrijeme dežurstva punjenja boca vikendom neće se mijenjati."
+  ],
+  "images": [],
+  "cat": "klub"
+ },
+ {
+  "id": "2007-09-20-otvoreno-prvenstvo-hrvatske-u-podvodnoj-fotografij",
+  "date": "2007-09-20",
+  "dateLabel": "20.09.2007.",
+  "title": "Otvoreno prvenstvo Hrvatske u podvodnoj fotografiji – Kraljevica 2007",
+  "body": [
    "Otvoreno prvenstvo Hrvatske u podvodnoj fotografiji - Kraljevica, 06-10-2007",
    "1. Pravo sudjelovanja: Na državnom prvenstvu imaju svi ronioci sa minimalno R1, koji pri verifikaciji mogu predočiti sljedeće :",
    "1. Člansku iskaznicu jednog od klubova učlanjenih u HRS, ili u jedan od stranih nacionalnih saveza koji su članovi CMAS-a;",
@@ -9600,15 +9922,41 @@
    "2. Prijave:",
    "Ovo natjecanje boduje se za izbor hrvatske reprezentacije u PF. Prijave treba poslati najkasnije do 01. 10. 2007. g.",
    "Svi koji žele sudjelovati kao fotografi ili kao modeli neka se jave Kristijanu Viteziću.",
-   "<a href=\"docs/drz_prv_2007_PF.doc\">Propozicije natjecanja...</a> →",
-   "<em>17.09.2007.</em>",
-   "U organizaciji Hrvatskog ronilačkog saveza i Kluba podvodnih aktivnosti 3.Maj na jezeru Lepenice u Fužinama održana je 5. utrka svjetskog kupa u podvodnoj orijentaciji. Prisustvovalo je ukupno 77 natjecatelja i natjecateljki iz 9 država: Austrija, Češka, Rusija, Estonija, Ukrajina, Španjolska, Njemačka, Hrvatska, Italija. Slike sa natjecanja uskoro ćete moći vidjeti i u fotogaleriji. Rezultate možete pogledati <a href=\"docs/Results World Cup 3.Maj.pdf\">ovdje...</a> →",
-   "Results of the WORLD CUP “3. MAJ” 5th RACE IN UNDERWATER ORIENTEERING 2007 CROATIA, FUŽINE can be viewed <a href=\"docs/Results World Cup 3.Maj.pdf\">here...</a> →",
-   "<em>10.09.2007.</em>",
+   "<a href=\"docs/drz_prv_2007_PF.doc\">Propozicije natjecanja...</a>"
+  ],
+  "images": [],
+  "cat": "foto"
+ },
+ {
+  "id": "2007-09-17-5-utrka-svjetskog-kupa-u-podvodnoj-orijentaciji-na",
+  "date": "2007-09-17",
+  "dateLabel": "17.09.2007.",
+  "title": "5. utrka Svjetskog kupa u podvodnoj orijentaciji na Lepenicama",
+  "body": [
+   "U organizaciji Hrvatskog ronilačkog saveza i Kluba podvodnih aktivnosti 3.Maj na jezeru Lepenice u Fužinama održana je 5. utrka svjetskog kupa u podvodnoj orijentaciji. Prisustvovalo je ukupno 77 natjecatelja i natjecateljki iz 9 država: Austrija, Češka, Rusija, Estonija, Ukrajina, Španjolska, Njemačka, Hrvatska, Italija. Slike sa natjecanja uskoro ćete moći vidjeti i u fotogaleriji. Rezultate možete pogledati <a href=\"docs/Results World Cup 3.Maj.pdf\">ovdje...</a>",
+   "Results of the WORLD CUP “3. MAJ” 5th RACE IN UNDERWATER ORIENTEERING 2007 CROATIA, FUŽINE can be viewed <a href=\"docs/Results World Cup 3.Maj.pdf\">here...</a>"
+  ],
+  "images": [],
+  "cat": "natjecanje"
+ },
+ {
+  "id": "2007-09-10-jadranski-susreti-ztk-u-dubrovniku",
+  "date": "2007-09-10",
+  "dateLabel": "10.09.2007.",
+  "title": "Jadranski susreti ZTK u Dubrovniku",
+  "body": [
    "Zajednica teh. Kulture Dubrovačko-Neretvanske županije poziva nas na „Jadranske susrete ZTK“ u Dubrovnik 29.09.-30.09. Svi zainteresirani mogu se javiti Vedranu Ljubetiću. Opširnije informacije nalaze se na linku ispod.",
-   "<a href=\"docs/prijedlog vikend ronjenja.doc\">više...</a> →",
-   "<em>05.09.2007.</em>",
-   "<strong><em>Dear friends, sportsmen and all lovers of underwater orienteering </em></strong>",
+   "<a href=\"docs/prijedlog vikend ronjenja.doc\">više...</a>"
+  ],
+  "images": [],
+  "cat": "klub"
+ },
+ {
+  "id": "2007-09-05-svjetski-kup-u-podvodnoj-orijentaciji-3-maj-2007-p",
+  "date": "2007-09-05",
+  "dateLabel": "05.09.2007.",
+  "title": "Svjetski kup u podvodnoj orijentaciji „3. Maj” 2007 – poziv",
+  "body": [
    "<strong><em>INVITATION</em></strong>",
    "We would like to inform you that CROATIAN DIVING FEDERATION and KPA «3. MAJ» RIJEKA are organising (organized) <em>World cup “3.Maj” – 5th world race in underwater orienteering 2007 </em>,",
    "<strong>date: 14.09. – 16.09.2007. </strong>",
@@ -9619,32 +9967,62 @@
    "<strong>datum: 14.09. – 16.09.2007. </strong>",
    "Zadovoljstvo nam je pozvati Vas na ovaj svjetski kup.",
    "Director of The World Cup",
-   "Veljko Karabaić",
-   "<em>25.07.2007.</em>",
-   "Dodani su tekstovi o sportu, natjecateljskoj sekciji, te rezultati natjecateljske sekcije i podvodne fotografije, izvještaj o ekološkim akcijama, slike broda te su izvršene manje korekcije na tekstovima.",
-   "<em>24.07.2007.</em>",
-   "Tečaj plivanja perajama i ronjenja na dah za djecu i mlade s teškoćama u razvoju uspješno su završili svi polaznici. Tečaj je završen u subotu 21.07.2007. odlaskom sa MB \"Stari Ive\" u uvalu Voz na otoku te potom u Omišalj na zajednički ručak u sklopu kojeg su se podijelila priznanja.",
-   "Polazak na gitu klupskim brodom je 27.07.2007. Gita će trajati najmanje 2 tjedna, za sve informacije obratiti se Nikoli Kestenu ili Letriciji Linardić.",
-   "<em>12.06.2007.</em>",
-   "Tečaj plivanja perajama i ronjenja na dah za djecu i mlade s teškoćama u razvoju započinje 16.07.2007. i traje tjedan dana. Na kraju tečaja ići će se na jednodnevni izlet brodom u sklopu kojeg će se podijeliti priznanja. Za sve informacije obratiti se Nataši Bačić.",
-   "Korisnici \"Centra za rehabilitaciju Rijeka\" i KPA 3.Maj 30.06.2007. odlaze na jednodnevni izlet brodom na otok Cres u Eko centar Beli u sklopu radionice \"Kvarner je živ\". Za sve informacije obratiti se Nataši Bačić.",
-   "Članovi našeg kluba sudjelovali su na OTVORENOM KUPU HRVATSKE U PODVODNOJ FOTOGRAFIJI 5. MEMORIJAL ANTUN GAVRANIĆ koji se održao od 08.-10. lipnja 2007. godine na otoku Rabu. Na put se krenulo klupskim brodom 07. lipnja 2007. te se dan iskoristilo za trening ronjenje i slikanje na otoku Prviću. Natjecatelj našeg kluba Dado Pandža zauzeo je 5. mjesto.",
-   "<em>11.06.2007.</em>",
-   "Danas je održan sastanak s kandidatima za tečaj ronjenja za R1. Tečaj počinje 18.06.2007. u 20 sati. Za sve informacije obratiti se Kristini Crancich ili Nikoli Kestenu.",
-   "<a href=\"vijesti.html\">Natrag na vijesti</a> →"
+   "Veljko Karabaić"
   ],
   "images": [
-   [
-    "Fotogalerija/800x600/9r1",
-    1024,
-    768
-   ],
    [
     "images/Fuzine_WC",
     605,
     205
    ]
   ],
+  "cat": "natjecanje"
+ },
+ {
+  "id": "2007-07-25-novi-tekstovi-na-stranici",
+  "date": "2007-07-25",
+  "dateLabel": "25.07.2007.",
+  "title": "Novi tekstovi na stranici",
+  "body": [
+   "Dodani su tekstovi o sportu, natjecateljskoj sekciji, te rezultati natjecateljske sekcije i podvodne fotografije, izvještaj o ekološkim akcijama, slike broda te su izvršene manje korekcije na tekstovima."
+  ],
+  "images": [],
+  "cat": "klub"
+ },
+ {
+  "id": "2007-07-24-zavrsen-tecaj-plivanja-perajama-i-ronjenja-na-dah",
+  "date": "2007-07-24",
+  "dateLabel": "24.07.2007.",
+  "title": "Završen tečaj plivanja perajama i ronjenja na dah za djecu",
+  "body": [
+   "Tečaj plivanja perajama i ronjenja na dah za djecu i mlade s teškoćama u razvoju uspješno su završili svi polaznici. Tečaj je završen u subotu 21.07.2007. odlaskom sa MB \"Stari Ive\" u uvalu Voz na otoku te potom u Omišalj na zajednički ručak u sklopu kojeg su se podijelila priznanja.",
+   "Polazak na gitu klupskim brodom je 27.07.2007. Gita će trajati najmanje 2 tjedna, za sve informacije obratiti se Nikoli Kestenu ili Letriciji Linardić."
+  ],
+  "images": [],
+  "cat": "tecaj"
+ },
+ {
+  "id": "2007-06-12-tecaj-plivanja-perajama-i-ronjenja-na-dah-za-djecu",
+  "date": "2007-06-12",
+  "dateLabel": "12.06.2007.",
+  "title": "Tečaj plivanja perajama i ronjenja na dah za djecu s teškoćama u razvoju",
+  "body": [
+   "Tečaj plivanja perajama i ronjenja na dah za djecu i mlade s teškoćama u razvoju započinje 16.07.2007. i traje tjedan dana. Na kraju tečaja ići će se na jednodnevni izlet brodom u sklopu kojeg će se podijeliti priznanja. Za sve informacije obratiti se Nataši Bačić.",
+   "Korisnici \"Centra za rehabilitaciju Rijeka\" i KPA 3.Maj 30.06.2007. odlaze na jednodnevni izlet brodom na otok Cres u Eko centar Beli u sklopu radionice \"Kvarner je živ\". Za sve informacije obratiti se Nataši Bačić.",
+   "Članovi našeg kluba sudjelovali su na OTVORENOM KUPU HRVATSKE U PODVODNOJ FOTOGRAFIJI 5. MEMORIJAL ANTUN GAVRANIĆ koji se održao od 08.-10. lipnja 2007. godine na otoku Rabu. Na put se krenulo klupskim brodom 07. lipnja 2007. te se dan iskoristilo za trening ronjenje i slikanje na otoku Prviću. Natjecatelj našeg kluba Dado Pandža zauzeo je 5. mjesto."
+  ],
+  "images": [],
+  "cat": "tecaj"
+ },
+ {
+  "id": "2007-06-11-sastanak-s-kandidatima-za-tecaj-r1",
+  "date": "2007-06-11",
+  "dateLabel": "11.06.2007.",
+  "title": "Sastanak s kandidatima za tečaj R1",
+  "body": [
+   "Danas je održan sastanak s kandidatima za tečaj ronjenja za R1. Tečaj počinje 18.06.2007. u 20 sati. Za sve informacije obratiti se Kristini Crancich ili Nikoli Kestenu."
+  ],
+  "images": [],
   "cat": "tecaj"
  }
 ]

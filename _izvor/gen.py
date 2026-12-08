@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
-VERSION = '18'
+VERSION = '19'
 # Brojevi telefona privremeno skriveni (originali u brojevi-telefona-original.json, izvan repozitorija)
 TEL_DEZURSTVA = '09X XXX XXXX'
 
@@ -271,8 +271,10 @@ klub = page_head('Klub na Kantridi od 1960-ih', 'Volonterska udruga ronilaca, na
   <p>Godine 1999. brod je preimenovan u <strong>„Andrej”</strong>, u sjećanje na Andreja Jenuša, člana koji je nesretno stradao ronjeći ispred riječke luke 1994. Održavanje broda svake godine rade sami članovi.</p>
   <p>Izleti brodom organiziraju se vikendom cijele godine kad vrijeme dopušta, a gite traju tjedan dana zimi i dva tjedna ljeti. Na malom prostoru broda nastaju prijateljstva i doživljaji koji se pamte.</p>
   <div class="duo" data-lb>
-    <button style="all:unset;cursor:zoom-in" data-full="{M('Fotogalerija/Brod_1960tih')}"><figure style="margin:0"><img src="{M('Fotogalerija/Brod_1960tih')}" alt="Brod 1960-ih" loading="lazy"><figcaption>Brod 1960-ih</figcaption></figure></button>
-    <button style="all:unset;cursor:zoom-in" data-full="{M('Fotogalerija/800x600/Brod_2')}"><figure style="margin:0"><img src="{M('Fotogalerija/800x600/Brod_2')}" alt="MB Andrej danas" loading="lazy"><figcaption>MB Andrej danas</figcaption></figure></button>
+    <button style="all:unset;cursor:zoom-in" data-full="{M('Fotogalerija/800x600/Brod_1960tih')}"><figure style="margin:0"><img src="{M('Fotogalerija/800x600/Brod_1960tih-t')}" alt="Brod 1960-ih" loading="lazy"><figcaption>Brod 1960-ih</figcaption></figure></button>
+    <button style="all:unset;cursor:zoom-in" data-full="{M('Fotogalerija/800x600/Brod')}"><figure style="margin:0"><img src="{M('Fotogalerija/800x600/Brod-t')}" alt="MB Andrej" loading="lazy"><figcaption>MB Andrej</figcaption></figure></button>
+    <button style="all:unset;cursor:zoom-in" data-full="{M('Fotogalerija/800x600/Brod_2')}"><figure style="margin:0"><img src="{M('Fotogalerija/800x600/Brod_2-t')}" alt="MB Andrej" loading="lazy"><figcaption>MB Andrej</figcaption></figure></button>
+    <button style="all:unset;cursor:zoom-in" data-full="{M('Fotogalerija/800x600/Brod_3')}"><figure style="margin:0"><img src="{M('Fotogalerija/800x600/Brod_3-t')}" alt="Brod danas" loading="lazy"><figcaption>Brod danas</figcaption></figure></button>
   </div>
 </div>
 <aside>
@@ -518,7 +520,7 @@ mo = '<style>.sea-pill{display:none!important}</style>' + page_head('Stanje mora
   </table></div>
   <div class="note" style="margin-top:2rem">
     <h3>Kako čitati</h3>
-    <p>Temperature zraka i mora označene s <strong>DHMZ</strong> su stvarna mjerenja Državnog hidrometeorološkog zavoda (<a href="https://meteo.hr" target="_blank" rel="noopener">meteo.hr</a>); za Rijeku se more mjeri na postaji Opatija. Ostalo (vjetar, valovi, prognoza i mjesta bez DHMZ postaje) su modelske procjene servisa <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Ako je klub nedavno izmjerio temperaturu ispred kluba, koristi se to mjerenje. Ocjena „za ronjenje” je samo orijentacijska, prema visini valova i udarima vjetra – odluku o uronu uvijek donosi voditelj ronjenja. Službene prognoze: <a href="https://meteo.hr/prognoze.php?section=prognoze_specp&param=pomorci" target="_blank" rel="noopener">DHMZ za pomorce</a>.</p>
+    <p>Temperature zraka i mora označene s <strong>DHMZ</strong> su stvarna mjerenja Državnog hidrometeorološkog zavoda (<a href="https://meteo.hr" target="_blank" rel="noopener">meteo.hr</a>); za Rijeku se more mjeri na postaji Opatija. Ostalo (vjetar, valovi, prognoza i mjesta bez DHMZ postaje) su modelske procjene servisa <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Ako je klub nedavno izmjerio temperaturu ispred kluba, koristi se to mjerenje. Ocjena „za ronjenje” je samo orijentacijska, prema visini valova i udarima vjetra – odluku o uronu uvijek donosi voditelj ronjenja. Službene prognoze: <a href="https://meteo.hr/prognoze.php?section=prognoze_specp&amp;param=pomorci" target="_blank" rel="noopener">DHMZ za pomorce</a>.</p>
   </div>
 </div></section>"""
 page('more.html', 'Stanje mora uživo', 'Temperatura mora, vjetar i valovi u Rijeci i duž hrvatske obale uživo, s prognozom za 5 dana.', 'inner', 'more.html', mo)

@@ -5,7 +5,8 @@ imgmap={r[0].replace('\\','/'):r[1] for r in json.load(open('/home/claude/imgmap
 imgsize={r[1]:(r[2],r[3]) for r in json.load(open('/home/claude/imgmap.json')) if r[1]}
 SRC='/home/claude/html'
 files=sorted(glob.glob(SRC+'/01_vijesti*.html'))
-DATE=re.compile(r'<p>\s*<em>\s*<strong>\s*([^<]*?\d{4}\.?)\s*</strong>\s*</em>\s*</p>',re.I)
+# datum vijesti: <p><em><strong>…</strong></em></p>, a u 2007./početkom 2008. samo <p><em>dd.mm.gggg.</em></p>
+DATE=re.compile(r'<p>\s*<em>\s*(?:<strong>\s*([^<]*?\d{4}\.?)\s*</strong>|(\d{1,2}\.\s*\d{1,2}\.\s*\d{4}\.?))\s*</em>\s*</p>',re.I)
 def norm_img(src):
     s=unquote(src.strip().rstrip('>')).lstrip('/')
     s=re.sub(r'^https?://(www\.)?kpa3maj\.hr/','',s)
@@ -36,8 +37,14 @@ for f in files:
     i=t.find('id="main-text"'); j=t.find('<!-- Here is the footer',i)
     body=t[i:j if j>0 else None]
     parts=DATE.split(body)
-    for k in range(1,len(parts),2):
-        dstr=parts[k].strip(); chunk=parts[k+1]
+    lastd=None
+    for k in range(1,len(parts),3):
+        dstr=(parts[k] or parts[k+1]).strip(); chunk=parts[k+2]
+        # naslov koji završava godinom (npr. "Skupština 2011") nije datum
+        if not parse_date(dstr):
+            if not lastd: continue
+            chunk='<p><strong>'+dstr+'</strong></p>'+chunk; dstr=lastd
+        lastd=dstr
         s=BeautifulSoup(chunk,'html.parser')
         imgs=[]
         IMG=re.compile(r'\.(jpe?g|png|gif|bmp)\s*>?$',re.I)
@@ -80,7 +87,7 @@ for f in files:
         if not iso: continue
         if not title and not out and not imgs: continue
         if not title: title='Vijest'
-        key=(iso,title)
+        key=(iso,title,tuple(out),tuple(imgs))  # ista vijest samo ako je i sadržaj isti
         if key in seen: continue
         seen.add(key)
         slug=iso+'-'+re.sub(r'[^a-z0-9]+','-',title.lower().translate(str.maketrans('čćžšđ','cczsd')))[:50].strip('-')

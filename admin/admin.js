@@ -52,38 +52,11 @@
       if (t === 'n') { const n = parseFloat(v.replace(',', '.')); if (!isNaN(n)) o[k] = n; }
       else o[k] = v.slice(0, 200);
     }
-    // vrijednosti koje je admin sam predložio i nitko ih nije promijenio = procjena
-    const est = ['tpov', 'tdno'].filter(k => o[k] != null && form['d_' + k].classList.contains('is-est'));
-    if (est.length) o.procjena = est;
     return Object.keys(o).length ? o : null;
   }
   function fillDive(d) {
-    for (const k of Object.keys(DIVE)) { form['d_' + k].value = d && d[k] != null ? String(d[k]).replace('.', ',') : ''; form['d_' + k].classList.remove('is-est'); }
-    const estF = d && d.procjena ? (Array.isArray(d.procjena) ? d.procjena : ['tpov', 'tdno']) : [];
-    estF.forEach(k => form['d_' + k].value && form['d_' + k].classList.add('is-est'));
+    for (const k of Object.keys(DIVE)) form['d_' + k].value = d && d[k] != null ? String(d[k]).replace('.', ',') : '';
     $('[data-dive]').open = !!d;
-    $('[data-dive-est]').hidden = !(d && d.procjena);
-    $('[data-dive-est]').textContent = d && d.procjena ? 'Temperature označene kosim slovima su procjena, ne mjerenje.' : '';
-  }
-  // uron ispred kluba: predloži temperature (površina uživo, dno procjena) samo za današnji/jučerašnji uron
-  const HERE = /ispred kluba|kantrid|brgud/i;
-  async function suggestTemps() {
-    if (!window.KPA || !KPA.seaEstimate) return;
-    if (!HERE.test(form.d_mjesto.value)) return;
-    const iso = parseHR(form.date.value);
-    if (!iso || (Date.now() - new Date(iso + 'T12:00')) / 864e5 > 1.6) return;
-    const z = parseFloat((form.d_dubina.value || '').replace(',', '.'));
-    let est; try { est = await KPA.seaEstimate(isNaN(z) ? null : z); } catch (e) { return; }
-    if (!est) return;
-    let used = false;
-    const put = (name, v) => {
-      const el = form[name];
-      if (v == null || (el.value && !el.classList.contains('is-est'))) return; // ne diraj ono što je netko upisao
-      el.value = String(v).replace('.', ','); el.classList.add('is-est'); used = true;
-    };
-    put('d_tpov', est.tpov);
-    put('d_tdno', est.tdno);
-    if (used) { const n = $('[data-dive-est]'); n.hidden = false; n.textContent = `Predloženo: površina prema podacima uživo, dno procjena za ${isNaN(z) ? 'dubinu' : String(z).replace('.', ',') + ' m'}. Ako si izmjerio drugačije, samo prepiši – kosa slova znače procjenu.`; }
   }
   const catLabel = id => (vrste.find(v => v.id === id) || { label: 'Klupski život' }).label;
   async function loadVrste() {
@@ -271,11 +244,6 @@
   $('.a-datepick').addEventListener('change', e => { if (e.target.value) form.date.value = toHR(e.target.value); });
   $('.a-quick').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b) form.date.value = toHR(isoOffset(+b.dataset.day)); });
   form.date.addEventListener('blur', () => { const iso = parseHR(form.date.value); if (iso) form.date.value = toHR(iso); });
-
-  $('[data-here]').addEventListener('click', () => { form.d_mjesto.value = 'Kantrida, ispred kluba'; suggestTemps(); form.d_dubina.focus(); });
-  ['d_mjesto', 'd_dubina'].forEach(n => form[n].addEventListener('change', suggestTemps));
-  ['d_tpov', 'd_tdno'].forEach(n => form[n].addEventListener('input', () => form[n].classList.remove('is-est')));
-  form.date.addEventListener('change', suggestTemps);
 
   form.cat.addEventListener('change', () => {
     if (['izlet', 'tecaj'].includes(form.cat.value)) $('[data-dive]').open = true;
@@ -501,6 +469,106 @@
       } else await api('news.php', { action: 'delete', id: editing.id });
       dlg.close(); toast('Vijest je obrisana.'); await loadNews();
     } catch (x) { $('.a-err', form).textContent = x.message; }
+  });
+
+  /* ---------- temperatura mora ispred kluba ---------- */
+  const tdlg = $('#temp'), tform = $('#temp form');
+  let tModel = null, tList = [];
+  const n1 = v => v == null || isNaN(v) ? '–' : Number(v).toFixed(1).replace('.', ',');
+  const num = v => { const x = parseFloat(String(v || '').replace(',', '.')); return isNaN(x) ? null : x; };
+  function tRow(z, surface) {
+    const tr = document.createElement('tr'); if (surface) tr.className = 'a-surface';
+    tr.innerHTML = `<td>${surface ? 'Površina' : `<span class="a-unit"><input class="t-z" inputmode="decimal" value="${z ?? ''}" placeholder="m"> m</span>`}</td>
+      <td><span class="a-unit"><input class="t-t" inputmode="decimal" placeholder="°C"> °C</span></td>
+      <td class="a-model"></td><td>${surface ? '' : '<button type="button" class="a-rm" aria-label="Ukloni">×</button>'}</td>`;
+    if (surface) tr.dataset.z = '0';
+    $('[data-temp-rows]').appendChild(tr); updModel();
+  }
+  function rowZ(tr) { return tr.dataset.z === '0' ? 0 : num(tr.querySelector('.t-z').value); }
+  function updModel() {
+    $('[data-temp-rows]').querySelectorAll('tr').forEach(tr => {
+      const z = rowZ(tr), cell = tr.querySelector('.a-model'), t = num(tr.querySelector('.t-t').value);
+      if (!tModel || z == null) { cell.textContent = tModel ? '' : '…'; return; }
+      const m = tModel.at(z), d = t != null ? t - m : null;
+      cell.innerHTML = `${n1(m)} °C${d != null ? `<span class="a-diff ${d > 0.05 ? 'up' : d < -0.05 ? 'down' : ''}">${d > 0 ? '+' : ''}${n1(d)}</span>` : ''}`;
+    });
+  }
+  $('[data-temp-rows]').addEventListener('input', updModel);
+  $('[data-temp-rows]').addEventListener('click', e => { if (e.target.closest('.a-rm')) { e.target.closest('tr').remove(); } });
+  $('[data-temp-add]').addEventListener('click', () => tRow('', false));
+
+  async function tLoad() {
+    if (mode === 'github') tList = await gh.readJSON('data/mjerenja.json');
+    else { try { tList = await (await fetch('../data/mjerenja.json', { cache: 'no-store' })).json(); } catch (e) { tList = []; } }
+    if (mode === 'demo') tList = JSON.parse(localStorage.getItem('kpa-demo-mjerenja') || '[]').concat(tList);
+    tList.sort((a, b) => b.vrijeme.localeCompare(a.vrijeme));
+    tHist();
+  }
+  function tHist() {
+    const el = $('[data-temp-hist]');
+    if (!tList.length) { el.innerHTML = '<p class="a-hint">Još nema mjerenja.</p>'; return; }
+    el.innerHTML = `<table><thead><tr><th>Kada</th><th>Izmjereno (stranica je procjenjivala)</th><th></th></tr></thead><tbody>${tList.slice(0, 15).map(m => {
+      const d = new Date(m.vrijeme);
+      const pts = m.tocke.map(p => {
+        const mp = m.model && (p.z === 0 ? m.model.t0 : (m.model.tocke || []).find(q => q.z === p.z)?.t);
+        return `<span class="pt"><b>${n1(p.z).replace(',0', '')} m: ${n1(p.t)} °C</b>${mp != null ? ` <em>(${n1(mp)}, ${p.t - mp >= 0 ? '+' : ''}${n1(p.t - mp)})</em>` : ''}</span>`;
+      }).join('');
+      return `<tr><td>${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}.<br>${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}${m.autor ? `<br><em>${esc(m.autor)}</em>` : ''}</td><td>${pts}${m.napomena ? `<br><em>${esc(m.napomena)}</em>` : ''}</td><td><button type="button" class="a-del-m" data-mid="${esc(m.id)}">obriši</button></td></tr>`;
+    }).join('')}</tbody></table>`;
+  }
+  $('[data-temp-hist]').addEventListener('click', async e => {
+    const b = e.target.closest('[data-mid]'); if (!b) return;
+    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'sigurno?'; return; }
+    const id = b.dataset.mid;
+    try {
+      if (mode === 'github') tList = await gh.updateJSON('data/mjerenja.json', l => l.filter(x => x.id !== id), `Obrisano mjerenje temperature\n\nUrednik: ${$('.a-user span').textContent}`);
+      else if (mode === 'server') tList = (await api('mjerenja.php', { action: 'delete', id })).list;
+      else { localStorage.setItem('kpa-demo-mjerenja', JSON.stringify(JSON.parse(localStorage.getItem('kpa-demo-mjerenja') || '[]').filter(x => x.id !== id))); tList = tList.filter(x => x.id !== id); }
+      tHist(); toast('Mjerenje je obrisano.');
+    } catch (x) { $('.a-err', tform).textContent = x.message; }
+  });
+
+  $('[data-temp-open]').addEventListener('click', async () => {
+    const now = new Date();
+    tform.t_date.value = toHR(today());
+    tform.t_time.value = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    tform.t_note.value = ''; $('.a-err', tform).textContent = '';
+    $('[data-temp-rows]').innerHTML = '';
+    tRow(0, true); [5, 10, 20].forEach(z => tRow(z, false));
+    tdlg.showModal();
+    try { tModel = window.KPA && KPA.seaModel ? await KPA.seaModel() : null; } catch (e) { tModel = null; }
+    updModel();
+    try { await tLoad(); } catch (x) { $('[data-temp-hist]').innerHTML = `<p class="a-err">${esc(x.message)}</p>`; }
+  });
+
+  $('[data-temp-save]').addEventListener('click', async () => {
+    const err = $('.a-err', tform); err.textContent = '';
+    const date = parseHR(tform.t_date.value);
+    if (!date) { err.textContent = 'Datum upiši kao dan.mjesec.godina.'; return; }
+    const time = tform.t_time.value || '12:00';
+    const tocke = [];
+    $('[data-temp-rows]').querySelectorAll('tr').forEach(tr => {
+      const z = rowZ(tr), t = num(tr.querySelector('.t-t').value);
+      if (z != null && t != null && z >= 0 && z <= 100 && t > -2 && t < 35) tocke.push({ z, t });
+    });
+    if (!tocke.length) { err.textContent = 'Upiši barem jednu temperaturu.'; return; }
+    const item = {
+      id: Math.random().toString(36).slice(2, 12),
+      vrijeme: `${date}T${time}`,
+      tocke: tocke.sort((a, b) => a.z - b.z),
+      model: tModel ? { t0: Math.round(tModel.T0 * 10) / 10, tocke: tocke.filter(p => p.z > 0).map(p => ({ z: p.z, t: tModel.at(p.z) })) } : null,
+      napomena: tform.t_note.value.trim().slice(0, 200),
+      autor: $('.a-user span').textContent
+    };
+    const btn = $('[data-temp-save]'); btn.disabled = true; $('[data-temp-progress]').textContent = 'Spremam…';
+    try {
+      if (mode === 'github') tList = await gh.updateJSON('data/mjerenja.json', l => [item, ...l].sort((a, b) => b.vrijeme.localeCompare(a.vrijeme)), `Mjerenje temperature mora ${tform.t_date.value} ${time}\n\nUrednik: ${item.autor}`);
+      else if (mode === 'server') tList = (await api('mjerenja.php', { action: 'add', item })).list;
+      else { const l = JSON.parse(localStorage.getItem('kpa-demo-mjerenja') || '[]'); l.unshift(item); localStorage.setItem('kpa-demo-mjerenja', JSON.stringify(l)); tList.unshift(item); }
+      tHist(); toast(mode === 'github' ? 'Mjerenje spremljeno. Na stranici za 1–2 minute.' : 'Mjerenje spremljeno.');
+      $('[data-temp-rows]').querySelectorAll('.t-t').forEach(i => i.value = ''); updModel();
+    } catch (x) { err.textContent = x.message; }
+    btn.disabled = false; $('[data-temp-progress]').textContent = '';
   });
 
   init();

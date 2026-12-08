@@ -81,5 +81,25 @@ window.KPAGitHub = function (cfg, token) {
     throw new Error('Spremanje nije uspjelo jer je netko drugi istovremeno spremao. Pokušaj ponovno.');
   }
 
-  return { check, load, commit };
+  // čitanje i izmjena bilo koje JSON datoteke (npr. data/mjerenja.json) – jedan commit, uz ponavljanje kod sukoba
+  async function readJSON(path) {
+    const h = await head();
+    try { return JSON.parse(await readText(path, h.sha)); } catch (e) { if (e.status === 404) return []; throw e; }
+  }
+  async function updateJSON(path, fn, message) {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const h = await head();
+      let cur = [];
+      try { cur = JSON.parse(await readText(path, h.sha)); } catch (e) { if (e.status !== 404) throw e; }
+      const next = await fn(cur);
+      const b = await json('/git/blobs', { method: 'POST', body: JSON.stringify({ content: pretty(next), encoding: 'utf-8' }) });
+      const tree = await json('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: h.tree, tree: [{ path, mode: '100644', type: 'blob', sha: b.sha }] }) });
+      const c = await json('/git/commits', { method: 'POST', body: JSON.stringify({ message, tree: tree.sha, parents: [h.sha] }) });
+      try { await json(`/git/refs/heads/${cfg.branch}`, { method: 'PATCH', body: JSON.stringify({ sha: c.sha, force: false }) }); return next; }
+      catch (e) { if (e.status === 422 || e.status === 409) continue; throw e; }
+    }
+    throw new Error('Spremanje nije uspjelo jer je netko drugi istovremeno spremao. Pokušaj ponovno.');
+  }
+
+  return { check, load, commit, readJSON, updateJSON };
 };

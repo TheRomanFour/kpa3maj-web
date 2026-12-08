@@ -184,15 +184,14 @@
   function diveBox(u) {
     if (!u) return '';
     const n = v => String(v).replace('.', ',');
-    const est = k => u.procjena === true || (Array.isArray(u.procjena) && u.procjena.includes(k));
     const rows = [
       ['Mjesto', u.mjesto], ['Najveća dubina', u.dubina != null && `${n(u.dubina)} m`], ['Trajanje', u.trajanje != null && `${n(u.trajanje)} min`],
-      ['More na površini', u.tpov != null && `${est('tpov') ? '≈ ' : ''}${n(u.tpov)} °C`], ['More na dnu', u.tdno != null && `${est('tdno') ? '≈ ' : ''}${n(u.tdno)} °C`],
+      ['More na površini', u.tpov != null && `${n(u.tpov)} °C`], ['More na dnu', u.tdno != null && `${n(u.tdno)} °C`],
       ['Vidljivost', u.vidljivost != null && `${n(u.vidljivost)} m`], ['Struja', u.struja], ['Ronilaca', u.ronilaca],
       ['Vrijeme i more', u.uvjeti], ['Viđeno', u.napomena]
     ].filter(r => r[1] || r[1] === 0);
     if (!rows.length) return '';
-    return `<aside class="dive-log" aria-label="Podaci o uronu"><h2>Podaci o uronu</h2>${(est('tpov') || est('tdno')) ? '<p class="dive-log__est">Temperature označene s ≈ su procjena, ne mjerenje.</p>' : ''}<dl>${rows.map(([k, v]) => `<div${['Vrijeme i more', 'Viđeno', 'Mjesto'].includes(k) ? ' class="wide"' : ''}><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></aside>`;
+    return `<aside class="dive-log" aria-label="Podaci o uronu"><h2>Podaci o uronu</h2><dl>${rows.map(([k, v]) => `<div${['Vrijeme i more', 'Viđeno', 'Mjesto'].includes(k) ? ' class="wide"' : ''}><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></aside>`;
   }
 
   /* ---- jedna vijest ---- */

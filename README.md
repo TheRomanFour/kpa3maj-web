@@ -43,6 +43,13 @@ U formi za vijest napiši par riječi (tko, što, gdje), dodaj fotografije i kli
 - **Plus Hosting:** ključ se jednom upiše u adminu i sprema na server (`api/config.local.php`), pa ga urednici ne trebaju. Zahtjevi idu preko `api/ai.php`.
 - Model i rezervni model su u `data/admin.json` (`ai.model`, `ai.rezerva`); ako je glavni preopterećen ili je dnevna kvota potrošena, koristi se rezervni.
 
+## Stanje mora i temperatura ispred kluba
+
+- Podaci uživo (zrak, vjetar, valovi, temperatura mora) dolaze s **Open-Meteo** (besplatno, bez ključa) – uvijek, bez ikakvog unosa.
+- Temperatura po dubini uz dubinomjer i na stranici More je **procjena**: površina s interneta + sezonski profil Riječkog zaljeva (`assets/js/more.js`).
+- U adminu gumb **Temperatura ispred kluba**: upiše se izmjereno (površina i bilo koje dubine). Uz svako polje vidi se što stranica procjenjuje i razlika. Mjerenja se spremaju u `data/mjerenja.json`.
+- Ako postoji mjerenje **mlađe od 3 dana**, stranica ga koristi umjesto procjene (između dubina računa linearno); inače se sama vraća na podatke s interneta.
+
 ## Način rada admina
 
 `data/admin.json` → `"nacin"`: `auto` (zadano: PHP ako postoji, inače GitHub), `server`, `github` ili `demo`. Pri prijenosu na Plus Hosting ne treba ništa mijenjati – `auto` sam prepozna PHP i prikaže običnu prijavu korisničkim imenom i lozinkom.

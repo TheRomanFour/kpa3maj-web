@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css?v=10">
-<link rel="stylesheet" href="admin.css?v=15">
+<link rel="stylesheet" href="admin.css?v=16">
 <script>try{var t=localStorage.getItem('kpa-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 </head>
 <body class="admin">
@@ -48,6 +48,7 @@
 <main class="a-main" id="dash" hidden>
   <div class="a-top">
     <h1>Vijesti</h1>
+    <button class="btn btn--sea a-small" type="button" data-temp-open>Temperatura ispred kluba</button>
     <button class="btn btn--ghost a-small" type="button" data-backup title="Preuzmi sve vijesti i vrste u jednu datoteku">Preuzmi kopiju</button>
     <label class="search"><span class="sr">Pretraži</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" placeholder="Pretraži vijesti…" data-q></label>
   </div>
@@ -83,7 +84,7 @@
       <details class="a-dive" data-dive>
         <summary>Podaci o uronu <small>neobavezno – ispisuju se na dnu vijesti, a AI ih može koristiti</small></summary>
         <div class="a-dive-grid">
-          <label class="a-dive-place">Mjesto urona<span><input name="d_mjesto" maxlength="80" placeholder="npr. Kantrida, ispred kluba"><button type="button" class="a-chip" data-here>Ispred kluba</button></span></label>
+          <label >Mjesto urona<input name="d_mjesto" maxlength="80" placeholder="npr. Kantrida, ispred kluba"></label>
           <label>Najveća dubina (m)<input name="d_dubina" inputmode="decimal" placeholder="npr. 24"></label>
           <label>Trajanje (min)<input name="d_trajanje" inputmode="numeric" placeholder="npr. 45"></label>
           <label>More na površini (°C)<input name="d_tpov" inputmode="decimal" placeholder="npr. 14"></label>
@@ -94,7 +95,6 @@
           <label class="a-dive-wide">Vrijeme i more<input name="d_uvjeti" maxlength="100" placeholder="npr. sunčano, slaba bura, mirno more"></label>
           <label class="a-dive-wide">Što smo vidjeli / napomena<input name="d_napomena" maxlength="200" placeholder="npr. hobotnica, jastog, puno gorgonija"></label>
         </div>
-        <p class="a-dive-est" data-dive-est hidden></p>
       </details>
       <div class="a-ai">
         <button class="btn btn--sea a-small" type="button" data-ai><span aria-hidden="true">✨</span> Složi tekst</button>
@@ -130,11 +130,35 @@
   </form>
 </dialog>
 
+<!-- mjerenje temperature mora ispred kluba -->
+<dialog class="a-editor" id="temp">
+  <form method="dialog" novalidate>
+    <div class="a-ed-head"><h2>Temperatura mora ispred kluba</h2><button class="icon-btn" value="cancel" aria-label="Zatvori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="a-ed-body">
+      <p class="a-hint">Upiši što si izmjerio (ronilačko računalo, termometar). Stranica tada 3 dana koristi tvoje mjerenje umjesto procjene, a uz svako polje vidiš što bi stranica inače prikazala.</p>
+      <div class="a-row">
+        <label>Datum<input name="t_date" inputmode="decimal" placeholder="dd.mm.gggg."></label>
+        <label>Vrijeme<input name="t_time" type="time"></label>
+      </div>
+      <table class="a-temps">
+        <thead><tr><th>Dubina</th><th>Izmjereno</th><th>Stranica procjenjuje</th><th></th></tr></thead>
+        <tbody data-temp-rows></tbody>
+      </table>
+      <button class="a-link" type="button" data-temp-add style="justify-self:start">+ Dodaj dubinu</button>
+      <label>Napomena<input name="t_note" maxlength="200" placeholder="npr. ronilačko računalo, termoklina oko 18 m"></label>
+      <p class="a-err" role="alert"></p>
+      <h3 class="a-hist-title">Zadnja mjerenja</h3>
+      <div class="a-hist" data-temp-hist><p class="a-hint">Još nema mjerenja.</p></div>
+    </div>
+    <div class="a-ed-foot"><span class="a-progress" data-temp-progress></span><button class="btn" type="button" data-temp-save>Spremi mjerenje</button></div>
+  </form>
+</dialog>
+
 <div class="a-toast" role="status" aria-live="polite"></div>
-<script src="github.js?v=1" defer></script>
+<script src="github.js?v=2" defer></script>
 <script src="ai.js?v=2" defer></script>
 <script>window.KPA_BASE = "../";</script>
-<script src="../assets/js/more.js?v=15" defer></script>
-<script src="admin.js?v=13" defer></script>
+<script src="../assets/js/more.js?v=17" defer></script>
+<script src="admin.js?v=15" defer></script>
 </body>
 </html>

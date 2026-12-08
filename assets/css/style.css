@@ -711,3 +711,5 @@ i[data-r]{font-style:normal;font:700 .78rem var(--f-display);padding:.25rem .55r
 .cond--sea small a{color:#fff}
 
 .dive-log__est{font-size:.85rem;color:var(--muted);margin:-.5rem 0 .9rem}
+
+.profile .pf-model{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 5}

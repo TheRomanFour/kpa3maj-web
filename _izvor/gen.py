@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
-VERSION = '14'
+VERSION = '15'
 # Brojevi telefona privremeno skriveni (originali u brojevi-telefona-original.json, izvan repozitorija)
 TEL_DEZURSTVA = '09X XXX XXXX'
 
@@ -503,8 +503,8 @@ mo = '<style>.sea-pill{display:none!important}</style>' + page_head('Stanje mora
   <div class="conds" data-more-now aria-live="polite"><p class="empty">Učitavam podatke…</p></div>
   <div class="profile-wrap">
     <div><h3>Temperatura po dubini</h3>
-      <p>Procjena za Riječki zaljev: površina je izmjerena temperatura mora, a ispod nje tipičan profil za ovo doba godine. Zimi je more izmiješano pa je gotovo jednako toplo do dna. Od proljeća do jeseni topli površinski sloj završava termoklinom na 10–20 m, ispod koje je voda primjetno hladnija.</p>
-      <p class="profile-note">Orijentacijska procjena, ne mjerenje. Isti izračun vidiš uz dubinomjer dok se spuštaš niz stranicu.</p></div>
+      <p>Procjena za Riječki zaljev: površina je temperatura mora s interneta (ili, ako postoji, svježe mjerenje kluba ispred kluba), a ispod nje tipičan profil za ovo doba godine. Zimi je more izmiješano pa je gotovo jednako toplo do dna. Od proljeća do jeseni topli površinski sloj završava termoklinom na 10–20 m, ispod koje je voda primjetno hladnija.</p>
+      <p class="profile-note" data-profile-note>Orijentacijska procjena s interneta, ne mjerenje. Isti izračun vidiš uz dubinomjer dok se spuštaš niz stranicu.</p></div>
     <div class="profile" data-more-profile></div>
   </div>
   <h3 style="margin-top:2.5rem">Sljedećih 5 dana</h3>

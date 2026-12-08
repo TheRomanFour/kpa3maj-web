@@ -127,3 +127,22 @@ textarea.ai-filled{animation:aiGlow 1.4s var(--ease)}
 .admin input.is-est{font-style:italic;color:var(--muted);border-style:dashed}
 .a-dive-est{margin:.7rem 0 0;font-size:.85rem;color:var(--muted)}
 @media (max-width:640px){.a-dive-place{grid-column:1/-1}}
+
+.a-temps{width:100%;border-collapse:collapse}
+.a-temps th{font:600 .82rem var(--f-display);color:var(--muted);text-align:left;padding:.3rem .4rem}
+.a-temps td{padding:.3rem .4rem;vertical-align:middle}
+.a-temps td:first-child{width:28%}
+.a-temps .a-unit{display:flex;align-items:center;gap:.4rem}
+.a-temps .a-unit input{padding:.55rem .7rem!important}
+.a-temps .a-model{font-variant-numeric:tabular-nums;color:var(--muted)}
+.a-temps .a-diff{font-weight:700;margin-left:.4rem}
+.a-temps .a-diff.up{color:#C2410C}.a-temps .a-diff.down{color:#0B7FAB}
+.a-temps .a-rm{border:0;background:none;color:var(--muted);font-size:1.2rem;cursor:pointer}
+.a-temps .a-surface td:first-child{font-weight:700}
+.a-hist-title{margin:.6rem 0 0;font-size:1.05rem}
+.a-hist table{width:100%;border-collapse:collapse;font-size:.88rem}
+.a-hist th,.a-hist td{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.a-hist th{font:600 .8rem var(--f-display);color:var(--muted)}
+.a-hist .pt{display:inline-block;margin:0 .6rem .2rem 0;white-space:nowrap}
+.a-hist .pt em{font-style:normal;color:var(--muted)}
+.a-hist .a-del-m{border:0;background:none;color:var(--muted);cursor:pointer;text-decoration:underline;font:inherit;font-size:.8rem}

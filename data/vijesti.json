@@ -3,12 +3,10 @@
   "id": "2026-12-08-podvodno-hodace-u-kraljevici-2026",
   "date": "2026-12-08",
   "dateLabel": "08.12.2026.",
-  "title": "Podvodno hodanje u Kraljevici",
+  "title": "TEST TET Podvodno hodanje u Kraljevici",
   "cat": "izlet",
   "body": [
-   "Naši su ronioci sudjelovali u zanimljivom događaju podvodnog hodanja u Kraljevici održanom 08.12.2026. godine. Podmorje nam uvijek donosi nova iskustva i prilike za istraživanje.",
-   "Ovakva okupljanja odlična su prilika za druženje naših članova i uživanje u plavetnilu, a ovoga puta zabilježeni su i lijepi prizori ronioca u opremi pod morem.",
-   "Hvala svima koji su sudjelovali i pridonijeli uspješnom druženju te pozivamo članove da nam se pridruže i na idućim klupskim aktivnostima."
+   "18. tradiconalno  hodcasce ronjenje u kraljevici povodom sv nikole"
   ],
   "images": [
    [
@@ -28,10 +26,15 @@
    ]
   ],
   "uron": {
-   "mjesto": "Kraljevica"
+   "mjesto": "Kraljevica",
+   "trajanje": 45,
+   "tpov": 14.5,
+   "tdno": 13.5,
+   "struja": "nema",
+   "ronilaca": 180
   },
   "author": "ivan",
-  "updated": "2026-12-08T13:19:27.659Z"
+  "updated": "2026-12-08T13:21:54.852Z"
  },
  {
   "id": "2025-12-24-bozicni-uron",

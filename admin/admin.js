@@ -1,6 +1,7 @@
-/* KPA "3. maj" — uređivanje vijesti.
-   Na serveru s PHP-om (Plus Hosting) sprema preko api/*.php.
-   Bez PHP-a (GitHub Pages) radi u demo načinu: sve ostaje samo u ovom pregledniku. */
+/* KPA "3. maj" — uređivanje vijesti. Tri načina rada:
+   - server: Plus Hosting s PHP-om, sprema preko api/*.php (+ dnevne kopije u data/arhiva)
+   - github: GitHub Pages, sprema izravno u repozitorij kao commit (prijava GitHub tokenom)
+   - demo:   bez spremanja, sve ostaje samo u ovom pregledniku */
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
   const API = '../api/';
@@ -9,7 +10,7 @@
   const fmt = iso => { const [y, m, d] = iso.split('-'); return `${+d}. ${MONTHS[m - 1]} ${y}.`; };
   const thumbUrl = img => img[0].startsWith('data:') ? img[0] : '../media/' + img[0] + '-t.webp';
 
-  let mode = 'demo', csrf = '', setup = false, news = [], editing = null, photos = [], busy = 0, vrste = [];
+  let mode = 'demo', csrf = '', setup = false, gh = null, ghCfg = null, news = [], editing = null, photos = [], busy = 0, vrste = [];
   const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
   // datumi: u formi hrvatski oblik d.m.gggg., spremamo ISO (gggg-mm-dd) radi sortiranja
   const toHR = iso => { const [y, m, d] = iso.split('-'); return `${d}.${m}.${y}.`; };
@@ -22,8 +23,28 @@
     if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d || y < 1950 || y > 2100) return null;
     return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
   }
+  // dopušta samo linkove, podebljano i kurziv; gole URL-ove pretvara u linkove
+  function cleanPara(p) {
+    const doc = new DOMParser().parseFromString(`<div>${p}</div>`, 'text/html');
+    const walk = n => [...n.childNodes].map(c => {
+      if (c.nodeType === 3) return esc(c.textContent);
+      if (c.nodeType !== 1) return '';
+      const t = c.tagName.toLowerCase(), inner = walk(c);
+      if (t === 'a') {
+        const h = c.getAttribute('href') || '';
+        if (/^(https?:\/\/|mailto:|tel:|docs\/|[\w-]+\.html)/i.test(h)) return `<a href="${esc(h)}"${/^https?:/i.test(h) ? ' target="_blank" rel="noopener"' : ''}>${inner}</a>`;
+        return inner;
+      }
+      if (['strong', 'b', 'em', 'i'].includes(t)) return `<${t}>${inner}</${t}>`;
+      return inner;
+    }).join('');
+    let out = walk(doc.body.firstChild).trim();
+    if (!/<a /.test(out)) out = out.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+    return out;
+  }
   const catLabel = id => (vrste.find(v => v.id === id) || { label: 'Klupski život' }).label;
   async function loadVrste() {
+    if (mode === 'github') return; // učitava se zajedno s vijestima iz repozitorija
     vrste = await (await fetch('../data/vrste.json', { cache: 'no-store' })).json();
     if (mode === 'demo') JSON.parse(localStorage.getItem('kpa-demo-vrste') || '[]').forEach(v => { if (!vrste.some(x => x.id === v.id)) vrste.push(v); });
   }
@@ -53,6 +74,18 @@
       const j = await r.json();
       if (j && j.php) { mode = 'server'; csrf = j.csrf; setup = j.setup; if (j.user) return enter(j.user); }
     } catch (e) { mode = 'demo'; }
+    if (mode === 'demo' && !sessionStorage.getItem('kpa-force-demo')) {
+      try { ghCfg = (await (await fetch('../data/admin.json', { cache: 'no-store' })).json()).github; } catch (e) {}
+      if (ghCfg) {
+        mode = 'github';
+        const tok = localStorage.getItem('kpa-gh-token') || sessionStorage.getItem('kpa-gh-token');
+        if (tok) {
+          try { gh = KPAGitHub(ghCfg, tok); const me = await gh.check(); return enter(sessionStorage.getItem('kpa-gh-name') || localStorage.getItem('kpa-gh-name') || me.login); }
+          catch (e) { localStorage.removeItem('kpa-gh-token'); sessionStorage.removeItem('kpa-gh-token'); }
+        }
+        return showLogin();
+      }
+    }
     if (mode === 'demo') {
       const m = $('.a-mode'); m.hidden = false;
       m.textContent = 'Demo način: ova kopija stranice nema server za spremanje. Vijesti koje dodaš vidjet ćeš samo ti, u ovom pregledniku. Za prijavu upiši bilo koje ime i lozinku „demo”.';
@@ -70,6 +103,15 @@
       f.querySelector('button').textContent = 'Spremi i prijavi se';
       f.pass.autocomplete = 'new-password';
     }
+    if (mode === 'github') {
+      $('[data-gh-only]').hidden = false; $('[data-gh-hint]').hidden = false; $('[data-gh-demo]').hidden = false;
+      $('[data-user-label]').firstChild.textContent = 'Tvoje ime';
+      $('[data-pass-label]').firstChild.textContent = 'GitHub token';
+      f.user.autocomplete = 'name'; f.user.placeholder = 'npr. Ivan';
+      f.pass.autocomplete = 'off'; f.pass.placeholder = 'github_pat_…';
+      f.user.value = localStorage.getItem('kpa-gh-name') || '';
+      $('[data-gh-demo]').onclick = () => { sessionStorage.setItem('kpa-force-demo', '1'); location.reload(); };
+    }
     f.user.focus();
     f.onsubmit = async e => {
       e.preventDefault();
@@ -77,6 +119,14 @@
       const user = f.user.value.trim(), pass = f.pass.value;
       if (!user || !pass) { err.textContent = 'Upiši korisničko ime i lozinku.'; return; }
       try {
+        if (mode === 'github') {
+          const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Provjeravam token…';
+          try { gh = KPAGitHub(ghCfg, pass.trim()); await gh.check(); }
+          finally { btn.disabled = false; btn.textContent = 'Prijavi se'; }
+          const store = f.remember.checked ? localStorage : sessionStorage;
+          store.setItem('kpa-gh-token', pass.trim()); store.setItem('kpa-gh-name', user);
+          return enter(user);
+        }
         if (mode === 'demo') {
           if (pass !== 'demo') throw new Error('U demo načinu lozinka je „demo”.');
           sessionStorage.setItem('kpa-demo-user', user); return enter(user);
@@ -92,17 +142,24 @@
     $('#login').hidden = true; $('#dash').hidden = false;
     const u = $('.a-user'); u.hidden = false; $('span', u).textContent = user;
     $('[data-logout]').onclick = async () => {
-      if (mode === 'demo') sessionStorage.removeItem('kpa-demo-user'); else { try { await api('login.php', { action: 'logout' }); } catch (e) {} }
+      if (mode === 'demo') { sessionStorage.removeItem('kpa-demo-user'); sessionStorage.removeItem('kpa-force-demo'); }
+      else if (mode === 'github') ['kpa-gh-token', 'kpa-gh-name'].forEach(k => { localStorage.removeItem(k); sessionStorage.removeItem(k); });
+      else { try { await api('login.php', { action: 'logout' }); } catch (e) {} }
       location.reload();
     };
+    const m = $('.a-mode');
+    if (mode === 'github') { m.hidden = false; m.classList.add('a-mode--ok'); m.textContent = `Spremanje izravno u GitHub repozitorij ${ghCfg.owner}/${ghCfg.repo}. Promjene su na stranici vidljive za 1–2 minute.`; }
     await loadNews();
   }
 
   /* ---------- popis ---------- */
   async function loadNews() {
-    await loadVrste();
-    const r = await fetch('../data/vijesti.json', { cache: 'no-store' });
-    news = await r.json();
+    if (mode === 'github') {
+      const s = await gh.load(); news = s.news; vrste = s.vrste;
+    } else {
+      await loadVrste();
+      news = await (await fetch('../data/vijesti.json', { cache: 'no-store' })).json();
+    }
     if (mode === 'demo') {
       const demo = JSON.parse(localStorage.getItem('kpa-demo-news') || '[]');
       const del = new Set(JSON.parse(localStorage.getItem('kpa-demo-deleted') || '[]'));
@@ -123,6 +180,16 @@
   $('[data-q]').addEventListener('input', renderList);
   $('[data-list]').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openEditor(news.find(n => n.id === b.dataset.id)); });
   $('[data-new]').addEventListener('click', () => openEditor(null));
+  $('[data-backup]').addEventListener('click', async () => {
+    try {
+      let data = { news, vrste };
+      if (mode === 'github') { const s = await gh.load(); data = { news: s.news, vrste: s.vrste }; }
+      const blob = new Blob([JSON.stringify({ izvezeno: new Date().toISOString(), broj_vijesti: data.news.length, vrste: data.vrste, vijesti: data.news }, null, 1)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = `kpa3maj-vijesti-kopija-${today()}.json`; document.body.appendChild(a); a.click(); a.remove();
+      toast(`Preuzeta kopija: ${data.news.length} vijesti.`);
+    } catch (x) { toast(x.message); }
+  });
 
   /* ---------- uređivač ---------- */
   const dlg = $('#editor'), form = $('#editor form');
@@ -170,6 +237,17 @@
         v = { id: slug(label) || 'vrsta', label };
         const ex = JSON.parse(localStorage.getItem('kpa-demo-vrste') || '[]'); ex.push(v);
         localStorage.setItem('kpa-demo-vrste', JSON.stringify(ex));
+      } else if (mode === 'github') {
+        let made;
+        const r = await gh.commit(s => {
+          made = s.vrste.find(x => x.label.toLowerCase() === label.toLowerCase());
+          if (made) return {};
+          let id = slug(label) || 'vrsta', n = 2; const base = id;
+          while (s.vrste.some(x => x.id === id)) id = base + '-' + n++;
+          made = { id, label };
+          return { vrste: [...s.vrste, made] };
+        }, `Nova vrsta: ${label}\n\nUrednik: ${$('.a-user span').textContent}`);
+        vrste = r.vrste; v = made;
       } else v = (await api('vrste.php', { label })).vrsta;
       if (!vrste.some(x => x.id === v.id)) vrste.push(v);
       form.newcat.value = ''; fillCats(v.id); toast(`Dodana vrsta „${v.label}”.`);
@@ -215,6 +293,12 @@
         if (mode === 'demo') {
           const t = await shrink(f, 520, .7);
           p.img = [t.data, t.w, t.h]; p.url = t.data;
+        } else if (mode === 'github') {
+          const full = await shrink(f, 1600, .8), thumb = await shrink(f, 520, .7);
+          const d = new Date(), y = d.getFullYear(), pad = n => String(n).padStart(2, '0');
+          const name = `uploads/${y}/${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}-${Math.random().toString(36).slice(2, 8)}`;
+          p.img = [name, full.w, full.h]; p.url = thumb.data;
+          p.pending = [{ path: `media/${name}.webp`, base64: full.data.split(',')[1] }, { path: `media/${name}-t.webp`, base64: thumb.data.split(',')[1] }];
         } else {
           const full = await shrink(f, 1600, .8), thumb = await shrink(f, 520, .7);
           const j = await api('upload.php', { full: full.data, thumb: thumb.data, w: full.w, h: full.h });
@@ -251,12 +335,31 @@
         const k = demo.findIndex(x => x.id === id); k >= 0 ? demo[k] = item : demo.unshift(item);
         try { localStorage.setItem('kpa-demo-news', JSON.stringify(demo)); }
         catch (e) { throw new Error('Preglednik nema više mjesta za demo fotografije. Ukloni neke pa pokušaj ponovno.'); }
+      } else if (mode === 'github') {
+        $('[data-progress]').textContent = 'Spremam u GitHub…';
+        const [y, m, d] = date.split('-');
+        const files = photos.flatMap(p => p.pending || []);
+        const who = $('.a-user span').textContent;
+        const r = await gh.commit(s => {
+          const list = s.news.slice();
+          let id = editing ? editing.id : '';
+          if (!id || !list.some(x => x.id === id)) {
+            const base = date + '-' + slug(title); id = base; let n = 2;
+            while (list.some(x => x.id === id)) id = base + '-' + n++;
+          }
+          const item = { id, date, dateLabel: `${d}.${m}.${y}.`, title, cat, body: body.map(cleanPara).filter(Boolean), images, author: who, updated: new Date().toISOString() };
+          const k = list.findIndex(x => x.id === id); k >= 0 ? list[k] = item : list.push(item);
+          list.sort((a, b) => b.date.localeCompare(a.date));
+          return { news: list, files };
+        }, `${editing ? 'Uređena' : 'Nova'} vijest: ${title}\n\nUrednik: ${who}`);
+        photos.forEach(p => delete p.pending);
+        news = r.news;
       } else {
         await api('news.php', { id: editing ? editing.id : '', title, date, cat, body, images });
       }
-      dlg.close(); toast(editing ? 'Promjene su spremljene.' : 'Vijest je objavljena.');
+      dlg.close(); toast(mode === 'github' ? 'Spremljeno. Na stranici će biti za 1–2 minute.' : editing ? 'Promjene su spremljene.' : 'Vijest je objavljena.');
       await loadNews();
-    } catch (x) { err.textContent = x.message; }
+    } catch (x) { err.textContent = x.message; $('[data-progress]').textContent = ''; }
     btn.disabled = false;
   });
 
@@ -269,6 +372,9 @@
         localStorage.setItem('kpa-demo-news', JSON.stringify(demo));
         const del = JSON.parse(localStorage.getItem('kpa-demo-deleted') || '[]'); del.push(editing.id);
         localStorage.setItem('kpa-demo-deleted', JSON.stringify(del));
+      } else if (mode === 'github') {
+        const id = editing.id, title = editing.title;
+        await gh.commit(s => ({ news: s.news.filter(x => x.id !== id) }), `Obrisana vijest: ${title}\n\nUrednik: ${$('.a-user span').textContent}`);
       } else await api('news.php', { action: 'delete', id: editing.id });
       dlg.close(); toast('Vijest je obrisana.'); await loadNews();
     } catch (x) { $('.a-err', form).textContent = x.message; }

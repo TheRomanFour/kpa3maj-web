@@ -62,9 +62,13 @@ function with_news(callable $fn) {
     if (is_array($res) && isset($res['items'])) {
         $new = $res['items'];
         usort($new, fn($a, $b) => strcmp($b['date'], $a['date']));
-        $json = json_encode(array_values($new), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        // sigurnosna kopija prije zapisa
+        $json = json_encode(array_values($new), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . "\n";
+        // sigurnosne kopije prije zapisa: zadnja verzija + dnevna kopija (stanje prije prve promjene u danu)
         @copy(NEWS_FILE, ROOT . '/data/vijesti.backup.json');
+        $arh = ROOT . '/data/arhiva';
+        if (!is_dir($arh)) @mkdir($arh, 0775, true);
+        $daily = $arh . '/vijesti-' . date('Y-m-d') . '.json';
+        if (!is_file($daily)) @copy(NEWS_FILE, $daily);
         ftruncate($fp, 0); rewind($fp); fwrite($fp, $json); fflush($fp);
     }
     flock($fp, LOCK_UN); fclose($fp);

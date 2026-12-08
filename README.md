@@ -26,7 +26,22 @@ Na adresi `/admin/` prijava → narančasti gumb **Nova vijest** → naslov, **k
 Vrsta određuje gdje se vijest prikazuje u filtrima na stranicama Vijesti i Galerija (npr. `vijesti.html?vrsta=eko&godina=2025`).
 
 - Na **Plus Hostingu** vijest se odmah sprema u `data/vijesti.json`, a fotografije u `media/uploads/GODINA/`.
-- Na **GitHub Pages** nema PHP-a, pa admin radi u **demo načinu**: možeš isprobati cijeli postupak, ali vijest vidiš samo ti u svom pregledniku.
+- Na **GitHub Pages** admin sprema **izravno u ovaj repozitorij** (svako spremanje je jedan commit). Za prijavu treba GitHub token:
+  1. https://github.com/settings/personal-access-tokens/new
+  2. *Repository access*: **Only select repositories** → **kpa3maj-web**
+  3. *Permissions → Contents*: **Read and write**
+  4. **Generate token** i zalijepi ga u polje „GitHub token” na `/admin/`.
+  Drugi urednici trebaju svoj GitHub račun dodan kao *collaborator* repozitorija (Settings → Collaborators) i svoj token.
+  Postavke repozitorija su u `data/admin.json`. Gumb „Samo isprobaj” na prijavi otvara demo bez spremanja.
+
+## Sigurnosne kopije – kako vijesti ne možemo izgubiti
+
+1. **Git povijest** (GitHub): svaka objava, izmjena i brisanje je zaseban commit s imenom urednika. Svako ranije stanje može se vratiti (History na `data/vijesti.json` ili `git revert`).
+2. **Dnevne kopije** u `data/arhiva/vijesti-GGGG-MM-DD.json`: stanje prije prve promjene u danu. Rade i na GitHubu i na Plus Hostingu.
+3. **Zadnja verzija** na Plus Hostingu: `data/vijesti.backup.json` prije svakog spremanja.
+4. **Gumb „Preuzmi kopiju”** u adminu: skine sve vijesti i vrste u jednu datoteku na računalo. Preporuka: jednom mjesečno spremiti na Drive.
+
+Za vraćanje iz dnevne kopije: kopiraj željenu datoteku iz `data/arhiva/` preko `data/vijesti.json`.
 
 ## Prebacivanje na Plus Hosting (kad dobijete pristup)
 

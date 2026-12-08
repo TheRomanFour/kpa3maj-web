@@ -82,3 +82,15 @@
 .a-quick button:hover{border-color:var(--kvarner);color:var(--text)}
 .a-row>.a-date{flex:1 1 200px}
 .a-row{align-items:flex-start}.a-row>label{align-content:start}
+
+.a-mode--ok{background:color-mix(in srgb,var(--seaglass) 45%,var(--bg));color:var(--text)}
+.a-hint ol{margin:.5rem 0 0;padding-left:1.2rem;display:grid;gap:.3rem}
+.a-hint p{margin:0}
+.a-card{width:min(480px,100%)}
+.admin .a-check{display:flex;align-items:center;gap:.55rem;font:400 .95rem var(--f-body)}
+.a-check input{width:18px;height:18px;accent-color:var(--kvarner)}
+.a-link{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem;justify-self:center}
+.a-top{gap:1rem}
+.a-top .search{flex:1 1 260px}
+.admin input[type=checkbox]{width:18px!important;height:18px;padding:0!important;flex:none;box-shadow:none}.admin .a-check{display:flex!important;justify-content:flex-start}
+.a-toast{opacity:0;visibility:hidden;transition:transform .35s var(--ease),opacity .3s,visibility 0s .35s}.a-toast.show{opacity:1;visibility:visible;transition:transform .35s var(--ease),opacity .3s}

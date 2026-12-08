@@ -1,0 +1,42 @@
+# Nakon svake promjene vijesti stvori zasebnu stranicu za svaku vijest (vijesti/<id>.html),
+# sitemap.xml i robots.txt – da Facebook, WhatsApp i Google vide naslov, opis i sliku vijesti.
+name: Stranice vijesti
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/vijesti.json
+      - data/vrste.json
+      - data/admin.json
+      - vijest.html
+      - .github/scripts/vijesti.py
+      - .github/workflows/vijesti.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vijesti
+  cancel-in-progress: false
+jobs:
+  vijesti:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            vijesti
+            .github/scripts
+      - name: Stvori stranice vijesti
+        run: python3 .github/scripts/vijesti.py .
+      - name: Spremi promjene
+        run: |
+          git add -A vijesti sitemap.xml robots.txt
+          if git diff --cached --quiet; then echo "Nema promjena."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Stranice vijesti i sitemap"
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:main && exit 0
+            sleep $((i * 3)); git pull -q --rebase origin main
+          done
+          exit 1

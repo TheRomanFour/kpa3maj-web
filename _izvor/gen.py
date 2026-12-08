@@ -5,9 +5,11 @@ from bs4 import BeautifulSoup
 
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
-VERSION = '19'
+VERSION = '20'
 # Brojevi telefona privremeno skriveni (originali u brojevi-telefona-original.json, izvan repozitorija)
 TEL_DEZURSTVA = '09X XXX XXXX'
+# javna adresa stranice (za Facebook/WhatsApp preglede i Google) – mijenja se u data/admin.json "adresa"
+ADRESA = json.load(open(os.path.join(SITE, 'data', 'admin.json'), encoding='utf-8')).get('adresa', '').rstrip('/') + '/'
 
 def M(base, thumb=False):
     return f"media/{base}{'-t' if thumb else ''}.webp"
@@ -26,7 +28,7 @@ ICON = {
 NAV = [('vijesti.html', 'Vijesti'), ('klub.html', 'Klub'), ('tecajevi.html', 'Tečajevi'), ('natjecanja.html', 'Natjecanja'),
        ('ekologija.html', 'Ekologija'), ('galerija.html', 'Galerija'), ('more.html', 'More'), ('clanstvo.html', 'Članstvo'), ('kontakt.html', 'Kontakt')]
 
-def head(title, desc, page, current):
+def head(title, desc, page, current, name=''):
     nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in NAV) + '<a class="btn nav-cta" href="kontakt.html">Zaroni s nama</a>'
     full_title = title if page == 'home' else f'{title} – KPA „3. maj” Rijeka'
     return f'''<!doctype html>
@@ -39,12 +41,16 @@ def head(title, desc, page, current):
 <meta name="theme-color" content="#062338">
 <meta property="og:title" content="{html.escape(full_title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KPA „3. maj” Rijeka">
+<meta property="og:url" content="{ADRESA}{'' if name == 'index.html' else name}">
+<meta property="og:image" content="{ADRESA}assets/img/og.jpg">
 <meta property="og:locale" content="hr_HR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{ADRESA}{'' if name == 'index.html' else name}">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&display=swap">
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v={VERSION}">
 <script>try{{var t=localStorage.getItem('kpa-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){{}}</script>
 </head>
@@ -89,7 +95,7 @@ FOOT = '''</main>
 '''
 
 def page(name, title, desc, pagekey, current, body, scripts=''):
-    out = head(title, desc, pagekey, current) + body + FOOT + scripts + '</body>\n</html>\n'
+    out = head(title, desc, pagekey, current, name) + body + FOOT + scripts + '</body>\n</html>\n'
     open(os.path.join(SITE, name), 'w', encoding='utf-8').write(out)
 
 def page_head(title, lead, crumbs=None):
@@ -528,6 +534,10 @@ page('more.html', 'Stanje mora uživo', 'Temperatura mora, vjetar i valovi u Rij
 # 404
 nf = '<section class="page-head" style="min-height:70vh"><div class="wrap"><h1>Ovdje je samo pijesak.</h1><p>Stranica koju tražiš ne postoji ili je premještena s nove stranice kluba.</p><p><a class="btn" href="index.html">Na naslovnicu</a> <a class="btn btn--sea" href="vijesti.html">Vijesti</a></p></div></section>'
 page('404.html', 'Stranica nije pronađena', 'Stranica nije pronađena.', 'inner', '', nf)
+# nova vijest čija zasebna stranica (vijesti/<id>.html) još nije generirana -> otvori je preko vijest.html?id=
+_p = os.path.join(SITE, '404.html'); _s = open(_p, encoding='utf-8').read()
+_s = _s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>(function(){var m=location.pathname.match(/^(.*\\/)vijesti\\/([^\\/]+)\\.html$/);if(m)location.replace(m[1]+"vijest.html?id="+m[2])})()</script>', 1)
+open(_p, 'w', encoding='utf-8').write(_s)
 
 # ---- preusmjeravanja sa starih adresa ----
 REDIR = {'01_vijesti.html': 'vijesti.html', '02_europski_kup.html': 'natjecanja.html', '02_svjetski_kup.html': 'natjecanja.html',

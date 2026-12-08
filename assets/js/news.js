@@ -42,6 +42,8 @@
     cache = items;
     return items;
   }
+  // svaka vijest ima svoju stranicu vijesti/<id>.html (stvara je GitHub Action); dok je nema, 404 preusmjeri na vijest.html?id=
+  const newsUrl = id => `vijesti/${encodeURIComponent(id)}.html`;
   const imgSrc = (img, thumb) => img[0].startsWith('data:') ? img[0] : src(img, thumb);
 
   function card(it, variant = '') {
@@ -50,7 +52,7 @@
     const cls = 'post' + (variant ? ' post--' + variant : '') + (img ? '' : ' post--noimg');
     const thumb = img ? `<img src="${esc(imgSrc(img, variant !== 'big'))}" alt="" loading="lazy" width="${img[1] || 520}" height="${img[2] || 390}">` : PLACEHOLDER;
     const count = it.images && it.images.length > 1 ? `<span class="post__count">${it.images.length} fotografija</span>` : '';
-    return `<a class="${cls}" href="vijest.html?id=${encodeURIComponent(it.id)}">
+    return `<a class="${cls}" href="${newsUrl(it.id)}">
       <div class="post__img">${thumb}${variant === 'row' ? '' : count}</div>
       <div><div class="post__date">${fmtDate(it.date)}<span class="post__tag" data-cat="${esc(it.cat || 'klub')}">${esc(catLabel(it.cat || 'klub'))}</span></div>
       <h3 class="post__title">${esc(it.title)}</h3>
@@ -197,7 +199,7 @@
   /* ---- jedna vijest ---- */
   async function article(el) {
     const items = await load();
-    const id = new URLSearchParams(location.search).get('id');
+    const id = window.KPA_ID || new URLSearchParams(location.search).get('id');
     const k = items.findIndex(i => i.id === id);
     if (k < 0) {
       el.innerHTML = `<h1>Vijest nije pronađena</h1><p>Možda je premještena ili joj je promijenjen naslov.</p><p><a class="btn btn--sea" href="vijesti.html">Sve vijesti</a></p>`;
@@ -205,6 +207,7 @@
     }
     const it = items[k];
     document.title = `${it.title} – KPA „3. maj” Rijeka`;
+    if (!window.KPA_ID) { const c = document.querySelector('link[rel=canonical]'); if (c) c.href = new URL(newsUrl(it.id), c.href.replace(/[^/]*$/, '')).href; }
     const body = (it.body || []).map(p => `<p>${p}</p>`).join('');
     const gal = (it.images || []).map((img, n) =>
       `<button data-full="${esc(imgSrc(img))}" data-thumb="${esc(imgSrc(img, true))}" aria-label="Otvori fotografiju ${n + 1}"><img src="${esc(imgSrc(img, true))}" alt="" loading="lazy" width="${img[1] || 520}" height="${img[2] || 390}"></button>`).join('');
@@ -217,8 +220,8 @@
       ${diveBox(it.uron)}
       ${gal ? `<div class="gallery" data-lb>${gal}</div>` : ''}
       <nav class="pager" aria-label="Druge vijesti">
-        ${older ? `<a href="vijest.html?id=${encodeURIComponent(older.id)}"><span>Starija vijest</span><strong>${esc(older.title)}</strong></a>` : '<span></span>'}
-        ${newer ? `<a href="vijest.html?id=${encodeURIComponent(newer.id)}"><span>Novija vijest</span><strong>${esc(newer.title)}</strong></a>` : '<span></span>'}
+        ${older ? `<a href="${newsUrl(older.id)}"><span>Starija vijest</span><strong>${esc(older.title)}</strong></a>` : '<span></span>'}
+        ${newer ? `<a href="${newsUrl(newer.id)}"><span>Novija vijest</span><strong>${esc(newer.title)}</strong></a>` : '<span></span>'}
       </nav>`;
     // stari linkovi na dokumente: docs/... ostaju relativni
   }

@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /kpa3maj-web/admin/
+Disallow: /kpa3maj-web/api/
+
+Sitemap: https://theromanfour.github.io/kpa3maj-web/sitemap.xml

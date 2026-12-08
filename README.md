@@ -85,3 +85,9 @@ Tekstovi stranica su obični HTML i mogu se mijenjati izravno. Skripta `_izvor/g
 - Tamna tema prati postavku uređaja i može se ručno promijeniti; izbor se pamti.
 - Animacije se isključuju ako korisnik u sustavu ima uključeno smanjeno kretanje.
 - `web.config` postavlja MIME tipove za `.webp`/`.json`, stranicu 404 i zaštitu `api/config.local.php` na IIS-u.
+
+## Stranice vijesti, Google i dijeljenje
+- Svaka vijest ima svoju stranicu `vijesti/<id>.html` s naslovom, opisom, slikom i tekstom (za Facebook/WhatsApp preglede i Google). Stvara ih GitHub Action **Stranice vijesti** (`.github/workflows/vijesti.yml`) nakon svake promjene `data/vijesti.json`, zajedno sa `sitemap.xml` i `robots.txt`. Ne uređivati ručno.
+- Dok nova vijest još nema stranicu (prvu minutu), `404.html` preusmjeri na `vijest.html?id=…`.
+- Javna adresa stranice je u `data/admin.json` → `"adresa"`. **Pri prelasku na kpa3maj.hr promijeniti je** (i pokrenuti `python3 _izvor/gen.py` te Action ili `python3 .github/scripts/vijesti.py .`).
+- Fontovi (Bricolage Grotesque, Atkinson Hyperlegible, licenca OFL) su u `assets/fonts` – stranica ne učitava ništa s Google servera.

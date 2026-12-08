@@ -53,6 +53,8 @@
       mark.style.top = (p * 100) + '%';
       mark.firstChild.textContent = '−' + (p * maxDepth).toFixed(1).replace('.', ',') + ' m';
       gauge.classList.toggle('on-hero', !!hero && y < heroH - 200);
+      gauge.classList.add('active');
+      clearTimeout(gauge._t); gauge._t = setTimeout(() => gauge.classList.remove('active'), 1300);
     }
     if (mcta) {
       const nearEnd = y + innerHeight > document.documentElement.scrollHeight - (foot ? foot.offsetHeight : 0) + 40;
@@ -62,6 +64,20 @@
   }
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
   onScroll();
+
+  /* ---- povlačenje po dubinomjeru (mobitel) ---- */
+  if (gauge && matchMedia('(max-width: 900px)').matches) {
+    let dragging = false;
+    const go = e => {
+      const r = gauge.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      scrollTo({ top: p * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' });
+    };
+    gauge.addEventListener('pointerdown', e => { dragging = true; gauge.classList.add('drag'); gauge.setPointerCapture(e.pointerId); go(e); });
+    gauge.addEventListener('pointermove', e => { if (dragging) go(e); });
+    const end = () => { dragging = false; gauge.classList.remove('drag'); };
+    gauge.addEventListener('pointerup', end); gauge.addEventListener('pointercancel', end);
+  }
 
   /* ---- mjehurići u heroju ---- */
   const cv = document.querySelector('.hero canvas');

@@ -365,3 +365,108 @@ details.archive .archive__body{padding-top:1rem;font-size:1rem}
 @media print{.site-head,.gauge,.site-foot,.hero canvas{display:none}}
 .page-head:has(.article)::after{display:none}
 @media (max-width:520px){.brand__name small{display:none}.brand__name{font-size:1.05rem}}
+
+/* ================= mobitel ================= */
+@media (max-width:640px){
+  body{font-size:1rem}
+  .wrap{width:min(var(--wrap),100% - 2rem)}
+  .section{padding:3.25rem 0}
+  .section--tight{padding:2rem 0}
+  .page-head{padding:6rem 0 1.75rem}
+  .page-head p{font-size:1.05rem}
+  h2{font-size:1.85rem}
+  .sec-head{margin-bottom:1.5rem;gap:.75rem}
+  .site-head .wrap{height:62px}
+  .brand__mark{width:34px;height:34px}
+  .icon-btn{width:40px;height:40px}
+
+  /* hero */
+  .hero__body{padding:7rem 0 5.5rem}
+  .hero h1{font-size:clamp(3.4rem,17vw,5rem);line-height:.9}
+  .hero__lead{font-size:1.05rem}
+  .hero__cta .btn{flex:1 1 auto;justify-content:center}
+  .surface{height:44px}
+
+  /* vijesti: kompaktni redovi umjesto velikih kartica */
+  .grid{grid-template-columns:1fr;gap:1.1rem}
+  .grid .post{grid-template-columns:112px 1fr;gap:.9rem;align-items:start}
+  .grid .post__img{aspect-ratio:1;border-radius:10px}
+  .grid .post__title{font-size:1.05rem;line-height:1.2}
+  .grid .post__date{font-size:.8rem;margin-bottom:.2rem}
+  .grid .post__ex{-webkit-line-clamp:2;font-size:.9rem;margin-top:.25rem}
+  .grid .post__count{font-size:.7rem;padding:.2rem .45rem;right:.35rem;bottom:.35rem}
+  .year-split{font-size:1.8rem;margin-top:.75rem}
+  .post--row{grid-template-columns:96px 1fr;gap:.9rem}
+  .news-side{gap:1rem}
+
+  /* filtri ostaju pri vrhu dok se lista */
+  .filters{margin-bottom:.75rem}
+  .years{position:sticky;top:0;z-index:30;margin:0 -1rem;padding:.6rem 1rem;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);
+    -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .site-head:not(.is-hidden)~main .years{top:62px}
+  .chip{padding:.55rem .85rem}
+
+  /* galerije: dva stupca */
+  .gallery{columns:2;column-gap:.5rem}
+  .gallery button{margin-bottom:.5rem}
+  .albums{grid-template-columns:1fr 1fr;gap:.6rem}
+  .album--wide{grid-column:1/-1;aspect-ratio:16/10}
+  .album__t{left:.6rem;right:.6rem;bottom:.6rem}
+  .album__t strong{font-size:.92rem}
+  .album__t span{font-size:.72rem}
+
+  /* sadržaj */
+  .prose{font-size:1.02rem}
+  .article__body{font-size:1.05rem}
+  .do-list{gap:2.75rem}
+  .do__img img{border-radius:var(--r-m);aspect-ratio:4/3}
+  .fact__num{font-size:5.5rem}
+  .steps li{padding:1.4rem 0}
+  .steps li::before{width:2.2rem;height:2.2rem;margin-bottom:.8rem}
+  .people{grid-template-columns:1fr 1fr;gap:.6rem}
+  .person{padding:.9rem 1rem}
+  .person strong{font-size:1.02rem}
+  .contact-list dd{font-size:1.1rem}
+  .map{aspect-ratio:1}
+  .timeline::before{left:3.4rem}
+  .timeline li{grid-template-columns:3.4rem 1fr;gap:1.2rem}
+  .timeline li::after{left:calc(3.4rem - 5px)}
+  .timeline b{font-size:1.05rem}
+  .pager{grid-template-columns:1fr;gap:1.25rem}
+  .pager a:last-child{text-align:left}
+
+  /* podnožje */
+  .site-foot{padding:3rem 0 6rem}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:1.75rem 1rem}
+  .foot-grid>div:first-child{grid-column:1/-1}
+  .foot-big{margin:2.5rem 0 1rem}
+  .foot-legal{flex-direction:column;gap:.4rem;font-size:.82rem}
+
+  /* lightbox */
+  .lb__nav{display:none}
+  .lb__stage img{max-width:100vw;max-height:calc(100svh - 140px);border-radius:0}
+  .lb__thumbs{justify-content:flex-start}
+  .lb__thumbs button{width:52px;height:40px}
+}
+
+/* plutajući gumb „Zaroni s nama” na mobitelu */
+.m-cta{display:none}
+@media (max-width:640px){
+  .m-cta{display:flex;position:fixed;left:1rem;right:1rem;bottom:calc(.8rem + env(safe-area-inset-bottom));z-index:45;justify-content:center;
+    transform:translateY(160%);transition:transform .4s var(--ease);box-shadow:0 10px 30px -8px rgba(3,19,31,.5)}
+  .m-cta.show{transform:none}
+  .nav-open .m-cta{transform:translateY(160%)}
+}
+@media (hover:none){.post:hover .post__img img,.album:hover img,.gallery button:hover img{transform:none}}
+@media (max-width:640px){.lb{background:#03131F}}
+
+/* klupski logo (grdobina) – boja prati tekst */
+.brand__mark{display:block;width:46px;height:46px;flex:none;background:currentColor;
+  -webkit-mask:url(../img/logo-160.png) center/contain no-repeat;mask:url(../img/logo-160.png) center/contain no-repeat}
+.site-foot .brand__mark{width:64px;height:64px}
+.site-foot{overflow:hidden}
+.site-foot::before{content:"";position:absolute;right:-120px;top:-60px;width:520px;height:520px;background:#0E3550;opacity:.55;
+  -webkit-mask:url(../img/logo.png) center/contain no-repeat;mask:url(../img/logo.png) center/contain no-repeat;pointer-events:none}
+.site-foot .wrap{position:relative}
+@media (max-width:640px){.brand__mark{width:38px;height:38px}.site-foot::before{width:300px;height:300px;right:-90px;top:-40px}}
+.prose .duo>button{display:block!important;width:100%}.prose .duo img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:var(--r-m)}

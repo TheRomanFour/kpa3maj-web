@@ -37,6 +37,8 @@
   const gauge = document.querySelector('.gauge');
   const mark = gauge && gauge.querySelector('.gauge__mark');
   const maxDepth = gauge ? +gauge.dataset.max || 30 : 30;
+  const mcta = location.pathname.endsWith('kontakt.html') ? null : document.querySelector('.m-cta');
+  const foot = document.querySelector('.site-foot');
   let lastY = scrollY, ticking = false;
   function onScroll() {
     const y = scrollY;
@@ -51,6 +53,10 @@
       mark.style.top = (p * 100) + '%';
       mark.firstChild.textContent = '−' + (p * maxDepth).toFixed(1).replace('.', ',') + ' m';
       gauge.classList.toggle('on-hero', !!hero && y < heroH - 200);
+    }
+    if (mcta) {
+      const nearEnd = y + innerHeight > document.documentElement.scrollHeight - (foot ? foot.offsetHeight : 0) + 40;
+      mcta.classList.toggle('show', y > (hero ? heroH : 500) && !nearEnd && y < lastY + 1);
     }
     lastY = y; ticking = false;
   }

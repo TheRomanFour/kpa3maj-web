@@ -5,19 +5,12 @@ from bs4 import BeautifulSoup
 
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
-VERSION = '1'
+VERSION = '3'
 
 def M(base, thumb=False):
     return f"media/{base}{'-t' if thumb else ''}.webp"
 
-LOGO = '''<svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
-  <circle cx="24" cy="24" r="22" fill="#0B5D7E"/>
-  <path d="M5 27c4-3 7.5-3 11.5 0s7.5 3 11.5 0 7.5-3 11.5 0 5 2 3.5 1.2V36a20 20 0 0 1-38 0z" fill="#062338"/>
-  <path d="M5.2 27c4-3 7.5-3 11.5 0s7.5 3 11.5 0 7.5-3 11.5 0" fill="none" stroke="#8FD1C8" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="28" cy="15" r="3.4" fill="none" stroke="#FF7A1A" stroke-width="2.2"/>
-  <circle cx="34.5" cy="9.5" r="2" fill="none" stroke="#FF7A1A" stroke-width="1.8"/>
-  <circle cx="22.5" cy="10" r="1.4" fill="#FF7A1A"/>
-</svg>'''
+LOGO = '<span class="brand__mark" aria-hidden="true"></span>'
 
 ICON = {
  'sun': '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',
@@ -46,7 +39,8 @@ def head(title, desc, page, current):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="assets/img/og.jpg">
 <meta property="og:locale" content="hr_HR">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&display=swap">
 <link rel="stylesheet" href="assets/css/style.css?v={VERSION}">
@@ -86,6 +80,7 @@ FOOT = '''</main>
     <div class="foot-legal"><span>© <span data-year>2026</span> Klub podvodnih aktivnosti „3. maj” Rijeka</span><span>Član Hrvatskog ronilačkog saveza i Društva sportova na moru „3. maj”</span></div>
   </div>
 </footer>
+<a class="btn m-cta" href="kontakt.html">Zaroni s nama</a>
 <script src="assets/js/main.js?v=''' + VERSION + '''" defer></script>
 '''
 

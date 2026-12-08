@@ -1,0 +1,31 @@
+# Svakih 30 minuta preuzme DHMZ mjerenja zraka i mora i spremi ih u granu "podaci" (datoteka dhmz.json).
+# Stranica ih čita s raw.githubusercontent.com. Grana ima uvijek samo jedan commit, pa ne puni povijest.
+name: DHMZ podaci
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dhmz
+  cancel-in-progress: true
+jobs:
+  dhmz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Preuzmi DHMZ
+        run: python3 .github/scripts/dhmz.py /tmp/dhmz.json
+      - name: Spremi u granu podaci
+        run: |
+          mkdir -p /tmp/out && cd /tmp/out
+          git init -q -b podaci
+          cp /tmp/dhmz.json .
+          printf 'Automatski preuzeti DHMZ podaci (meteo.hr). Ne uređivati ručno.\n' > README.md
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "DHMZ podaci $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" podaci

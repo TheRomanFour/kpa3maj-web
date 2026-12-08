@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
-VERSION = '17'
+VERSION = '18'
 # Brojevi telefona privremeno skriveni (originali u brojevi-telefona-original.json, izvan repozitorija)
 TEL_DEZURSTVA = '09X XXX XXXX'
 
@@ -518,7 +518,7 @@ mo = '<style>.sea-pill{display:none!important}</style>' + page_head('Stanje mora
   </table></div>
   <div class="note" style="margin-top:2rem">
     <h3>Kako čitati</h3>
-    <p>Podaci su modelske procjene servisa <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), osvježavaju se svakih 15 minuta, a temperatura mora odnosi se na površinu otvorenog mora najbližeg Rijeci. Ocjena „za ronjenje” je samo orijentacijska, prema visini valova i udarima vjetra – odluku o uronu uvijek donosi voditelj ronjenja. Službene prognoze: <a href="https://meteo.hr/prognoze.php?section=prognoze_specp&param=pomorci" target="_blank" rel="noopener">DHMZ za pomorce</a>.</p>
+    <p>Temperature zraka i mora označene s <strong>DHMZ</strong> su stvarna mjerenja Državnog hidrometeorološkog zavoda (<a href="https://meteo.hr" target="_blank" rel="noopener">meteo.hr</a>); za Rijeku se more mjeri na postaji Opatija. Ostalo (vjetar, valovi, prognoza i mjesta bez DHMZ postaje) su modelske procjene servisa <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Ako je klub nedavno izmjerio temperaturu ispred kluba, koristi se to mjerenje. Ocjena „za ronjenje” je samo orijentacijska, prema visini valova i udarima vjetra – odluku o uronu uvijek donosi voditelj ronjenja. Službene prognoze: <a href="https://meteo.hr/prognoze.php?section=prognoze_specp&param=pomorci" target="_blank" rel="noopener">DHMZ za pomorce</a>.</p>
   </div>
 </div></section>"""
 page('more.html', 'Stanje mora uživo', 'Temperatura mora, vjetar i valovi u Rijeci i duž hrvatske obale uživo, s prognozom za 5 dana.', 'inner', 'more.html', mo)

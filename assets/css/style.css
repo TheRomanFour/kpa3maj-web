@@ -745,3 +745,5 @@ i[data-r]{font-style:normal;font:700 .78rem var(--f-display);padding:.25rem .55r
   .cond-bar__more svg{width:14px;height:14px}
 }
 @media (max-width:360px){.cond-bar__live{display:none}}
+
+.coast sup{font:700 .58rem var(--f-display);color:var(--muted);letter-spacing:.02em;margin-left:.15rem;vertical-align:super}

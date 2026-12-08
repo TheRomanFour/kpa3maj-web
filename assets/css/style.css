@@ -461,14 +461,6 @@ details.archive .archive__body{padding-top:1rem;font-size:1rem}
   .lb__thumbs button{width:52px;height:40px}
 }
 
-/* plutajući gumb „Zaroni s nama” na mobitelu */
-.m-cta{display:none}
-@media (max-width:640px){
-  .m-cta{display:flex;position:fixed;left:1rem;right:1rem;bottom:calc(.8rem + env(safe-area-inset-bottom));z-index:45;justify-content:center;
-    transform:translateY(160%);transition:transform .4s var(--ease);box-shadow:0 10px 30px -8px rgba(3,19,31,.5)}
-  .m-cta.show{transform:none}
-  .nav-open .m-cta{transform:translateY(160%)}
-}
 @media (hover:none){.post:hover .post__img img,.album:hover img,.gallery button:hover img{transform:none}}
 @media (max-width:640px){.lb{background:#03131F}}
 
@@ -490,3 +482,25 @@ details.archive .archive__body{padding-top:1rem;font-size:1rem}
   .gauge.drag .gauge__mark{opacity:1;transform:translateY(-50%) scale(1.1)}
 }
 @media (max-width:900px) and (prefers-reduced-motion:reduce){.gauge__mark{transition:none}}
+
+/* „Zaroni s nama” u izborniku (samo mobitel/tablet) */
+.nav .nav-cta{display:none}
+@media (max-width:1100px){
+  .nav .nav-cta{display:inline-flex;margin-top:1.6rem;font-size:1.25rem;padding:1rem 2rem;color:#1A0B00;border-radius:999px;box-shadow:none}
+  .nav .nav-cta:hover{background:var(--bova)}
+}
+
+/* plutajući „Zaroni s nama” (mobitel) – tih, staklast, ne skače */
+.m-cta{display:none}
+@media (max-width:900px){
+  .m-cta{display:inline-flex;align-items:center;gap:.6rem;position:fixed;left:1rem;bottom:calc(1.4rem + env(safe-area-inset-bottom));z-index:45;
+    padding:.8rem 1.15rem .8rem .95rem;border-radius:999px;text-decoration:none;font:700 .98rem/1 var(--f-display);
+    color:#EAF6F6;background:rgba(6,35,56,.82);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);
+    border:1px solid rgba(143,209,200,.28);box-shadow:0 10px 28px -10px rgba(3,19,31,.6);
+    opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s}
+  .m-cta.show{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s}
+  .m-cta__dot{width:10px;height:10px;border-radius:50%;background:var(--bova);box-shadow:0 0 0 4px rgba(255,122,26,.22);animation:mctaPulse 2.6s ease-in-out infinite}
+  :root[data-theme="dark"] .m-cta{background:rgba(234,246,246,.9);color:var(--deep);border-color:rgba(6,35,56,.12)}
+  .nav-open .m-cta{opacity:0;visibility:hidden}
+}
+@keyframes mctaPulse{50%{box-shadow:0 0 0 7px rgba(255,122,26,0)}}

@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
-VERSION = '4'
+VERSION = '6'
 # Brojevi telefona privremeno skriveni (originali u brojevi-telefona-original.json, izvan repozitorija)
 TEL_DEZURSTVA = '09X XXX XXXX'
 
@@ -27,7 +27,7 @@ NAV = [('vijesti.html', 'Vijesti'), ('klub.html', 'Klub'), ('tecajevi.html', 'Te
        ('ekologija.html', 'Ekologija'), ('galerija.html', 'Galerija'), ('clanstvo.html', 'Članstvo'), ('kontakt.html', 'Kontakt')]
 
 def head(title, desc, page, current):
-    nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in NAV)
+    nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in NAV) + '<a class="btn nav-cta" href="kontakt.html">Zaroni s nama</a>'
     full_title = title if page == 'home' else f'{title} – KPA „3. maj” Rijeka'
     return f'''<!doctype html>
 <html lang="hr">
@@ -82,7 +82,7 @@ FOOT = '''</main>
     <div class="foot-legal"><span>© <span data-year>2026</span> Klub podvodnih aktivnosti „3. maj” Rijeka</span><span>Član Hrvatskog ronilačkog saveza i Društva sportova na moru „3. maj”</span></div>
   </div>
 </footer>
-<a class="btn m-cta" href="kontakt.html">Zaroni s nama</a>
+<a class="m-cta" href="kontakt.html"><span class="m-cta__dot" aria-hidden="true"></span>Zaroni s nama</a>
 <script src="assets/js/main.js?v=''' + VERSION + '''" defer></script>
 '''
 

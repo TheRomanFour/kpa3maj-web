@@ -31,7 +31,11 @@
         items = demo.concat(items.filter(i => !ids.has(i.id)));
         const del = new Set(JSON.parse(localStorage.getItem('kpa-demo-deleted') || '[]'));
         items = items.filter(i => !del.has(i.id));
-        document.body.insertAdjacentHTML('beforeend', '<div class="demo-bar">Demo: prikazane su i testne vijesti iz ovog preglednika</div>');
+        document.body.insertAdjacentHTML('beforeend', '<div class="demo-bar">Prikazane su i tvoje testne vijesti (vidiš ih samo ti) <button type="button">Obriši testne</button></div>');
+        document.querySelector('.demo-bar button').onclick = () => {
+          ['kpa-demo-news', 'kpa-demo-deleted', 'kpa-demo-vrste'].forEach(k => localStorage.removeItem(k));
+          location.reload();
+        };
       }
     } catch (e) {}
     items.sort((a, b) => b.date.localeCompare(a.date));

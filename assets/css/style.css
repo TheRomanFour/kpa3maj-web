@@ -584,3 +584,7 @@ details.archive .archive__body{padding-top:1rem;font-size:1rem}
   .site-head:not(.is-hidden)~main .filterbar{top:62px}
   .fb-search .search input{padding:.7rem 1rem .7rem 2.6rem}
 }
+
+.demo-bar{display:flex;align-items:center;gap:.7rem;max-width:calc(100vw - 2rem)}
+.demo-bar button{border:0;border-radius:999px;background:#1A0B00;color:#fff;font:700 .8rem var(--f-display);padding:.4rem .75rem;cursor:pointer}
+@media (max-width:900px){.demo-bar{bottom:auto;top:70px;left:1rem;right:1rem;font-size:.8rem}}

@@ -25,6 +25,15 @@ $paras = array_values(array_filter(array_map('clean_para', (array)($b['body'] ??
 $vrste = json_decode(@file_get_contents(ROOT . '/data/vrste.json') ?: '[]', true) ?: [];
 $cat = (string)($b['cat'] ?? 'klub');
 if (!in_array($cat, array_column($vrste, 'id'), true)) $cat = 'klub';
+$uron = null;
+if (is_array($b['uron'] ?? null)) {
+    $uron = [];
+    foreach (['mjesto' => 's', 'dubina' => 'n', 'trajanje' => 'n', 'tpov' => 'n', 'tdno' => 'n', 'vidljivost' => 'n', 'struja' => 's', 'ronilaca' => 'n', 'uvjeti' => 's', 'napomena' => 's'] as $k => $t) {
+        if (!isset($b['uron'][$k]) || $b['uron'][$k] === '') continue;
+        $uron[$k] = $t === 'n' ? round((float)$b['uron'][$k], 1) : mb_substr(trim(strip_tags((string)$b['uron'][$k])), 0, 200);
+    }
+    if (!$uron) $uron = null;
+}
 $images = [];
 foreach ((array)($b['images'] ?? []) as $img) {
     if (!is_array($img) || !isset($img[0]) || !preg_match('#^[A-Za-z0-9/_. -]+$#', (string)$img[0]) || str_contains((string)$img[0], '..')) continue;
@@ -33,7 +42,7 @@ foreach ((array)($b['images'] ?? []) as $img) {
 
 $id = (string)($b['id'] ?? '');
 $saved = null;
-with_news(function ($items) use (&$id, $title, $date, $cat, $paras, $images, &$saved) {
+with_news(function ($items) use (&$id, $title, $date, $cat, $paras, $images, $uron, &$saved) {
     $existing = array_column($items, 'id');
     if ($id === '' || !in_array($id, $existing, true)) {
         $base = $date . '-' . slugify($title); $id = $base; $n = 2;
@@ -44,7 +53,7 @@ with_news(function ($items) use (&$id, $title, $date, $cat, $paras, $images, &$s
         $k = array_search($id, $existing, true);
     }
     [$y, $m, $d] = explode('-', $date);
-    $items[$k] = ['id' => $id, 'date' => $date, 'dateLabel' => "$d.$m.$y.", 'title' => $title, 'cat' => $cat, 'body' => $paras, 'images' => $images,
+    $items[$k] = ['id' => $id, 'date' => $date, 'dateLabel' => "$d.$m.$y.", 'title' => $title, 'cat' => $cat, 'body' => $paras, 'images' => $images] + ($uron ? ['uron' => $uron] : []) + [
                   'author' => $_SESSION['user'], 'updated' => date('c')];
     $saved = $items[$k];
     return ['items' => $items];

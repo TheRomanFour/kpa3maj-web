@@ -49,22 +49,40 @@
      zimi izmiješan stupac (gotovo ista temperatura do dna), ljeti topao površinski sloj,
      termoklina i hladnija dubinska voda. Ovo je ORIJENTACIJSKA procjena, ne mjerenje. */
   //                 sij   velj  ožu   tra   svi   lip   srp   kol   ruj   lis   stu   pro
-  const DEEP     = [12.5, 11.8, 11.6, 12.0, 12.8, 13.8, 14.6, 15.2, 15.8, 16.3, 15.8, 14.6]; // °C na ~40 m
-  const MIXED    = [  60,   60,   50,   14,   10,    9,   11,   14,   20,   28,   40,   55]; // dubina izmiješanog sloja, m
-  const THICK    = [  12,   12,   12,    8,    8,    8,    9,   10,   10,   12,   12,   12]; // debljina termokline, m
-  function profile(T0, month) {
-    const m = month - 1, Td = DEEP[m], mld = MIXED[m], th = THICK[m];
+  const DEEP     = [14.0, 12.3, 11.8, 12.0, 12.8, 13.8, 14.6, 15.2, 15.8, 16.3, 16.2, 15.8]; // °C na ~40 m
+  const MIXED    = [  26,   40,   55,   14,   10,    9,   11,   14,   20,   28,   24,   16]; // dubina izmiješanog sloja, m
+  const THICK    = [  20,   20,   15,    8,    8,    8,    9,   10,   10,   12,   16,   20]; // debljina prijelaznog sloja, m
+  function profile(T0, month, anchor) {
+    const m = month - 1, mld = MIXED[m], th = THICK[m];
+    let Td = DEEP[m];
+    // kalibracija prema stvarnom uronu kluba: temperatura na dnu na poznatoj dubini
+    if (anchor && anchor.t != null && anchor.z > 3) {
+      const f = 1 / (1 + Math.exp((anchor.z - (mld + th / 2)) / (th / 4.4)));
+      if (f < 0.95) Td = (anchor.t - T0 * f) / (1 - f);
+    }
+    const at = z => Td + (T0 - Td) / (1 + Math.exp((z - (mld + th / 2)) / (th / 4.4))); // 1 iznad termokline, 0 ispod
     return z => {
       if (T0 == null) return null;
-      const f = 1 / (1 + Math.exp((z - (mld + th / 2)) / (th / 4.4))); // 1 iznad termokline, 0 ispod
-      return Td + (T0 - Td) * f;
+      // ispod dubine izmjerenog urona ne ekstrapoliramo – ostaje izmjerena vrijednost
+      if (anchor && anchor.t != null && z > anchor.z) return anchor.t;
+      return at(z);
     };
   }
   window.KPA = Object.assign(window.KPA || {}, { seaProfile: null });
-  function publishProfile(T0) {
+  function publishProfile(T0, anchor) {
     const now = new Date();
-    KPA.seaProfile = { T0, at: profile(T0, now.getMonth() + 1) };
+    KPA.seaProfile = { T0, at: profile(T0, now.getMonth() + 1, anchor) };
     document.dispatchEvent(new CustomEvent('kpa:sea'));
+  }
+  // najnoviji uron kluba (zadnjih 7 dana) s izmjerenom temperaturom
+  async function clubDive() {
+    try {
+      const list = await (await fetch('data/vijesti.json', { cache: 'no-cache' })).json();
+      const lim = Date.now() - 7 * 864e5;
+      const it = list.find(i => i.uron && (i.uron.tpov != null || i.uron.tdno != null) && new Date(i.date + 'T12:00') >= lim);
+      if (!it) return null;
+      return { tpov: it.uron.tpov, tdno: it.uron.tdno, z: it.uron.dubina, date: it.date, title: it.title, id: it.id };
+    } catch (e) { return null; }
   }
 
   async function getJSON(url, key, ttlMin = 15) {
@@ -91,9 +109,11 @@
     if (!pill && !bar) return;
     let d;
     try { d = await rijekaNow(); } catch (e) { if (bar) bar.hidden = true; if (pill) pill.hidden = true; return; }
-    const sst = d.m.sea_surface_temperature, wv = d.m.wave_height, wi = wind(d.w.wind_speed_10m, d.w.wind_direction_10m);
-    if (sst != null) publishProfile(sst);
-    if (pill && sst != null) { pill.querySelector('b').textContent = `${nf(sst)} °C`; pill.hidden = false; pill.title = `Temperatura mora kod Rijeke, ${d.m.time.slice(11)} h`; }
+    const dive = await clubDive();
+    const sst = dive && dive.tpov != null ? dive.tpov : d.m.sea_surface_temperature, wv = d.m.wave_height, wi = wind(d.w.wind_speed_10m, d.w.wind_direction_10m);
+    if (sst != null) publishProfile(sst, dive && dive.tdno != null ? { t: dive.tdno, z: dive.z || 20 } : null);
+    if (pill && dive && dive.tpov != null) pill.dataset.src = 'klub';
+    if (pill && sst != null) { pill.querySelector('b').textContent = `${nf(sst)} °C`; pill.hidden = false; pill.title = dive && dive.tpov != null ? `Izmjereno na uronu kluba ${dive.date.slice(8, 10)}.${dive.date.slice(5, 7)}.` : `Temperatura mora kod Rijeke (model), ${d.m.time.slice(11)} h`; }
     if (bar) {
       bar.querySelector('[data-c="air"]').textContent = `${nf(d.w.temperature_2m)} °C`;
       bar.querySelector('[data-c="wind"]').textContent = wi.short;
@@ -120,14 +140,18 @@
         Object.keys(sstDaily).forEach(k => sstDaily[k] = sstDaily[k].reduce((a, b) => a + b, 0) / sstDaily[k].length);
       } catch (e) {}
       const c = m.current, cw = w.current, wi = wind(cw.wind_speed_10m, cw.wind_direction_10m), r = diveRating(c.wave_height, cw.wind_gusts_10m);
+      const dive = await clubDive();
+      const T0 = dive && dive.tpov != null ? dive.tpov : c.sea_surface_temperature;
+      const anchor = dive && dive.tdno != null ? { t: dive.tdno, z: dive.z || 20 } : null;
+      const seaNote = dive && dive.tpov != null ? `izmjereno na <a href="vijest.html?id=${encodeURIComponent(dive.id)}">uronu kluba</a> ${dive.date.slice(8, 10)}.${dive.date.slice(5, 7)}.` : 'model za otvoreno more';
       now.innerHTML = `
-        <div class="cond cond--sea"><span>More</span><strong>${nf(c.sea_surface_temperature)} °C</strong><small>temperatura površine</small></div>
+        <div class="cond cond--sea"><span>More</span><strong>${nf(T0)} °C</strong><small>${seaNote}</small></div>
         <div class="cond"><span>Zrak</span><strong>${nf(cw.temperature_2m)} °C</strong><small>${sky(cw.weather_code)}</small></div>
         <div class="cond"><span>Vjetar</span><strong>${nf(cw.wind_speed_10m, 0)} <em>km/h</em></strong><small>${wi.name ? `${wi.strength} ${wi.name} (${wi.dir})` : 'tiho'} · udari ${nf(cw.wind_gusts_10m, 0)} km/h</small></div>
         <div class="cond"><span>Valovi</span><strong>${nf(c.wave_height)} <em>m</em></strong><small>period ${nf(c.wave_period)} s</small></div>
         ${r ? `<div class="cond cond--dive" data-r="${r.k}"><span>Za ronjenje</span><strong>${r.t}</strong><small>orijentacijski, prema valovima i udarima vjetra</small></div>` : ''}`;
       document.querySelector('[data-more-time]').textContent = `Ažurirano ${c.time.slice(11)} h · ${c.time.slice(8, 10)}.${c.time.slice(5, 7)}.${c.time.slice(0, 4)}.`;
-      drawProfile(c.sea_surface_temperature);
+      drawProfile(T0, anchor);
       const days = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub'];
       const fc = document.querySelector('[data-more-forecast]');
       fc.innerHTML = w.daily.time.map((t, i) => {
@@ -160,10 +184,10 @@
     } catch (e) { tb.innerHTML = '<tr><td colspan="6" class="empty">Podaci za obalu trenutno nisu dostupni.</td></tr>'; }
   }
 
-  function drawProfile(T0) {
+  function drawProfile(T0, anchor) {
     const el = document.querySelector('[data-more-profile]');
     if (!el || T0 == null) return;
-    const f = profile(T0, new Date().getMonth() + 1), maxZ = 40;
+    const f = profile(T0, new Date().getMonth() + 1, anchor), maxZ = 40;
     const pts = []; for (let z = 0; z <= maxZ; z += 1) pts.push([f(z), z]);
     const tMin = Math.floor(Math.min(...pts.map(p => p[0])) - 1), tMax = Math.ceil(Math.max(...pts.map(p => p[0])) + 1);
     const W = 520, H = 300, L = 46, T = 18, R = 16, B = 34;

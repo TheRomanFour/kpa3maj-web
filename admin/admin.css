@@ -105,3 +105,15 @@
 .a-ai-note{font-size:.85rem;color:var(--muted)}
 textarea.ai-filled{animation:aiGlow 1.4s var(--ease)}
 @keyframes aiGlow{0%{box-shadow:0 0 0 4px color-mix(in srgb,var(--bova) 45%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+
+.a-dive{border:1px solid var(--line);border-radius:var(--r-m);padding:.2rem 1rem;background:color-mix(in srgb,var(--kvarner) 4%,transparent)}
+.a-dive[open]{padding-bottom:1rem}
+.a-dive summary{cursor:pointer;font:700 .98rem var(--f-display);padding:.7rem 0;list-style:none}
+.a-dive summary::before{content:"+ ";color:var(--bova)}
+.a-dive[open] summary::before{content:"− "}
+.a-dive summary small{font:400 .82rem var(--f-body);color:var(--muted);margin-left:.4rem}
+.a-dive-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+.a-dive-grid label{font-size:.85rem}
+.a-dive-grid input,.a-dive-grid select{padding:.55rem .7rem!important;font-size:.95rem!important}
+.a-dive-wide{grid-column:span 2}
+@media (max-width:640px){.a-dive-grid{grid-template-columns:1fr 1fr}.a-dive-wide{grid-column:1/-1}}

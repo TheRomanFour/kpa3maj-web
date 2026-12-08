@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css?v=10">
-<link rel="stylesheet" href="admin.css?v=13">
+<link rel="stylesheet" href="admin.css?v=14">
 <script>try{var t=localStorage.getItem('kpa-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 </head>
 <body class="admin">
@@ -80,6 +80,21 @@
         <button class="btn btn--sea a-small" type="button" data-addcat>Dodaj vrstu</button>
       </div>
       <label>Tekst<textarea name="body" rows="9" placeholder="Napiši tekst vijesti – ili samo par riječi što se dogodilo pa klikni ✨ Složi tekst. Prazan red započinje novi odlomak."></textarea></label>
+      <details class="a-dive" data-dive>
+        <summary>Podaci o uronu <small>neobavezno – ispisuju se na dnu vijesti, a AI ih može koristiti</small></summary>
+        <div class="a-dive-grid">
+          <label>Mjesto urona<input name="d_mjesto" maxlength="80" placeholder="npr. Kantrida, ispred kluba"></label>
+          <label>Najveća dubina (m)<input name="d_dubina" inputmode="decimal" placeholder="npr. 24"></label>
+          <label>Trajanje (min)<input name="d_trajanje" inputmode="numeric" placeholder="npr. 45"></label>
+          <label>More na površini (°C)<input name="d_tpov" inputmode="decimal" placeholder="npr. 14"></label>
+          <label>More na dnu (°C)<input name="d_tdno" inputmode="decimal" placeholder="npr. 15"></label>
+          <label>Vidljivost (m)<input name="d_vidljivost" inputmode="decimal" placeholder="npr. 12"></label>
+          <label>Struja<select name="d_struja"><option value="">–</option><option>nema</option><option>slaba</option><option>umjerena</option><option>jaka</option></select></label>
+          <label>Broj ronilaca<input name="d_ronilaca" inputmode="numeric" placeholder="npr. 8"></label>
+          <label class="a-dive-wide">Vrijeme i more<input name="d_uvjeti" maxlength="100" placeholder="npr. sunčano, slaba bura, mirno more"></label>
+          <label class="a-dive-wide">Što smo vidjeli / napomena<input name="d_napomena" maxlength="200" placeholder="npr. hobotnica, jastog, puno gorgonija"></label>
+        </div>
+      </details>
       <div class="a-ai">
         <button class="btn btn--sea a-small" type="button" data-ai><span aria-hidden="true">✨</span> Složi tekst</button>
         <span class="a-ai-hint" data-ai-status>Napiši par riječi (tko, što, gdje) i dodaj fotografije – AI složi naslov i tekst. Prije objave sve pregledaj.</span>
@@ -116,7 +131,7 @@
 
 <div class="a-toast" role="status" aria-live="polite"></div>
 <script src="github.js?v=1" defer></script>
-<script src="ai.js?v=1" defer></script>
-<script src="admin.js?v=11" defer></script>
+<script src="ai.js?v=2" defer></script>
+<script src="admin.js?v=12" defer></script>
 </body>
 </html>

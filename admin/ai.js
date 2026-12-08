@@ -29,9 +29,12 @@ Pravila:
     return { inline_data: { mime_type: mime, data: b64 } };
   }
 
-  function buildRequest({ note, date, vrste, title, photos }) {
+  const DIVE_LABELS = { mjesto: 'mjesto urona', dubina: 'najveća dubina (m)', trajanje: 'trajanje (min)', tpov: 'more na površini (°C)', tdno: 'more na dnu (°C)', vidljivost: 'vidljivost (m)', struja: 'struja', ronilaca: 'broj ronilaca', uvjeti: 'vrijeme i more', napomena: 'viđeno / napomena' };
+  function buildRequest({ note, date, vrste, title, photos, dive }) {
+    const diveText = dive ? '\nPodaci iz ronilačkog dnevnika (ispisuju se ispod vijesti kao tablica, pa ih ne nabrajaj sve – iskoristi samo zanimljivosti, npr. dubinu, vidljivost ili što ste vidjeli):\n' +
+      Object.entries(dive).map(([k, v]) => `- ${DIVE_LABELS[k] || k}: ${v}`).join('\n') : '';
     const parts = [{ text:
-`Bilješka člana: ${note.trim()}
+`Bilješka člana: ${note.trim()}${diveText}
 ${title ? `Radni naslov: ${title}\n` : ''}Datum događaja: ${date}
 Broj fotografija: ${photos.length}
 Moguće vrste (id: naziv): ${vrste.map(v => `${v.id}: ${v.label}`).join('; ')}` }];

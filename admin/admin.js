@@ -42,6 +42,22 @@
     if (!/<a /.test(out)) out = out.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
     return out;
   }
+  // dnevnik urona: polja forme <-> objekt u vijesti
+  const DIVE = { mjesto: 's', dubina: 'n', trajanje: 'n', tpov: 'n', tdno: 'n', vidljivost: 'n', struja: 's', ronilaca: 'n', uvjeti: 's', napomena: 's' };
+  function readDive() {
+    const o = {};
+    for (const [k, t] of Object.entries(DIVE)) {
+      const v = (form['d_' + k].value || '').trim();
+      if (!v) continue;
+      if (t === 'n') { const n = parseFloat(v.replace(',', '.')); if (!isNaN(n)) o[k] = n; }
+      else o[k] = v.slice(0, 200);
+    }
+    return Object.keys(o).length ? o : null;
+  }
+  function fillDive(d) {
+    for (const k of Object.keys(DIVE)) form['d_' + k].value = d && d[k] != null ? String(d[k]).replace('.', ',') : '';
+    $('[data-dive]').open = !!d;
+  }
   const catLabel = id => (vrste.find(v => v.id === id) || { label: 'Klupski život' }).label;
   async function loadVrste() {
     if (mode === 'github') return; // učitava se zajedno s vijestima iz repozitorija
@@ -205,6 +221,7 @@
     form.title.value = item ? item.title : '';
     form.date.value = toHR(item ? item.date : today());
     fillCats(item ? (item.cat || 'klub') : 'klub');
+    fillDive(item && item.uron);
     form.body.value = item ? (item.body || []).join('\n\n') : '';
     $('[data-ed-title]').textContent = item ? 'Uredi vijest' : 'Nova vijest';
     $('[data-save]').textContent = item ? 'Spremi promjene' : 'Objavi';
@@ -229,6 +246,7 @@
   form.date.addEventListener('blur', () => { const iso = parseHR(form.date.value); if (iso) form.date.value = toHR(iso); });
 
   form.cat.addEventListener('change', () => {
+    if (['izlet', 'tecaj'].includes(form.cat.value)) $('[data-dive]').open = true;
     const n = form.cat.value === '__new';
     $('.a-newcat').hidden = !n;
     if (n) form.newcat.focus();
@@ -305,7 +323,7 @@
       const date = parseHR(form.date.value) || today();
       const res = await getAI().compose({
         note, date: toHR(date), title: form.title.value.trim(),
-        vrste, photos: photos.filter(p => p.url).map(p => p.url)
+        vrste, photos: photos.filter(p => p.url).map(p => p.url), dive: readDive()
       });
       aiUndo = { title: form.title.value, body: form.body.value, cat: form.cat.value };
       if (res.title) form.title.value = res.title;
@@ -397,13 +415,14 @@
     if (!date) { err.textContent = 'Datum upiši kao dan.mjesec.godina, npr. 8.12.2026.'; form.date.focus(); return; }
     const body = form.body.value.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
     const images = photos.filter(p => p.img).map(p => p.img);
+    const uron = readDive();
     const btn = $('[data-save]'); btn.disabled = true;
     try {
       if (mode === 'demo') {
         const demo = JSON.parse(localStorage.getItem('kpa-demo-news') || '[]');
         const id = editing ? editing.id : date + '-' + slug(title) + '-demo';
         const [y, m, d] = date.split('-');
-        const item = { id, date, dateLabel: `${d}.${m}.${y}.`, cat, title, body: body.map(p => esc(p).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')), images };
+        const item = { id, date, dateLabel: `${d}.${m}.${y}.`, cat, title, ...(uron ? { uron } : {}), body: body.map(p => esc(p).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')), images };
         const k = demo.findIndex(x => x.id === id); k >= 0 ? demo[k] = item : demo.unshift(item);
         try { localStorage.setItem('kpa-demo-news', JSON.stringify(demo)); }
         catch (e) { throw new Error('Preglednik nema više mjesta za demo fotografije. Ukloni neke pa pokušaj ponovno.'); }
@@ -419,7 +438,7 @@
             const base = date + '-' + slug(title); id = base; let n = 2;
             while (list.some(x => x.id === id)) id = base + '-' + n++;
           }
-          const item = { id, date, dateLabel: `${d}.${m}.${y}.`, title, cat, body: body.map(cleanPara).filter(Boolean), images, author: who, updated: new Date().toISOString() };
+          const item = { id, date, dateLabel: `${d}.${m}.${y}.`, title, cat, body: body.map(cleanPara).filter(Boolean), images, ...(uron ? { uron } : {}), author: who, updated: new Date().toISOString() };
           const k = list.findIndex(x => x.id === id); k >= 0 ? list[k] = item : list.push(item);
           list.sort((a, b) => b.date.localeCompare(a.date));
           return { news: list, files };
@@ -427,7 +446,7 @@
         photos.forEach(p => delete p.pending);
         news = r.news;
       } else {
-        await api('news.php', { id: editing ? editing.id : '', title, date, cat, body, images });
+        await api('news.php', { id: editing ? editing.id : '', title, date, cat, body, images, uron });
       }
       dlg.close(); toast(mode === 'github' ? 'Spremljeno. Na stranici će biti za 1–2 minute.' : editing ? 'Promjene su spremljene.' : 'Vijest je objavljena.');
       await loadNews();

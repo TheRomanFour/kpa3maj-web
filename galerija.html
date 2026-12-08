@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
 <script>try{var t=localStorage.getItem('kpa-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 </head>
 <body class="page-inner">
@@ -34,11 +34,15 @@
 <main id="sadrzaj">
 <section class="page-head"><div class="wrap"><h1>Galerija</h1><p>Albumi iz vijesti, po vrsti događanja i godini, te stari albumi s prve stranice kluba.</p></div></section>
 <section class="section section--tight"><div class="wrap">
-  <div class="filterbar">
-    <div class="cats" role="group" aria-label="Vrsta"></div>
-    <div class="yearbar" role="group" aria-label="Godina"></div>
+<div class="filterbar">
+    <div class="fb-search"><label class="search"><span class="sr">Pretraži</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" placeholder="Pretraži albume, npr. gita, Lepenice…" autocomplete="off" enterkeyhint="search"></label></div>
+    <div class="fb-row">
+      <button class="icon-btn fb-search-btn" type="button" aria-label="Pretraži" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      <div class="cats" role="group" aria-label="Vrsta"></div>
+      <div class="yearbar" role="group" aria-label="Godina"></div>
+    </div>
   </div>
-  <p data-count style="color:var(--muted);margin:1rem 0 0"></p>
+  <p class="fb-count" data-count></p>
   <div class="albums" data-news="gallery" style="margin-top:1rem"></div>
 </div></section></main>
 <footer class="site-foot">
@@ -58,7 +62,7 @@
   </div>
 </footer>
 <a class="m-cta" href="kontakt.html"><span class="m-cta__dot" aria-hidden="true"></span>Zaroni s nama</a>
-<script src="assets/js/main.js?v=8" defer></script>
-<script src="assets/js/news.js?v=8" defer></script>
+<script src="assets/js/main.js?v=9" defer></script>
+<script src="assets/js/news.js?v=9" defer></script>
 </body>
 </html>

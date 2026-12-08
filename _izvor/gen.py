@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
-VERSION = '8'
+VERSION = '9'
 # Brojevi telefona privremeno skriveni (originali u brojevi-telefona-original.json, izvan repozitorija)
 TEL_DEZURSTVA = '09X XXX XXXX'
 
@@ -211,15 +211,16 @@ page('index.html', 'KPA „3. maj” Rijeka – Zaroni s nama', 'Klub podvodnih 
 # =====================================================================
 vij = page_head('Vijesti', 'Sve što se događalo u klubu od 2007. do danas: natjecanja, eko akcije, tečajevi i izleti.') + f'''
 <section class="section section--tight"><div class="wrap">
-  <div class="filters">
-    <label class="search"><span class="sr">Pretraži vijesti</span>{ICON['search']}<input type="search" placeholder="Pretraži, npr. Lepenice, supovi, R1…" autocomplete="off"></label>
-    <span data-count style="color:var(--muted)"></span>
+<div class="filterbar">
+    <div class="fb-search"><label class="search"><span class="sr">Pretraži</span>{ICON['search']}<input type="search" placeholder="Pretraži vijesti, npr. Lepenice, supovi, R1…" autocomplete="off" enterkeyhint="search"></label></div>
+    <div class="fb-row">
+      <button class="icon-btn fb-search-btn" type="button" aria-label="Pretraži" aria-expanded="false">{ICON['search']}</button>
+      <div class="cats" role="group" aria-label="Vrsta"></div>
+      <div class="yearbar" role="group" aria-label="Godina"></div>
+    </div>
   </div>
-  <div class="filterbar">
-    <div class="cats" role="group" aria-label="Vrsta"></div>
-    <div class="yearbar" role="group" aria-label="Godina"></div>
-  </div>
-  <div class="grid" data-news="list" aria-live="polite" style="margin-top:2rem"></div>
+  <p class="fb-count" data-count></p>
+  <div class="grid" data-news="list" aria-live="polite" style="margin-top:1.25rem"></div>
   <div class="more" hidden><button class="btn btn--sea" type="button">Prikaži još</button></div>
 </div></section>'''
 page('vijesti.html', 'Vijesti', 'Vijesti i arhiva Kluba podvodnih aktivnosti „3. maj” Rijeka od 2007. godine.', 'news', 'vijesti.html', vij,
@@ -407,13 +408,17 @@ page('ekologija.html', 'Ekologija i čišćenje podmorja', 'Eko akcije KPA „3.
 # =====================================================================
 # GALERIJA
 # =====================================================================
-gal = page_head('Galerija', 'Albumi iz vijesti, po vrsti događanja i godini, te stari albumi s prve stranice kluba.') + '''
+gal = page_head('Galerija', 'Albumi iz vijesti, po vrsti događanja i godini, te stari albumi s prve stranice kluba.') + f'''
 <section class="section section--tight"><div class="wrap">
-  <div class="filterbar">
-    <div class="cats" role="group" aria-label="Vrsta"></div>
-    <div class="yearbar" role="group" aria-label="Godina"></div>
+<div class="filterbar">
+    <div class="fb-search"><label class="search"><span class="sr">Pretraži</span>{ICON['search']}<input type="search" placeholder="Pretraži albume, npr. gita, Lepenice…" autocomplete="off" enterkeyhint="search"></label></div>
+    <div class="fb-row">
+      <button class="icon-btn fb-search-btn" type="button" aria-label="Pretraži" aria-expanded="false">{ICON['search']}</button>
+      <div class="cats" role="group" aria-label="Vrsta"></div>
+      <div class="yearbar" role="group" aria-label="Godina"></div>
+    </div>
   </div>
-  <p data-count style="color:var(--muted);margin:1rem 0 0"></p>
+  <p class="fb-count" data-count></p>
   <div class="albums" data-news="gallery" style="margin-top:1rem"></div>
 </div></section>'''
 page('galerija.html', 'Galerija', 'Fotogalerija Kluba podvodnih aktivnosti „3. maj” Rijeka.', 'inner', 'galerija.html', gal,

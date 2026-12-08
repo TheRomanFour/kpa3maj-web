@@ -88,6 +88,7 @@ Tekstovi stranica su obični HTML i mogu se mijenjati izravno. Skripta `_izvor/g
 
 ## Stranice vijesti, Google i dijeljenje
 - Svaka vijest ima svoju stranicu `vijesti/<id>.html` s naslovom, opisom, slikom i tekstom (za Facebook/WhatsApp preglede i Google). Stvara ih GitHub Action **Stranice vijesti** (`.github/workflows/vijesti.yml`) nakon svake promjene `data/vijesti.json`, zajedno sa `sitemap.xml` i `robots.txt`. Ne uređivati ručno.
+- Isti Action dijeli vijesti po godinama u `data/v/<godina>.json` uz sažetak `data/v/godine.json`; stranice dohvaćaju samo godine koje prikazuju (naslovnica 1–2 godine, popis i galerija po potrebi, pretraga sve). Izvor ostaje `data/vijesti.json` (njega uređuje admin); na Plus Hostingu podjelu radi PHP (`split_news` u `api/_lib.php`).
 - Dok nova vijest još nema stranicu (prvu minutu), `404.html` preusmjeri na `vijest.html?id=…`.
 - Javna adresa stranice je u `data/admin.json` → `"adresa"`. **Pri prelasku na kpa3maj.hr promijeniti je** (i pokrenuti `python3 _izvor/gen.py` te Action ili `python3 .github/scripts/vijesti.py .`).
 - Fontovi (Bricolage Grotesque, Atkinson Hyperlegible, licenca OFL) su u `assets/fonts` – stranica ne učitava ništa s Google servera.

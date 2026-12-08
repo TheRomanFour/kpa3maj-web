@@ -115,7 +115,7 @@
     const z = D && D.zrak, p = z && z.postaje && z.postaje[name];
     if (!p || p.t == null) return null;
     const at = dTime(z.datum, z.termin);
-    if (!at || Date.now() - at > 3 * 36e5) return null;
+    if (!at || Date.now() - at > 2 * 36e5) return null;
     return { t: p.t, at, name, vrijeme: p.vrijeme };
   }
   // more s DHMZ postaje: zadnje mjerenje (svježe = do 12 h)

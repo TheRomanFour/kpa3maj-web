@@ -70,9 +70,36 @@ function with_news(callable $fn) {
         $daily = $arh . '/vijesti-' . date('Y-m-d') . '.json';
         if (!is_file($daily)) @copy(NEWS_FILE, $daily);
         ftruncate($fp, 0); rewind($fp); fwrite($fp, $json); fflush($fp);
+        split_news($new);
     }
     flock($fp, LOCK_UN); fclose($fp);
     return $res;
+}
+
+/** Vijesti po godinama (data/v/<godina>.json) + sažetak data/v/godine.json – isto što radi .github/scripts/vijesti.py. */
+function split_news(array $items): void {
+    $dir = ROOT . '/data/v';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    $years = [];
+    foreach ($items as $it) $years[substr($it['date'], 0, 4)][] = $it;
+    krsort($years, SORT_STRING);
+    $meta = [];
+    foreach ($years as $y => $list) {
+        @file_put_contents("$dir/$y.json", json_encode($list, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", LOCK_EX);
+        $m = ['g' => (string)$y, 'vrste' => [], 'albumi' => []];
+        foreach ($list as $it) {
+            $c = ($it['cat'] ?? '') ?: 'klub';
+            $m['vrste'][$c] = ($m['vrste'][$c] ?? 0) + 1;
+            if (!empty($it['images'])) {
+                $a = $m['albumi'][$c] ?? [0, 0];
+                $m['albumi'][$c] = [$a[0] + 1, $a[1] + count($it['images'])];
+            }
+        }
+        $m['vrste'] = (object)$m['vrste']; $m['albumi'] = (object)$m['albumi'];
+        $meta[] = $m;
+    }
+    foreach (glob("$dir/[0-9][0-9][0-9][0-9].json") ?: [] as $f) if (!isset($years[basename($f, '.json')])) @unlink($f);
+    @file_put_contents("$dir/godine.json", json_encode(['godine' => $meta], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", LOCK_EX);
 }
 
 function slugify(string $s): string {

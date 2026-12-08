@@ -170,7 +170,7 @@
       location.reload();
     };
     const m = $('.a-mode');
-    if (mode === 'github') { m.hidden = false; m.classList.add('a-mode--ok'); m.textContent = `Spremanje izravno u GitHub repozitorij ${ghCfg.owner}/${ghCfg.repo}. Promjene su na stranici vidljive za 1–2 minute.`; }
+    if (mode === 'github') { m.hidden = false; m.classList.add('a-mode--ok'); m.textContent = `Spremanje izravno u GitHub repozitorij ${ghCfg.owner}/${ghCfg.repo}. Promjene su na stranici vidljive za 2–3 minute.`; }
     await loadNews();
   }
 
@@ -449,7 +449,7 @@
       } else {
         await api('news.php', { id: editing ? editing.id : '', title, date, cat, body, images, uron });
       }
-      dlg.close(); toast(mode === 'github' ? 'Spremljeno. Na stranici će biti za 1–2 minute.' : editing ? 'Promjene su spremljene.' : 'Vijest je objavljena.');
+      dlg.close(); toast(mode === 'github' ? 'Spremljeno. Na stranici će biti za 2–3 minute.' : editing ? 'Promjene su spremljene.' : 'Vijest je objavljena.');
       await loadNews();
     } catch (x) { err.textContent = x.message; $('[data-progress]').textContent = ''; }
     btn.disabled = false;

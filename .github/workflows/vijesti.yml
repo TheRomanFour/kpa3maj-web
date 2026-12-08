@@ -1,5 +1,5 @@
 # Nakon svake promjene vijesti stvori zasebnu stranicu za svaku vijest (vijesti/<id>.html),
-# sitemap.xml i robots.txt – da Facebook, WhatsApp i Google vide naslov, opis i sliku vijesti.
+# podjelu vijesti po godinama (data/v), sitemap.xml i robots.txt – da Facebook, WhatsApp i Google vide naslov, opis i sliku vijesti.
 name: Stranice vijesti
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
         run: python3 .github/scripts/vijesti.py .
       - name: Spremi promjene
         run: |
-          git add -A vijesti sitemap.xml robots.txt
+          git add -A vijesti data/v sitemap.xml robots.txt
           if git diff --cached --quiet; then echo "Nema promjena."; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Stranice vijesti i sitemap"
           for i in 1 2 3 4 5; do

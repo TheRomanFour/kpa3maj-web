@@ -1,6 +1,8 @@
 # Stvara zasebnu HTML stranicu za svaku vijest (vijesti/<id>.html), sitemap.xml i robots.txt.
 # Zašto: Facebook, WhatsApp i Google ne izvršavaju JavaScript, pa im svaka vijest
 # treba vlastiti naslov, opis, sliku i tekst već u HTML-u.
+# Uz to dijeli vijesti po godinama (data/v/<godina>.json + data/v/godine.json), da stranica
+# učitava samo godine koje prikazuje, a ne cijelu arhivu.
 # Pokreće ga GitHub Action (.github/workflows/vijesti.yml) nakon svake promjene vijesti,
 # a može i ručno:  python3 .github/scripts/vijesti.py  (iz korijena repozitorija)
 import html, json, os, re, sys
@@ -32,6 +34,21 @@ def url(it):
     return f'{OUT}/{it["id"]}.html'
 def safe_id(i):
     return re.fullmatch(r'[A-Za-z0-9._-]{1,120}', i or '') is not None
+
+def dive_box(u):
+    if not u:
+        return ''
+    n = lambda v: str(v).replace('.', ',')
+    has = lambda v: v is not None and v != ''
+    rows = [('Mjesto', u.get('mjesto')), ('Najveća dubina', has(u.get('dubina')) and f"{n(u['dubina'])} m"),
+            ('Trajanje', has(u.get('trajanje')) and f"{n(u['trajanje'])} min"), ('More na površini', has(u.get('tpov')) and f"{n(u['tpov'])} °C"),
+            ('More na dnu', has(u.get('tdno')) and f"{n(u['tdno'])} °C"), ('Vidljivost', has(u.get('vidljivost')) and f"{n(u['vidljivost'])} m"),
+            ('Struja', u.get('struja')), ('Ronilaca', u.get('ronilaca')), ('Vrijeme i more', u.get('uvjeti')), ('Viđeno', u.get('napomena'))]
+    rows = [(k, v) for k, v in rows if v or v == 0]
+    if not rows:
+        return ''
+    dl = ''.join(f'<div{" class=\"wide\"" if k in ("Vrijeme i more", "Viđeno", "Mjesto") else ""}><dt>{k}</dt><dd>{esc(v)}</dd></div>' for k, v in rows)
+    return f'<aside class="dive-log" aria-label="Podaci o uronu"><h2>Podaci o uronu</h2><dl>{dl}</dl></aside>'
 
 def page(k, it):
     title = it.get('title') or 'Vijest'
@@ -66,6 +83,7 @@ def page(k, it):
       <div class="article__date">{fdate(it['date'])}</div>
       <h1>{esc(title)}</h1>
       <div class="article__body prose">{body}</div>
+      {dive_box(it.get('uron'))}
       {f'<div class="gallery" data-lb>{gal}</div>' if gal else ''}
       <nav class="pager" aria-label="Druge vijesti">{pager(older, 'Starija vijest')}{pager(newer, 'Novija vijest')}</nav>'''
     s = re.sub(r'\s*<meta property="og:[^>]*>|\s*<meta name="twitter:[^>]*>|\s*<link rel="canonical"[^>]*>', '', tpl)
@@ -88,6 +106,33 @@ for k, it in enumerate(news):
 for f in os.listdir(P(OUT)):
     if f.endswith('.html') and f not in want:
         os.remove(P(OUT, f))
+
+# vijesti po godinama
+os.makedirs(P('data', 'v'), exist_ok=True)
+years = {}
+for it in news:
+    years.setdefault(it['date'][:4], []).append(it)
+def put(name, obj):
+    f = P('data', 'v', name)
+    txt = json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + '\n'
+    if not os.path.exists(f) or open(f, encoding='utf-8').read() != txt:
+        open(f, 'w', encoding='utf-8').write(txt)
+meta = []
+for y in sorted(years, reverse=True):
+    put(f'{y}.json', years[y])
+    # vrste: broj vijesti po vrsti; albumi: [broj vijesti sa slikama, broj slika] po vrsti
+    st = {'g': y, 'vrste': {}, 'albumi': {}}
+    for it in years[y]:
+        c = it.get('cat') or 'klub'
+        st['vrste'][c] = st['vrste'].get(c, 0) + 1
+        if it.get('images'):
+            a = st['albumi'].setdefault(c, [0, 0])
+            a[0] += 1; a[1] += len(it['images'])
+    meta.append(st)
+put('godine.json', {'godine': meta})
+for f in os.listdir(P('data', 'v')):
+    if re.fullmatch(r'\d{4}\.json', f) and f[:4] not in years:
+        os.remove(P('data', 'v', f))
 
 # sitemap.xml + robots.txt
 pages = ['', 'vijesti.html', 'klub.html', 'tecajevi.html', 'natjecanja.html', 'ekologija.html', 'galerija.html', 'more.html', 'clanstvo.html', 'kontakt.html']

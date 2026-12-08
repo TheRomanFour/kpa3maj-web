@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
-VERSION = '20'
+VERSION = '21'
 # Brojevi telefona privremeno skriveni (originali u brojevi-telefona-original.json, izvan repozitorija)
 TEL_DEZURSTVA = '09X XXX XXXX'
 # javna adresa stranice (za Facebook/WhatsApp preglede i Google) – mijenja se u data/admin.json "adresa"
@@ -434,6 +434,7 @@ gal = page_head('Galerija', 'Albumi iz vijesti, po vrsti događanja i godini, te
   </div>
   <p class="fb-count" data-count></p>
   <div class="albums" data-news="gallery" style="margin-top:1rem"></div>
+  <div class="more" hidden><button class="btn btn--sea" type="button">Prikaži još</button></div>
 </div></section>'''
 page('galerija.html', 'Galerija', 'Fotogalerija Kluba podvodnih aktivnosti „3. maj” Rijeka.', 'inner', 'galerija.html', gal,
      '<script src="assets/js/news.js?v=' + VERSION + '" defer></script>\n')

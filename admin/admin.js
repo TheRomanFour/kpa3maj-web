@@ -1,0 +1,219 @@
+/* KPA "3. maj" — uređivanje vijesti.
+   Na serveru s PHP-om (Plus Hosting) sprema preko api/*.php.
+   Bez PHP-a (GitHub Pages) radi u demo načinu: sve ostaje samo u ovom pregledniku. */
+(function () {
+  const $ = (s, el = document) => el.querySelector(s);
+  const API = '../api/';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const MONTHS = ['sij', 'velj', 'ožu', 'tra', 'svi', 'lip', 'srp', 'kol', 'ruj', 'lis', 'stu', 'pro'];
+  const fmt = iso => { const [y, m, d] = iso.split('-'); return `${+d}. ${MONTHS[m - 1]} ${y}.`; };
+  const thumbUrl = img => img[0].startsWith('data:') ? img[0] : '../media/' + img[0] + '-t.webp';
+
+  let mode = 'demo', csrf = '', setup = false, news = [], editing = null, photos = [], busy = 0;
+
+  function toast(msg) {
+    const t = $('.a-toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 3200);
+  }
+  async function api(file, data) {
+    const r = await fetch(API + file, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-CSRF': csrf }, body: JSON.stringify(data) });
+    let j; try { j = await r.json(); } catch (e) { throw new Error('Server nije odgovorio ispravno (' + r.status + ').'); }
+    if (!j.ok) throw new Error(j.error || 'Greška na serveru.');
+    if (j.csrf) csrf = j.csrf;
+    return j;
+  }
+
+  /* ---------- pokretanje ---------- */
+  async function init() {
+    try {
+      const r = await fetch(API + 'status.php', { credentials: 'same-origin', cache: 'no-store' });
+      const j = await r.json();
+      if (j && j.php) { mode = 'server'; csrf = j.csrf; setup = j.setup; if (j.user) return enter(j.user); }
+    } catch (e) { mode = 'demo'; }
+    if (mode === 'demo') {
+      const m = $('.a-mode'); m.hidden = false;
+      m.textContent = 'Demo način: ova kopija stranice nema server za spremanje. Vijesti koje dodaš vidjet ćeš samo ti, u ovom pregledniku. Za prijavu upiši bilo koje ime i lozinku „demo”.';
+      if (sessionStorage.getItem('kpa-demo-user')) return enter(sessionStorage.getItem('kpa-demo-user'));
+    }
+    showLogin();
+  }
+
+  function showLogin() {
+    $('#login').hidden = false; $('#dash').hidden = true;
+    const f = $('#login form');
+    if (setup) {
+      $('[data-setup-hint]').hidden = false; $('[data-setup-only]').hidden = false;
+      f.querySelector('h1').textContent = 'Postavi pristup';
+      f.querySelector('button').textContent = 'Spremi i prijavi se';
+      f.pass.autocomplete = 'new-password';
+    }
+    f.user.focus();
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const err = $('.a-err', f); err.textContent = '';
+      const user = f.user.value.trim(), pass = f.pass.value;
+      if (!user || !pass) { err.textContent = 'Upiši korisničko ime i lozinku.'; return; }
+      try {
+        if (mode === 'demo') {
+          if (pass !== 'demo') throw new Error('U demo načinu lozinka je „demo”.');
+          sessionStorage.setItem('kpa-demo-user', user); return enter(user);
+        }
+        if (setup && pass !== f.pass2.value) throw new Error('Lozinke se ne podudaraju.');
+        const j = await api(setup ? 'setup.php' : 'login.php', { user, pass });
+        setup = false; enter(j.user);
+      } catch (x) { err.textContent = x.message; }
+    };
+  }
+
+  async function enter(user) {
+    $('#login').hidden = true; $('#dash').hidden = false;
+    const u = $('.a-user'); u.hidden = false; $('span', u).textContent = user;
+    $('[data-logout]').onclick = async () => {
+      if (mode === 'demo') sessionStorage.removeItem('kpa-demo-user'); else { try { await api('login.php', { action: 'logout' }); } catch (e) {} }
+      location.reload();
+    };
+    await loadNews();
+  }
+
+  /* ---------- popis ---------- */
+  async function loadNews() {
+    const r = await fetch('../data/vijesti.json', { cache: 'no-store' });
+    news = await r.json();
+    if (mode === 'demo') {
+      const demo = JSON.parse(localStorage.getItem('kpa-demo-news') || '[]');
+      const del = new Set(JSON.parse(localStorage.getItem('kpa-demo-deleted') || '[]'));
+      const ids = new Set(demo.map(d => d.id));
+      news = demo.concat(news.filter(n => !ids.has(n.id) && !del.has(n.id)));
+    }
+    news.sort((a, b) => b.date.localeCompare(a.date));
+    renderList();
+  }
+  function renderList() {
+    const q = ($('[data-q]').value || '').toLowerCase();
+    const list = news.filter(n => !q || n.title.toLowerCase().includes(q)).slice(0, 120);
+    $('[data-list]').innerHTML = list.map(n => `<li><button data-id="${esc(n.id)}">
+      ${n.images && n.images[0] ? `<img src="${esc(thumbUrl(n.images[0]))}" alt="" loading="lazy">` : '<span class="ph"></span>'}
+      <span><strong>${esc(n.title)}</strong><span>${fmt(n.date)}${n.images && n.images.length ? ' · ' + n.images.length + ' fot.' : ''}</span></span>
+      <em>Uredi</em></button></li>`).join('') || '<li class="empty">Nema vijesti za ovaj upit.</li>';
+  }
+  $('[data-q]').addEventListener('input', renderList);
+  $('[data-list]').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openEditor(news.find(n => n.id === b.dataset.id)); });
+  $('[data-new]').addEventListener('click', () => openEditor(null));
+
+  /* ---------- uređivač ---------- */
+  const dlg = $('#editor'), form = $('#editor form');
+  function openEditor(item) {
+    editing = item;
+    photos = item ? (item.images || []).map(img => ({ img, url: thumbUrl(img) })) : [];
+    form.title.value = item ? item.title : '';
+    form.date.value = item ? item.date : new Date().toISOString().slice(0, 10);
+    form.body.value = item ? (item.body || []).join('\n\n') : '';
+    $('[data-ed-title]').textContent = item ? 'Uredi vijest' : 'Nova vijest';
+    $('[data-save]').textContent = item ? 'Spremi promjene' : 'Objavi';
+    const del = $('[data-delete]'); del.hidden = !item; del.textContent = 'Obriši vijest'; del.dataset.armed = '';
+    $('.a-err', form).textContent = ''; $('[data-progress]').textContent = '';
+    renderThumbs();
+    dlg.showModal();
+    form.title.focus();
+  }
+
+  function renderThumbs() {
+    const ul = $('[data-thumbs]');
+    ul.innerHTML = photos.map((p, k) => `<li draggable="true" data-k="${k}" class="${p.busy ? 'busy' : ''}" title="${k === 0 ? 'Naslovna fotografija' : 'Klikni za naslovnu'}">
+      <img src="${esc(p.url)}" alt=""><button type="button" data-rm="${k}" aria-label="Ukloni fotografiju">×</button></li>`).join('');
+  }
+  const ul = $('[data-thumbs]');
+  let dragK = null;
+  ul.addEventListener('click', e => {
+    const rm = e.target.closest('[data-rm]');
+    if (rm) { photos.splice(+rm.dataset.rm, 1); return renderThumbs(); }
+    const li = e.target.closest('li');
+    if (li && +li.dataset.k > 0) { const [p] = photos.splice(+li.dataset.k, 1); photos.unshift(p); renderThumbs(); }
+  });
+  ul.addEventListener('dragstart', e => { const li = e.target.closest('li'); dragK = +li.dataset.k; li.classList.add('dragging'); });
+  ul.addEventListener('dragover', e => e.preventDefault());
+  ul.addEventListener('drop', e => {
+    e.preventDefault(); const li = e.target.closest('li'); if (!li || dragK === null) return;
+    const to = +li.dataset.k; const [p] = photos.splice(dragK, 1); photos.splice(to, 0, p); dragK = null; renderThumbs();
+  });
+
+  // smanjivanje u pregledniku → WebP
+  async function shrink(file, max, q) {
+    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
+    const src = bmp || await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+    const sw = src.width, sh = src.height, s = Math.min(1, max / Math.max(sw, sh));
+    const c = document.createElement('canvas'); c.width = Math.round(sw * s); c.height = Math.round(sh * s);
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    return { data: c.toDataURL('image/webp', q), w: c.width, h: c.height };
+  }
+  async function addFiles(files) {
+    const list = [...files].filter(f => f.type.startsWith('image/'));
+    if (!list.length) return;
+    for (const f of list) {
+      const p = { busy: true, url: URL.createObjectURL(f) };
+      photos.push(p); renderThumbs(); busy++; progress();
+      try {
+        if (mode === 'demo') {
+          const t = await shrink(f, 520, .7);
+          p.img = [t.data, t.w, t.h]; p.url = t.data;
+        } else {
+          const full = await shrink(f, 1600, .8), thumb = await shrink(f, 520, .7);
+          const j = await api('upload.php', { full: full.data, thumb: thumb.data, w: full.w, h: full.h });
+          p.img = j.image; p.url = thumb.data;
+        }
+      } catch (x) { photos.splice(photos.indexOf(p), 1); $('.a-err', form).textContent = `Fotografija ${f.name}: ${x.message}`; }
+      p.busy = false; busy--; renderThumbs(); progress();
+    }
+  }
+  function progress() { $('[data-progress]').textContent = busy ? `Učitavam fotografije (${busy})…` : ''; }
+  const drop = $('.a-drop');
+  drop.querySelector('input').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove('over')));
+  drop.addEventListener('drop', e => { e.preventDefault(); addFiles(e.dataTransfer.files); });
+
+  function slug(s) { return s.toLowerCase().replace(/[čć]/g, 'c').replace(/ž/g, 'z').replace(/š/g, 's').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').slice(0, 50).replace(/^-|-$/g, ''); }
+
+  $('[data-save]').addEventListener('click', async () => {
+    const err = $('.a-err', form); err.textContent = '';
+    if (busy) { err.textContent = 'Pričekaj da se fotografije učitaju.'; return; }
+    const title = form.title.value.trim(), date = form.date.value;
+    if (!title) { err.textContent = 'Upiši naslov vijesti.'; form.title.focus(); return; }
+    if (!date) { err.textContent = 'Odaberi datum.'; form.date.focus(); return; }
+    const body = form.body.value.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
+    const images = photos.filter(p => p.img).map(p => p.img);
+    const btn = $('[data-save]'); btn.disabled = true;
+    try {
+      if (mode === 'demo') {
+        const demo = JSON.parse(localStorage.getItem('kpa-demo-news') || '[]');
+        const id = editing ? editing.id : date + '-' + slug(title) + '-demo';
+        const [y, m, d] = date.split('-');
+        const item = { id, date, dateLabel: `${d}.${m}.${y}.`, title, body: body.map(p => esc(p).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')), images };
+        const k = demo.findIndex(x => x.id === id); k >= 0 ? demo[k] = item : demo.unshift(item);
+        try { localStorage.setItem('kpa-demo-news', JSON.stringify(demo)); }
+        catch (e) { throw new Error('Preglednik nema više mjesta za demo fotografije. Ukloni neke pa pokušaj ponovno.'); }
+      } else {
+        await api('news.php', { id: editing ? editing.id : '', title, date, body, images });
+      }
+      dlg.close(); toast(editing ? 'Promjene su spremljene.' : 'Vijest je objavljena.');
+      await loadNews();
+    } catch (x) { err.textContent = x.message; }
+    btn.disabled = false;
+  });
+
+  $('[data-delete]').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Klikni ponovno za brisanje'; return; }
+    try {
+      if (mode === 'demo') {
+        const demo = JSON.parse(localStorage.getItem('kpa-demo-news') || '[]').filter(x => x.id !== editing.id);
+        localStorage.setItem('kpa-demo-news', JSON.stringify(demo));
+        const del = JSON.parse(localStorage.getItem('kpa-demo-deleted') || '[]'); del.push(editing.id);
+        localStorage.setItem('kpa-demo-deleted', JSON.stringify(del));
+      } else await api('news.php', { action: 'delete', id: editing.id });
+      dlg.close(); toast('Vijest je obrisana.'); await loadNews();
+    } catch (x) { $('.a-err', form).textContent = x.message; }
+  });
+
+  init();
+})();

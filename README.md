@@ -1,0 +1,46 @@
+# KPA „3. maj” Rijeka – nova web stranica
+
+Statična stranica bez build koraka (HTML, CSS, JS) s malim PHP dijelom za uređivanje vijesti.
+Isti kod radi na **GitHub Pages** (za testiranje) i na **Plus Hostingu** (Plesk, Windows/IIS), gdje je i sadašnja stranica.
+
+## Što je gdje
+
+| Mapa / datoteka | Sadržaj |
+|---|---|
+| `index.html`, `klub.html`, `tecajevi.html`, `natjecanja.html`, `ekologija.html`, `galerija.html`, `clanstvo.html`, `kontakt.html` | Stranice |
+| `vijesti.html`, `vijest.html` | Popis vijesti s pretragom i filtrom po godini, te jedna vijest s galerijom |
+| `data/vijesti.json` | **Sve vijesti** (341 vijest od 2007. do 2025.) |
+| `data/galerija.json` | Stari albumi iz Foto galerije |
+| `media/` | Fotografije u WebP formatu (`*.webp` velika, `*-t.webp` sličica) |
+| `docs/` | PDF i Word dokumenti na koje vijesti linkaju |
+| `admin/` | Sučelje za urednike: prijava, „+ Nova vijest”, upload fotografija |
+| `api/` | PHP za admin (radi samo na serveru s PHP-om) |
+| `01_vijesti.html`, `16_o_nama.html` … | Preusmjeravanja sa starih adresa, da stari linkovi i Google i dalje rade |
+| `_izvor/` | Skripte kojima su stranice generirane (nisu potrebne na serveru) |
+
+## Dodavanje vijesti
+
+Na adresi `/admin/` prijava → narančasti gumb **Nova vijest** → naslov, datum, tekst, fotografije (povuci ih ili odaberi; same se smanje) → **Objavi**.
+
+- Na **Plus Hostingu** vijest se odmah sprema u `data/vijesti.json`, a fotografije u `media/uploads/GODINA/`.
+- Na **GitHub Pages** nema PHP-a, pa admin radi u **demo načinu**: možeš isprobati cijeli postupak, ali vijest vidiš samo ti u svom pregledniku.
+
+## Prebacivanje na Plus Hosting (kad dobijete pristup)
+
+1. U Plesku za domenu kpa3maj.hr provjeri da je uključen **PHP 8.x** (Hosting Settings → PHP support).
+2. Napravi sigurnosnu kopiju stare stranice (preuzmi `httpdocs` kao ZIP).
+3. Prenesi sve datoteke iz ovog repozitorija u `httpdocs` (File Manager → Upload ZIP → Extract, ili FTP). Mapu `_izvor` ne treba.
+4. Daj pravo pisanja (Write) korisniku IIS-a / PHP-a na mape **`data`**, **`media/uploads`** i **`api`** (File Manager → Change Permissions).
+5. Otvori `https://www.kpa3maj.hr/admin/`. Prvi put stranica traži da **postaviš korisničko ime i lozinku** za urednike (spremaju se u `api/config.local.php`, koja se nikad ne šalje na GitHub). Napravi to odmah nakon prijenosa.
+6. **E-mail se ne dira.** Pošta @kpa3maj.hr ostaje kako jest jer se ne mijenjaju DNS ni MX zapisi.
+
+## Promjena teksta na stranicama
+
+Tekstovi stranica su obični HTML i mogu se mijenjati izravno. Skripta `_izvor/gen.py` sve ih može ponovno generirati iz jednog mjesta (`python3 gen.py`).
+
+## Tehnički detalji
+
+- Fontovi: Bricolage Grotesque (naslovi) i Atkinson Hyperlegible (tekst), Google Fonts.
+- Tamna tema prati postavku uređaja i može se ručno promijeniti; izbor se pamti.
+- Animacije se isključuju ako korisnik u sustavu ima uključeno smanjeno kretanje.
+- `web.config` postavlja MIME tipove za `.webp`/`.json`, stranicu 404 i zaštitu `api/config.local.php` na IIS-u.

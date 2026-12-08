@@ -206,7 +206,7 @@
 
   /* ---- galerija: albumi iz vijesti ---- */
   async function gallery(el) {
-    const items = (await load()).filter(i => (i.images || []).length >= 3);
+    const items = (await load()).filter(i => (i.images || []).length >= 1);
     let extra = [];
     try { extra = await (await fetch('data/galerija.json')).json(); } catch (e) {}
     const countEl = document.querySelector('[data-count]');

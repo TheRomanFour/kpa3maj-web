@@ -6,6 +6,8 @@ from bs4 import BeautifulSoup
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
 VERSION = '3'
+# Brojevi telefona privremeno skriveni (originali u brojevi-telefona-original.json, izvan repozitorija)
+TEL_DEZURSTVA = '09X XXX XXXX'
 
 def M(base, thumb=False):
     return f"media/{base}{'-t' if thumb else ''}.webp"
@@ -427,7 +429,7 @@ cl = page_head('Članstvo', 'Kako se učlaniti, kako platiti članarinu i kada s
   <h2 id="dezurstva">Dežurstva i stažni uroni</h2>
   <p>Termini stažnih urona ispred kluba:</p>
   <ul><li><strong>subota</strong> od 9 do 10 sati</li><li><strong>nedjelja</strong> od 9 do 10 sati</li></ul>
-  <p>Na stažne urone najavi se voditeljima ronjenja barem dan ranije. Za sve ostale informacije javi se odgovornoj osobi, Fisniku, na <a href="tel:+385989342827">098 934 2827</a>.</p>
+  <p>Na stažne urone najavi se voditeljima ronjenja barem dan ranije. Za sve ostale informacije javi se odgovornoj osobi, Fisniku, na {TEL_DEZURSTVA}.</p>
   <ul class="docs">{doclink('2024/dezurstvo_11_24.pdf','Popis dežurnih – studeni 2024.')}</ul>
 
   <h2 id="pravilnik">Pravilnik i politika privatnosti</h2>
@@ -460,7 +462,7 @@ ko = page_head('Kontakt', 'Najbrže ćeš nas dobiti e-mailom. Za tečajeve i u�
     <div class="person"><span>Tajnik kluba</span><strong>Vedran Ljubetić</strong></div>
     <div class="person"><span>Tajnica kluba</span><strong>Rozita Kuzman</strong></div>
     <div class="person"><span>Natjecateljska sekcija i bazen</span><strong>Josip Štefanić</strong></div>
-    <div class="person"><span>Stažni uroni</span><strong>Fisnik</strong><br><a href="tel:+385989342827">098 934 2827</a></div>
+    <div class="person"><span>Stažni uroni</span><strong>Fisnik</strong><br>{TEL_DEZURSTVA}</div>
   </div>
 </div>
 <div class="map"><iframe title="Karta: Pulska 3, Rijeka" loading="lazy" src="https://maps.google.com/maps?q=Pulska%203%2C%2051000%20Rijeka&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>

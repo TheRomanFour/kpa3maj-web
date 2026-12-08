@@ -3,3 +3,4 @@ data/vijesti.backup.json
 media/uploads/*/
 __pycache__/
 .DS_Store
+_izvor/stara-stranica/

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "eko",
+  "label": "Eko akcije"
+ },
+ {
+  "id": "tecaj",
+  "label": "Tečajevi"
+ },
+ {
+  "id": "natjecanje",
+  "label": "Natjecanja"
+ },
+ {
+  "id": "izlet",
+  "label": "Ronjenje i izleti"
+ },
+ {
+  "id": "foto",
+  "label": "Podvodna fotografija"
+ },
+ {
+  "id": "klub",
+  "label": "Klub i obavijesti"
+ },
+ {
+  "id": "ostalo",
+  "label": "Ostalo"
+ }
+]

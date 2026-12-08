@@ -33,7 +33,8 @@
 1200,
 1600
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2025-12-18-dodjele-nagrada-za-kvalitetu-u-sportu-i-vrhunska-s",
@@ -54,7 +55,8 @@
 1440,
 1080
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2025-10-04-eko-akcija-slike",
@@ -85,7 +87,8 @@
 1440,
 960
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2025-09-06-seniorsko-drzavno-prvenstvo-u-podvodnoj-orijentaci",
@@ -121,7 +124,8 @@
 1201,
 1600
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2025-08-14-europsko-prvenstvo-u-podvodnoj-orijentaciji",
@@ -157,7 +161,8 @@
 1440,
 1440
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2025-07-25-gita-2025",
@@ -248,7 +253,8 @@
 1400,
 1600
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2025-07-18-tecaj-sa-djecom-mali-ronioci-u-akciji",
@@ -274,7 +280,8 @@
 1440,
 1080
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2025-05-21-eko-akcija-slike",
@@ -315,7 +322,8 @@
 1280,
 1600
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2025-05-17-prstenovanje-supova",
@@ -362,7 +370,8 @@
 1024,
 768
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2025-05-08-eko-akcija-slike",
@@ -408,7 +417,8 @@
 1440,
 810
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2025-02-19-2025-cmas-world-cup-finswimming-indoor",
@@ -444,7 +454,8 @@
 1440,
 960
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2024-11-03-eko-akcija-brgudi",
@@ -500,7 +511,8 @@
 1440,
 1440
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2024-10-29-10-underwater-captured-competition",
@@ -541,7 +553,8 @@
 1086,
 724
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2024-10-22-eko-akcija-pecine",
@@ -582,7 +595,8 @@
 1440,
 1440
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2024-10-03-eko-akcija-opatija",
@@ -633,7 +647,8 @@
 1440,
 1440
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2024-09-26-underwater-photo-marathon-rab",
@@ -669,7 +684,8 @@
 1200,
 1200
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2024-09-10-eko-uron",
@@ -700,7 +716,8 @@
 1440,
 1043
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2024-08-01-gita-2024",
@@ -766,7 +783,8 @@
 1440,
 1259
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2024-05-29-francuski-kup-u-podvodnoj-orijentaciji",
@@ -792,7 +810,8 @@
 1350,
 1348
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2024-05-10-eko-akcija-malinska",
@@ -823,7 +842,8 @@
 1440,
 1440
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2024-04-26-eko-akcija-selce",
@@ -859,7 +879,8 @@
 1059,
 1059
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2024-02-27-1-kolo-svjetskog-kupa-u-plivanju-perajama",
@@ -880,7 +901,8 @@
 1350,
 1350
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2024-02-20-2-kolo-kupa-rh-u-plivanju-perajama",
@@ -896,7 +918,8 @@
 1440,
 1440
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2024-02-03-1-kolo-kupa-rh-u-plivanju-perajama",
@@ -922,7 +945,8 @@
 1350,
 1350
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2023-11-30-eko-akcija-brgudi",
@@ -958,7 +982,8 @@
 1440,
 1081
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2023-11-08-eko-akcija-think-green",
@@ -999,7 +1024,8 @@
 1200,
 1200
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2023-10-23-otvoreno-prvenstvo-slovenije",
@@ -1036,7 +1062,8 @@
 720,
 960
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2023-10-19-ix-international-underwater-captured-competition",
@@ -1072,7 +1099,8 @@
 1001,
 750
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2023-10-15-32-spustu-dravom",
@@ -1098,7 +1126,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2023-10-12-eko-akcija-porto-baros",
@@ -1135,7 +1164,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2023-09-21-drzavno-prvenstvo-rh-u-podvodnoj-orijentaciji",
@@ -1186,7 +1216,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2023-09-16-eko-akcija-volosko",
@@ -1212,7 +1243,8 @@
 1080,
 810
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2023-08-08-otvoreno-meduzupanijsko-prvenstvo-u-podvodnoj-orij",
@@ -1238,7 +1270,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2023-07-18-madarsko-nacionalo-prvenstvo",
@@ -1264,7 +1297,8 @@
 768,
 768
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2023-06-29-drzavno-prvenstvo-rh-u-podvodnoj-orijentaciji",
@@ -1285,7 +1319,8 @@
 720,
 720
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2023-06-06-8-ronilacke-igre",
@@ -1311,7 +1346,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2023-06-04-eko-akcija-malinska",
@@ -1337,7 +1373,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2023-05-21-eko-akcija-opatija",
@@ -1353,7 +1390,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2023-02-11-otvoreno-prvenstvo-hrvatske",
@@ -1379,7 +1417,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2022-12-24-sretan-bozic",
@@ -1400,7 +1439,8 @@
 1080,
 810
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2022-11-01-eko-akcija-brgudi",
@@ -1431,7 +1471,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2022-09-07-drzavno-prvenstvo-u-podvodnoj-fotografiji",
@@ -1467,7 +1508,8 @@
 1080,
 810
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2022-08-23-eko-akcija-morski-prasac",
@@ -1494,7 +1536,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2022-07-30-otvorenom-prvenstvu-madarske-u-podvodnoj-orijentac",
@@ -1504,7 +1547,8 @@
 "body": [
 "Od 20. do 24. 07. Tina Marčelja (@tinamarcelja) i Josip Štefanić (@josip.stef) nastupili su na Otvorenom prvenstvu Mađarske u podvodnoj orijentaciji u Gyekenesu. To natjecanje poslužilo je kao priprema za Europsko prvenstvo u podvodnoj orijentaciji na kojem će oboje nastupit kao članovi Hrvatske reprezentacije. Na ovoj pripremi, Tini i Josipu pridružili su se i plivači i plivačice iz RSK Mladost Medulin i SRD Viševica. Atmosfera na jezeru bila je odlična što se odrazilo i na same rezultate. Tina je uspješno završlia sve discipline, s time da se u dvije po prvi puta i natjecala (MONK I ekipna trka). U ekipnoj disciplini, Tina je nastupala zajedno s Petrom V., Petrom T. i Franom iz SRD Viševica. Josip je pak u disciplini paralel osvojio 3. mjesto. Sve ovo bi bilo teško izvedivo da nije bilo tehničke podrške i navijača Jane, Andrije, Sanje i Staneta. Bravo i za Tinu i za Josipa!"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2022-07-14-tecaj-ronjenja-za-djecu",
@@ -1535,7 +1579,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2022-07-09-drzavno-prvenstvo-u-podvodnoj-orijentaciji-na-jeze",
@@ -1545,7 +1590,8 @@
 "body": [
 "Proteklog vikenda održalo se državno prvenstvo u podvodnoj orijentaciji na jezeru Lepenice pokraj Fužina na kojemu je naš klub u ekipnim konkurencijama (dječja orijentacija, velika orijentacija žene, velika orijentacija muškarci, velika orijentacija ukupan poredak) osvojio 3. mjesta. Uz ove ekipne rezultate, pojedinačno je Josip Štefanić osvojio 1. mjesto u disciplini reperi te 2. mjesto u disciplinama paralel i Mkurs, dok je Tina Marčelja osvojila 3. mjesto u disciplini Mkurs. Tina je ovim rezultatom isplivala normu i time se pridružila Josipu u reprezentaciji koja će ove godine nastupiti na europskom prvenstvu u podvodnoj orijentaciji! Čestitke svim natjecateljima i trenerima na odličnim rezultatima!"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2022-06-28-europsko-juniorsko-prvenstvo-u-plivanju-perajama-i",
@@ -1555,7 +1601,8 @@
 "body": [
 "Od 20. do 26. lipnja 2022. godine održalo se Europsko juniorsko prvenstvo u plivanju perajama i brzinskom ronjenju u Poznanu (Poljska), na kojemu je naša Tina Marčelja sudjelovala kao dio reprezentacije Hrvatske. Tina je nastupila na 7 utrka pri čemu je ukupno postavila 7 novih državih rekorda! Tina je sada vlasnica novih juniorskih rekorda u disciplinama 100 m PP i 100 m BR. Također, kao dio štafete, vlasnica je i juniorskog rekorda na 4 x 100 m PP, dok je u štafeti 4 x 200 m PP, zajedno s kolegicama iz reprezentacije (Lana Kruljac, Anika Kauzlarić i Petra Tomac), dva puta postavljala novi seniorski, a ujedno i juniorski rekord Hrvatske! Čestitke Tini (@tinamarcelja) i treneru Damjanu (@d_brizo) na odličnoj pripremi i izuzetnim rezultatima na prvenstvu!"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2022-06-06-6-underwater-photo-marathon",
@@ -1586,7 +1633,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2022-06-06-trofeo-internazionale-ghirlandina-2022-modena",
@@ -1612,7 +1660,8 @@
 1080,
 1351
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2022-05-18-eko-akcija-slike",
@@ -1683,7 +1732,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2022-05-18-prstenovanju-mladih-bjeloglavih-supova",
@@ -1719,7 +1769,8 @@
 1200,
 1600
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2022-04-18-drzavno-prvenstvo",
@@ -1750,7 +1801,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2022-03-07-rekordi-za-pocetak-2022-godine",
@@ -1761,7 +1813,8 @@
 "Na 1. kolu kupa RH u plivanju perajama i brzinskom ronjenju, koje se održalo 20. 02. u Rijeci, naša Tina Marčelja postavila je novi juniorski državni rekord u disciplini 100 m brzinsko ronjenje. Osim ovog rekorda, svi naši natjecatelji (osim Tine nastupili su Korina Mjedenjak i Josip Štefanić) postigli su osobne najbolje rezultate u svakoj od disciplina u kojoj su i nastupili! U jedinoj disciplini u kojoj su se dijelile medalje na ovome natjecanju, disciplina 50 m plivanje perajama, Tina je osvojila zlatnu medalju i prvo mjesto u kategoriji juniorki. Bravo i čestitke svima!",
 "<a href=\"vijesti.html\">Natrag na vijesti</a> →"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2021-10-08-vadenje-jedrilice",
@@ -1802,7 +1855,8 @@
 902,
 1599
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2021-10-08-eko-akcija-slike",
@@ -1828,7 +1882,8 @@
 1080,
 810
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2021-10-01-eko-akcija-slike",
@@ -1869,7 +1924,8 @@
 1080,
 810
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2021-09-20-24-pojedinacno-juniorsko-i-seniorsko-prvenstvo-hrv",
@@ -1900,7 +1956,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2021-09-13-eko-akcija-slike",
@@ -1941,7 +1998,8 @@
 1200,
 1600
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2021-09-07-eko-akcija-slike",
@@ -1967,7 +2025,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2021-08-15-gita-2021",
@@ -2188,7 +2247,8 @@
 1200,
 1600
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2021-06-05-eko-akcija-slike",
@@ -2224,7 +2284,8 @@
 1198,
 1600
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2021-06-02-otvoreno-prvenstvo-u-podvodnoj-fotografiji",
@@ -2255,7 +2316,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2021-05-25-prstenovanje-supova",
@@ -2291,7 +2353,8 @@
 1200,
 1600
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2021-05-20-remont",
@@ -2357,7 +2420,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "klub"
 },
 {
 "id": "2021-02-22-i-dalje-ronimo",
@@ -2404,7 +2468,8 @@
 1280,
 720
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2020-10-25-baron-gautsch",
@@ -2445,7 +2510,8 @@
 1080,
 810
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2020-10-24-eko-akcija-slike",
@@ -2496,7 +2562,8 @@
 1080,
 920
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2020-10-11-spust-dravom",
@@ -2527,7 +2594,8 @@
 562,
 705
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2020-09-29-modra-hrvatska",
@@ -2558,7 +2626,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2020-09-20-nasi-natjecatelji",
@@ -2589,7 +2658,8 @@
 568,
 568
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2020-09-15-vrtic-i-ronjenje",
@@ -2610,7 +2680,8 @@
 1080,
 988
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2020-09-12-eko-akcija-slike",
@@ -2641,7 +2712,8 @@
 1080,
 1080
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2020-07-14-i-dalje-ronimo",
@@ -2707,7 +2779,8 @@
 1200,
 1600
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2020-06-29-drzavno-prvenstvo-u-podvodnoj-orijentaciji",
@@ -2738,7 +2811,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2020-06-28-tecaj-r3",
@@ -2784,7 +2858,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2020-06-28-eko-akcija-slike",
@@ -2850,7 +2925,8 @@
 900,
 1600
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2020-06-22-eko-akcija-slike",
@@ -2901,7 +2977,8 @@
 1600,
 758
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2020-06-15-opet-ronimo",
@@ -2942,7 +3019,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2020-03-19-obavijest",
@@ -2952,7 +3030,8 @@
 "body": [
 "Slijedom naputka Državnog stožera civilne zaštite, glede epidemiije sve aktivnosti kluba se otkazuju do daljnjega."
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2020-02-06-izborna-skupstina",
@@ -2964,7 +3043,8 @@
 "Nakon svečanog dijela skupštine druženje nastavljamo u prostorijama kluba uz dobru hranu do jutarnjih sati.",
 "Pozivnicu možete vidjeti <a href=\"docs/2020/skupstina_2020.pdf\">ovdje</a>"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2019-12-09-hodocasce-svetom-nikoli",
@@ -3036,7 +3116,8 @@
 800,
 533
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2019-12-01-eko-akcija-i-foto-kup-u-kostreni",
@@ -3117,7 +3198,8 @@
 1200,
 1600
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2019-11-23-ronjenje-medu-stablima",
@@ -3203,7 +3285,8 @@
 1200,
 1600
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2019-11-09-foto-druzenje-u-lucuci-brgudi",
@@ -3250,7 +3333,8 @@
 768,
 960
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2019-10-14-eko-akcija",
@@ -3261,7 +3345,8 @@
 "19.10.2019. održati će se ekološka akcija u našoj lučici Brgudi. Molimo sve članove da se odazovu u što većem broju kako bi se akcija što uspješnije provela.",
 "Pozivnicu možete naći <a href=\"docs/2019/eko2019brgudi.doc\">ovdje</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2019-10-10-otvoreno-drzavno-prvenstvo-slovenije",
@@ -3308,7 +3393,8 @@
 1600,
 1067
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2019-09-19-tecaj-r1-2019",
@@ -3364,7 +3450,8 @@
 800,
 600
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2019-08-11-gita-2019",
@@ -3475,7 +3562,8 @@
 1200,
 1600
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2019-06-10-eko-akcija-slike",
@@ -3496,7 +3584,8 @@
 720,
 1280
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2019-06-08-eko-akcija-slike",
@@ -3517,7 +3606,8 @@
 960,
 1280
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2019-06-06-eko-akcija-slike",
@@ -3578,7 +3668,8 @@
 960,
 1280
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2019-06-04-otvoreno-pojedninacno-juiorsko-i-seniorsko-prvenst",
@@ -3625,7 +3716,8 @@
 960,
 720
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2019-06-03-eko-akcija-slike",
@@ -3661,7 +3753,8 @@
 1280,
 622
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2019-05-29-eko-akcija",
@@ -3673,7 +3766,8 @@
 "Svi zainteresirani neka se jave voditelju ekološke sekcije.",
 "Pozivnicu i detalje vezane za ekološku akciju možete naći <a href=\"docs/2019/eko2019bakar.docx\">ovdje</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2019-05-15-5th-mares-uwpm-cup-2019",
@@ -3747,7 +3841,8 @@
 960,
 1280
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2019-05-14-eko-akcija",
@@ -3765,7 +3860,8 @@
 1080,
 764
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2019-05-13-eko-akcija-slike",
@@ -3801,7 +3897,8 @@
 622,
 1280
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2019-05-10-prstenovanje-bjeloglavih-supova",
@@ -3828,7 +3925,8 @@
 631,
 1280
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2019-04-29-eko-akcija",
@@ -3847,7 +3945,8 @@
 "Radi svega navedenog, bilo bi nam zadovoljstvo kada biste bili voljni sudjelovati u našoj akciji, bilo kroz donacije ili kroz sponzorstvo, u obliku i opsegu koji Vam odgovara. Ukoliko postoji interes sa vaše strane takav oblik suradnje molimo Vas da nas o tome obavijestite kako bismo Vas detaljnije informirali o načinu na koji nam možete pomoći u provedbi eko akcije. Ostajemo na raspolaganju za dodatne informacije.",
 "Pozivnicu možete naći <a href=\"docs/2019/eko2019cres.pdf\">ovdje</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2019-04-11-redovna-skupstina-kluba",
@@ -3888,7 +3987,8 @@
 1600,
 778
 ]
-]
+],
+"cat": "klub"
 },
 {
 "id": "2019-04-11-eko-akcija",
@@ -3900,7 +4000,8 @@
 "Svi zainteresirani neka se jave Vekiju.",
 "Pozivnicu i detalje vezane za ekološku akciju možete naći <a href=\"docs/2019/eko2019punat.pdf\">ovdje</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2019-03-26-eko-akcija",
@@ -3912,7 +4013,8 @@
 "Svi zainteresirani neka se jave Vekiju.",
 "Pozivnicu i detalje vezane za ekološku akciju možete naći <a href=\"docs/2019/eko2019marjan.doc\">ovdje</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2019-03-20-18-redovnu-skupstina-kpa",
@@ -3923,7 +4025,8 @@
 "U subotu, 30. ožujka 2019 godine pozivamo sve članove da nam se pridruže na redovnoj skupštini kluba KPA \"3.Maj\"",
 "Pozivnicu i detalje vezane možete naći <a href=\"docs/2019/skupstina2019.docx\">ovdje</a>"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2019-01-31-odrzana-svecanost-podjela-nagrada-i-priznanja-ztk",
@@ -3950,7 +4053,8 @@
 1000,
 750
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2018-12-12-festa",
@@ -3960,7 +4064,8 @@
 "body": [
 "Fešta u klubu popodne 21.12.2018. Tko želi pomoći oko organizacije neka se javi Vekiju ili Viktoru."
 ],
-"images": []
+"images": [],
+"cat": "ostalo"
 },
 {
 "id": "2018-12-11-podmorsko-hodocasce-svetome-nikoli",
@@ -4041,7 +4146,8 @@
 1280,
 960
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2018-09-24-4-mares-underwater-photo-marathon-cup-rab-i-otvore",
@@ -4112,7 +4218,8 @@
 1280,
 960
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2018-09-24-eko-akcija",
@@ -4124,7 +4231,8 @@
 "Svi zainteresirani neka se jave Vekiju.",
 "Pozivnicu i detalje vezane za ekološku akciju možete naći <a href=\"docs/2018/eko2018savica.pdf\">ovdje</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2018-09-12-eko-akcija",
@@ -4135,7 +4243,8 @@
 "Subota 15.09. Eko akcija čišćenja podmorja luke Baška : okupljanje i dogovor 9.30sati, čišćenje 10-13sati, 13.30 sati rucak i piće za sve sudionike u restoranu Pirun u luci.",
 "Svi zainteresirani neka se jave Vekiju."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2018-09-05-eko-akcija",
@@ -4147,7 +4256,8 @@
 "Na ovu eko akciju trebalo bi se odazvati u što većem broju, bilo bi dobro barem 10 ronioca",
 "Svi zainteresirani neka se jave Vekiju."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2018-07-23-eko-akcija-slike",
@@ -4188,7 +4298,8 @@
 1280,
 720
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2018-07-11-ronjenje-2018",
@@ -4239,7 +4350,8 @@
 1280,
 960
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2018-07-09-27-drzavno-prvenstvo-u-podvodnoj-orijentaciji-i-ka",
@@ -4300,7 +4412,8 @@
 960,
 720
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2018-07-09-tecaj-r1",
@@ -4346,7 +4459,8 @@
 1280,
 960
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2018-06-07-eko-akcija",
@@ -4358,7 +4472,8 @@
 "Službeni poziv možete vidjeti <a href=\"docs/2018/eko2018karlovac.docx\">ovdje</a>",
 "Svi zainteresirani neka se jave Vekiju."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2018-05-29-prstenovanje-supova",
@@ -4415,7 +4530,8 @@
 720,
 960
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2018-05-25-3-mares-uwpm-cup-punat",
@@ -4528,7 +4644,8 @@
 800,
 600
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2018-05-17-porinuce-broda",
@@ -4538,7 +4655,8 @@
 "body": [
 "Dana 19.05.2018 izvršiti će se porinuće gradnje 514 sa navoza 2 u 14 sati. Svi zainteresirani za sudjelovanje u skupljanju drvene građe poslije porinuća neka se jave Nikoli ili Alexu"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2018-05-10-eko-akcija",
@@ -4549,7 +4667,8 @@
 "KSRM BIGOM i RK Njivice u suradnji s TZO Omišalj, Općinom Omišalj i partnerima Hotelima Njivice i ove godine organiziraju akciju čišćenja mora i podmorja. Akcija će se održati 12.svibnja u subotu 2018. godine i čistiti ćemo u istom danu i Njivice i Omišalj. Okupiti ćemo se u Njivicama u 9 sati u pizzeriji Bukaleta kraj teniskih terena između hotela Beli Kamik i Jadran. Uz kavu dogovorimo plan i podijelimo se u dvije ekipe. Jedni ostaju u Njivicama, a drugi idu u Omišalj. Predviđeno vrijeme za čišćenje je od 10.30 do 12.30, nakon čega je ručak na Plavoj terasi u Njivicama.",
 "Svi zainteresirani neka se jave Vekiju."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2018-05-09-eko-akcija",
@@ -4560,7 +4679,8 @@
 "Tradicionalna akcija čišćenja Bakarskog podmorja biti će provedena i ove godine u subotu, 02. lipnja 2018. godine. Nadamo se da će i ove godine u akciji uzeti učešće svi oni koji već godinama s nama nastoje, bar malo, ublažiti neodgovornost svih nas prema prirodi,moru i podmorju.",
 "Okupljanje je u 9:30, svi zainteresirani neka se jave Vekiju."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2018-05-09-eko-akcija-slike",
@@ -4591,7 +4711,8 @@
 1440,
 1080
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2018-04-27-eko-akcija",
@@ -4603,7 +4724,8 @@
 "Pozivnicu i detalje vezane za ekološku akciju možete naći <a href=\"docs/2018/eko2018punat_2.pdf\">ovdje</a>",
 "Plakat možete naći <a href=\"docs/2018/eko2018punat_1.pdf\">ovdje</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2018-04-18-ronjenje-2018",
@@ -4655,7 +4777,8 @@
 720,
 1280
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2018-03-16-redovna-skupstina-2018",
@@ -4686,7 +4809,8 @@
 800,
 198
 ]
-]
+],
+"cat": "klub"
 },
 {
 "id": "2018-03-15-ronimo-i-preko-zime",
@@ -4713,7 +4837,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2018-02-03-skupstina-kpa-3-maj-2018",
@@ -4723,7 +4848,8 @@
 "body": [
 "Pozivnicu za ovogodišnju skupštinu možete naći <a href=\"docs/2018/skupstina_2018.pdf\">ovdje</a>"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2018-01-25-clanarine",
@@ -4733,7 +4859,8 @@
 "body": [
 "Podatke za uplate članarina možete naći <a href=\"docs/2018/clanarina_2018.pdf\">ovdje</a>"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2017-12-22-bozicni-miting-u-rijeci",
@@ -4743,7 +4870,8 @@
 "body": [
 "16.12 na bazenu Kantrida u Rijeci se održao Božićni miting-Kostrena 2017. Iz našeg kluba su nastupili Franka Fletko i Josip Štefanić. Josip je osvojio 2. mjesto u disciplini 800m brzinsko ronjenje, i 3. mjesto u ukupnom poretku u Kupu Hrvatske u kategoriji seniori."
 ],
-"images": []
+"images": [],
+"cat": "izlet"
 },
 {
 "id": "2017-12-15-bozicno-druzenje",
@@ -4759,7 +4887,8 @@
 318,
 239
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2017-11-06-kup-republike-hrvatske",
@@ -4769,7 +4898,8 @@
 "body": [
 "21.10 na bazenu Cerine u Koprivnici se održala Utrka kupa Republike Hrvatske u podvodnim vještinama na bazenu Brzo i vješto. Na natjecanju je nastupilo 25 natjecatelja iz tri kluba. Iz našeg kluba su nastupile Iva Martinović i Franka Fletko. Franka je osvojila brončanu medalju u kategoriji mlađe juniorke."
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2017-10-05-kup-u-podvodnoj-fotografiji-antun-gavranic",
@@ -4839,7 +4969,8 @@
 800,
 600
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2017-09-22-finalna-utrka-otvorenog-europskog-kupa-u-podvodnoj",
@@ -4849,7 +4980,8 @@
 "body": [
 "<a href=\"docs/Kup2017/open_european_cup_in_underwater_orienteering.pdf\">Rezultati/Results</a>"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2017-09-21-finalna-utrka-otvorenog-europskog-kupa-u-podvodnoj",
@@ -4955,7 +5087,8 @@
 450,
 600
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2017-09-13-finalna-utrka-otvorenog-europskog-kupa-u-podvodnoj",
@@ -4965,7 +5098,8 @@
 "body": [
 "<a href=\"docs/Kup2017/Program natjecanja.pdf\">Program natjecanja</a>"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2017-09-08-finalna-utrka-otvorenog-europskog-kupa-u-podvodnoj",
@@ -4987,7 +5121,8 @@
 "18:00 Proglašenje pobjednika",
 "19.00 Svečana večera uz druženje"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2017-09-03-humanitarna-akcija-koga-briga-za-andreja-i-antonij",
@@ -5013,7 +5148,8 @@
 1280,
 720
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2017-09-03-stazni-uroni",
@@ -5044,7 +5180,8 @@
 1280,
 960
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2017-07-19-drzavno-prvestvo-u-podvodnoj-orijentaciji",
@@ -5070,7 +5207,8 @@
 540,
 960
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2017-07-03-vikendom-se-roni",
@@ -5126,7 +5264,8 @@
 1280,
 960
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2017-06-19-eko-akcija-slike",
@@ -5167,7 +5306,8 @@
 960,
 640
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2017-06-16-eko-akcija-slike",
@@ -5188,7 +5328,8 @@
 800,
 450
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2017-06-14-eko-akcija",
@@ -5198,7 +5339,8 @@
 "body": [
 "U subotu 17.06. odrzava se Eko akcija Morski Prasac. Ovaj put na novoj lokaciji Bivio Cafe Bar Empeduja, okupljanje je u 9:00 ispred prostorija kluba, ako ima zainteresiranih neka se jave Vekiu"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2017-06-02-otvoreno-prvenstvo-republike-hrvatske-u-podvodnoj",
@@ -5239,7 +5381,8 @@
 1024,
 649
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2017-06-02-eko-akcija",
@@ -5250,7 +5393,8 @@
 "Ekološka akcija čišćenja korita rijeke Korane na gradskom kupalištu \"Foginovo\" pod nazivom \"Korana u srcu Karlovca 2017\" održati će se 17. i 18. lipnja, dan uoči otvaranja kupališne sezone. Svi zainteresirani neka se jave voditelju Ekoloških akcija, Vedranu do 5. lipnja 2017.",
 "<a href=\"docs/eko2017korana.pdf\">Poziv za eko akciju</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2017-05-25-prstenovanje-supova",
@@ -5291,7 +5435,8 @@
 640,
 480
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2017-05-18-eko-akcija",
@@ -5302,7 +5447,8 @@
 "Pozivamo sve članove na eko akciju čišćenja podmorja Bakra! Tradicionalna akcija čišćenja podmorja biti će provedena ove godine u subotu, 03. lipnja 2017. godine. Svi zainteresirani neka se jave voditelju ekološke sekcije",
 "<a href=\"docs/eko2017bakar.docx\">Detalji Eko Akcije</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2017-05-11-eko-akcija",
@@ -5312,7 +5458,8 @@
 "body": [
 "Ronilački klub Roniti se mora, KSRM BIGOM i RK Njivice u suradnji s TZO Omišalj, Općinom Omišalj i partnerima Hotelima Njivice i ove godine organiziraju akciju čišćenja mora i podmorja. Ove godine pod nazivom Think green 2017 Njivice. Akcija će se održati u subotu 13.svibnja 2017. godine i čistiti ćemo u istom danu i Njivice i Omišalj. Okupiti ćemo se u Njivicama u 9 sati u pizzeriji Bukaleta kraj teniskih terena između hotela Beli Kamik i Jadran. Uz kavu dogovorimo plan i podijelimo se u dvije ekipe. Jedan dio ekipe ostaje u Njivicama, a drugi ide u Omišalj. Predviđeno vrijeme za čišćenje je od 10.30 do 12.00, nakon čega je svečanost podizanja Plave zastave i ručak na Plavoj terasi u Njivicama. Potrebna vam je vlastita ronilačka oprema i napunjene boce. Obavezno sa sobom ponesite i signalne plutače (jedna plutača po paru ronioca). Svi ostali koji nisu ronioci, a vole i cijene čisto more također su dobrodošli. Svi zainteresirani neka se jave voditelju Ekoloških akcija, Vedranu."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2017-05-11-drzavnom-prvenstvu-u-plivanju-perajama-i-brzinskom",
@@ -5344,7 +5491,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2017-05-02-redovna-skupstina-kluba",
@@ -5385,7 +5533,8 @@
 800,
 450
 ]
-]
+],
+"cat": "klub"
 },
 {
 "id": "2017-04-13-redovna-skupstina-kpa-3-maj",
@@ -5396,7 +5545,8 @@
 "Ovom prilikom pozivamo sve članove KPA 3. Maj na redovnu skupštinu koja će se održati 22.04.2017. U nastavku možete pregledati i službenu pozivnicu.",
 "<a href=\"docs/skupstina2017.pdf\">Redovna skupština</a>"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2017-03-30-remont-broda",
@@ -5419,7 +5569,8 @@
 640,
 480
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2017-03-27-eko-akcija",
@@ -5431,7 +5582,8 @@
 "<a href=\"docs/eko2017selce_1.pdf\">Program</a>",
 "<a href=\"docs/eko2017selce_2.pdf\">Prijavnica</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2017-03-27-uplatnice-2017",
@@ -5442,7 +5594,8 @@
 "U nastavku možete naći PDF dokument sa svim ovogodišnjim uplatnicama za članarinu, te pripadajućim cijenama.",
 "<a href=\"docs/uplatnice2017.pdf\">Uplatnice članarina.</a>"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2017-03-26-eko-akcija",
@@ -5453,7 +5606,8 @@
 "Po prvi puta ove godine KPA \"3.Maj\" učestvovao je u ekološkoj akciji čišćenja brodogradilišta Viktor Lenac",
 "<a href=\"docs/2017/eko2017lenac.pdf\">Zahvalnica</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2016-12-15-eko-akcije-viktor-lenac",
@@ -5469,7 +5623,8 @@
 878,
 1600
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2016-12-15-bozicno-druzenje",
@@ -5485,7 +5640,8 @@
 318,
 239
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2016-11-18-hodocasce-na-sv-nikolu",
@@ -5501,7 +5657,8 @@
 354,
 532
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2016-11-13-ciscenje-kluba",
@@ -5527,7 +5684,8 @@
 1024,
 576
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2016-10-22-eko-akcija-slike",
@@ -5568,7 +5726,8 @@
 1024,
 576
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2016-10-19-eko-akcija",
@@ -5579,7 +5738,8 @@
 "Eko Akcija Bakarac - oraganizator KPA Adria Oštro-Kraljevica. Postoji mogućnost da bi se išlo brodom, sve ovisi o broju zainteresiranih. Svi zainteresirani neka se jave Alexu ili Vedranu",
 "Link na vjesti 24 sata možete vidjeti<a href=\"http://www.24sata.hr/news/eko-akcija-494187\" target=\"_blank\" rel=\"noopener\"> ovdje</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2016-10-18-eko-akcija",
@@ -5615,7 +5775,8 @@
 1024,
 576
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2016-10-05-skijanje-sa-viktorom",
@@ -5626,7 +5787,8 @@
 "Član našeg IO organizira skijaški tjedan u predivnom Tignesu, Francuskoj. Termin je od 07.01.2017. do 14.01.2017.",
 "Svi zainteresirani neka se jave na broj 09X XXX XXXX"
 ],
-"images": []
+"images": [],
+"cat": "ostalo"
 },
 {
 "id": "2016-10-03-eko-akcija",
@@ -5637,7 +5799,8 @@
 "Pozivamo sve članove na eko akciju čišćenja podmorja riječke luke, RiMar 2016! Okupljanje bi bilo u Lučici Brgudi i na lokaciju bi išli brodom. Zaron bi bio u 15,00 sati i trajao do 16:30 sati. Čisti se područje od Gata Karoline Riječke, do Rive Boduli i područje uz Boonker na Istarskom pristaništu. Svi zainteresirani neka se jave Alexu na 09X XXX XXXX",
 "<a href=\"docs/EKO_RiMar_2016.doc\">Detalji Eko Akcije</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2016-09-22-festa",
@@ -5647,7 +5810,8 @@
 "body": [
 "Ovu subotu 24.09.2016. druženje i roštiljanje kod Tome i Varne na Krku. Pripremem krecu oko 9:00, dok ce rucak biti oko 12:30. Dodite dok je toplo."
 ],
-"images": []
+"images": [],
+"cat": "ostalo"
 },
 {
 "id": "2016-09-15-odgada-se-festa",
@@ -5657,7 +5821,8 @@
 "body": [
 "Dragi moji, zbog lošeg vremena druženje na Cable Krku odgađa se za sljedeći vikend, tj za subotu 24.09.2016."
 ],
-"images": []
+"images": [],
+"cat": "izlet"
 },
 {
 "id": "2016-09-07-festa",
@@ -5674,7 +5839,8 @@
 1198,
 249
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2016-08-23-gita-2016",
@@ -5755,7 +5921,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2016-07-24-tecaj-ronjenja-na-dah-za-djecu",
@@ -5826,7 +5993,8 @@
 448,
 336
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2016-07-07-tecaj-r1",
@@ -5858,7 +6026,8 @@
 1600,
 900
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2016-07-05-tecaj-r1",
@@ -5889,7 +6058,8 @@
 1600,
 900
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2016-06-16-tecaj-r1",
@@ -5900,7 +6070,8 @@
 "U ponedjeljak 20.06.2016. održat će se informativni sastanak za sve sudionike tečaja R1, ronioc sa jednom zvjezdicom. Na sastanku tečajci će dobiti sve potrebne informacije o terminima praktičnih i teorijskih predavanja.",
 "Sljedeći ponedjeljak 27.06.2016. počinje tečaj za ronioca sa jednom zvjezdicom."
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2016-06-15-tecaj-r3",
@@ -5951,7 +6122,8 @@
 1600,
 900
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2016-05-26-eko-akcija",
@@ -5966,7 +6138,8 @@
 "13:00 - pa nadalje domjenak",
 "Za sve detalje oko dogovora i polaska iz našeg kluba na eko akciju kontaktirajte Vedrana"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2016-05-25-eko-akcija",
@@ -5982,7 +6155,8 @@
 "13.00 ručak za sudionike",
 "Za sve detalje oko dogovora i polaska iz našeg kluba na eko akciju kontaktiraje Vedrana ili Matka"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2016-05-23-eko-akcija",
@@ -6018,7 +6192,8 @@
 960,
 720
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2016-05-20-eko-akcija",
@@ -6029,7 +6204,8 @@
 "Ronilačka manifestacija povodom 8.lipnja 'SVJETSKOG DANA OCEANA I MORA' 'MARE NOSTRUM 2016.' Zainteresirani neka se jave Vedranu oko svih detalja...što prije jer vremena je malo",
 "<a href=\"docs/EKO_Seget_donji.doc\">Detalji</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2016-05-18-eko-akcija",
@@ -6045,7 +6221,8 @@
 "13.00 ručak za sudionike",
 "Za sve detalje oko dogovora i polaska iz našeg kluba na eko akciju kontaktiraje Vedrana"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2016-05-14-eko-akcija",
@@ -6086,7 +6263,8 @@
 800,
 450
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2016-05-14-pustanje-bjeloglavih-supova",
@@ -6102,7 +6280,8 @@
 1131,
 1600
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2016-05-14-prstenovanje-bjeloglavih-supova-2016",
@@ -6133,7 +6312,8 @@
 480,
 480
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2016-05-13-pocetak-r3",
@@ -6143,7 +6323,8 @@
 "body": [
 "Obaviještavamo sve zainteresirane članove da u utorak 17.05.2016. počinje tečaj za treću zvijezdicu. Voditelj tečaja je Marin Peran."
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2016-05-06-eko-akcije",
@@ -6153,7 +6334,8 @@
 "body": [
 "Pozvani smo na dvije eko akcije na otoku Krku: Malinska 14.05.2016. i Nivice-Omišalj 21.05.2016. Detalje oko tih eko akcija ćemo javiti naknadno ili možete kontaktirati voditelja Ekološke sekcije, Vedrana Ljubetića."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2016-05-05-prstenovanje-bjeloglavih-supova-2016",
@@ -6184,7 +6366,8 @@
 640,
 480
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2016-04-12-a-test-svih-boca",
@@ -6194,7 +6377,8 @@
 "body": [
 "Svi članovi koji imaju privatne boce i željeli bi ih servisirati i atestirati neka donesu iste u kompresorsku prostoriju najkasnije do četvrtka 14.04.2016. ili neka se jave Matku na broj 09X XXX XXXX"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2016-04-07-remont-mb-andrej",
@@ -6204,7 +6388,8 @@
 "body": [
 "Od nedjelje 10.04. kreće remont klubskog broda. Molimo sve članove koji se žele priključiti radovima da se jave Alexandru na broj 09X XXX XXXX"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2016-03-21-3-sastanak-izvrsnog-odbora-u-novom-sastavu",
@@ -6214,7 +6399,8 @@
 "body": [
 "Napravljena je primopredaja dužnosti novoizabranim članovima izvrsnog odbora. Predan je zahtjev za upis promjena u registar udruga RH. Za slijedeći sastanak svi voditelji sekcija i članovi izvrsnog odbora uskladit će planove rada te krenuti u realizaciju istih."
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2016-02-26-izborna-skupstina-kpa-3-maj",
@@ -6251,7 +6437,8 @@
 1280,
 960
 ]
-]
+],
+"cat": "klub"
 },
 {
 "id": "2016-02-01-izborna-skupstina-kpa-3-maj",
@@ -6263,7 +6450,8 @@
 "<a href=\"docs/skupstina2016.pdf\">Izborna skupština</a>",
 "<a href=\"vijesti.html\">Natrag na vijesti</a> →"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2015-12-19-kpa-3-maj-i-emisija-more",
@@ -6274,7 +6462,8 @@
 "Na linku u nastavku možete pogledati kratku reportažu o našem dragom nam klubu. Za one nestrpljive zanimljivi dio počinje u 18:28.",
 "Link na reportažu možete naći<a href=\"http://www.hrt.hr/enz/more/\" target=\"_blank\" rel=\"noopener\"> ovdje</a>"
 ],
-"images": []
+"images": [],
+"cat": "ostalo"
 },
 {
 "id": "2015-12-17-hodocasce-na-sv-nikolu",
@@ -6290,7 +6479,8 @@
 960,
 720
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2015-06-16-eko-akcije",
@@ -6346,7 +6536,8 @@
 576,
 960
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2015-03-04-skupstina-2015",
@@ -6356,7 +6547,8 @@
 "body": [
 "Zbog promijena zakona o udrugama redovna skupština, koja se trebala održati 07.03. odgađa se do daljnjega. O novom terminu skupštine članovi kluba će biti obaviješteni na vrijeme."
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2015-02-09-skupstina-2015",
@@ -6366,7 +6558,8 @@
 "body": [
 "U subotu 07.03.2015. odražat će se ovogodišnja skupština kluba. Ovo prilikom pozivamo sve članove da nam se pridruze na skupštini, na prigodnom domjenku, tomboli i druženju."
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2015-02-09-eko-akcija-cizici",
@@ -6379,7 +6572,8 @@
 "e-mail: vedran@klana.com",
 "Molio bi odgovor/potvrdu što prije zbog rezervirannja cuge i klope."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2014-12-17-druzenje-festa-u-klubu",
@@ -6389,7 +6583,8 @@
 "body": [
 "U subotu 27.12. od 18:00 na dalje, u prostorijama kluba, organizira se fešta povodom Božićnih i Novogodišnjih blagdana. Pozivamo sve članove da nam se pridruže na ovom druženju kako bi zajedno proslavili nadolazeće blagdane."
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2014-09-15-pozivnica-za-sastanak-radi-dogovora-za-tecaj-r2",
@@ -6399,7 +6594,8 @@
 "body": [
 "U ponedjeljak 15.9.2014 u 20 sati će biti sastanak radi dogovora oko tečaja R2 i specijalnosti. Tečaj počinje u ponedjeljak 22.9.2014. Molim zainteresirane da dođu na sastanak ili mi se jave u slučaju nemogućnosti dolaska. Lp Sanda Feketija 09X XXX XXXX"
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2014-09-04-organizacija-kupa-3-maj-u-podvodnoj-orijentaciji",
@@ -6409,7 +6605,8 @@
 "body": [
 "U četvrtak 4.9. opremamo kamp za Finalnu utrku Svjetskog kupa u podvodnoj orjentaciji. Sve radno sposobne članove molimo da dođu u Fužine na jezero Lepenice od 16 sati na dalje."
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2014-04-04-pozivnica-za-skupstinu",
@@ -6425,7 +6622,8 @@
 1163,
 1600
 ]
-]
+],
+"cat": "klub"
 },
 {
 "id": "2014-03-29-9-otvoreno-prvenstvo-pgz-u-plivanju-perajama",
@@ -6441,7 +6639,8 @@
 800,
 600
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2014-03-17-eko-akcija-jarun",
@@ -6455,7 +6654,8 @@
 "Molio bih vas odgovor/potvrdu što prije radi kratkog vremena prijave.",
 "Pozivnica<a href=\"docs/EKO_Jarun_2014.docx\"> ovdje.</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2014-01-31-odgadamo-specijalisticke-tecaje",
@@ -6465,7 +6665,8 @@
 "body": [
 "Zbog malog odaziva i hladnog mora tečaj se odgađa za kraj 4. mjeseca."
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2013-12-25-cestit-bozic-i-sretna-nova-godina",
@@ -6479,7 +6680,8 @@
 619,
 365
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2013-12-12-3-zagrebacka-subota-u-plivanju-perajama",
@@ -6514,7 +6716,8 @@
 800,
 600
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2013-12-11-akcija-ciscenja-i-festa",
@@ -6525,7 +6728,8 @@
 "27.12.2013. u 10:00 pa na dalje ispred prostorija kluba organizirati će se akcija čišćenja kontejnera i kompresorske te slaganje krovne konstrukcije kojom će se pokriti područje odmah do kompresorske.",
 "Isti dan od 17:00 pa do kada bude volje organizira se tradicionalna Božićna fešta, pozivamo sve članove kluba na koji čevap, pivicu i druženje."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2013-10-30-specijalnosti",
@@ -6537,7 +6741,8 @@
 "Cijena svakog od navedenih tečaja je 400,00kn",
 "Svi zainteresirani mogu se javiti na klubski mail <a href=\"mailto:kpa3maj@kpa3maj.hr\">kpa3maj@kpa3maj.hr</a>"
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2013-09-20-festa",
@@ -6554,7 +6759,8 @@
 1198,
 249
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2013-09-17-svjetski-kup-2013",
@@ -6610,7 +6816,8 @@
 1133,
 756
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2013-09-15-svjetski-kup-2013",
@@ -6627,7 +6834,8 @@
 "Kopiju cijelog biltena možete preuzeti sa sljedećeg linka",
 "<a href=\"docs/Kup2013/2013_world_cup_race_in_underwater_orienteering_2013.pdf\">Bilten</a>"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2013-09-09-svjetski-kup-2013",
@@ -6638,7 +6846,8 @@
 "Podsjećam sve članove da radovi oko organizacije 3. utrke svjetskog kupa u podvodnoj orijentaciji počinju u četvrtak 12.9.2013. Na jezero Lepenice je potrebno doći u 16:30. Ukoliko ne stignete do 16:30 možete doći i do 18 sati. Ako je nekome potreban prijevoz neka se javi Vedranu na broj 09X XXX XXXX.",
 "Molim Vas povratni odgovor o dolasku"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2013-09-09-vikend-izlazak",
@@ -6664,7 +6873,8 @@
 800,
 600
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2013-07-21-tecaj-r1-2013",
@@ -6691,7 +6901,8 @@
 800,
 530
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2013-07-21-rad-sa-djecom-s-poteskocama-u-razvoju",
@@ -6743,7 +6954,8 @@
 720,
 540
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2013-07-11-rjecina-2013",
@@ -6784,7 +6996,8 @@
 800,
 600
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2013-06-27-sve-uplate-clanarine-tecaj-mogu-se-napraviti-direk",
@@ -6794,7 +7007,8 @@
 "body": [
 "<strong>HR8524020061100125065</strong>"
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2013-06-21-eko-akcija-mreznica-2013-duga-resa",
@@ -6805,7 +7019,8 @@
 "U subotu 29.06.2013. organizira se eko akcija na Mreznici u Dugoj Resi, vise informacija <a href=\"docs/eko_mreznica.pdf\">ovdje </a>",
 "Svi zainteresirani neka se jave Vedranu Ljubeticu na 09X XXX XXXX ili na mail <a href=\"mailto:vedran@klana.com\">vedran@klana.com</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2013-06-19-tecaj-r1",
@@ -6818,7 +7033,8 @@
 "Tečaj za ronioca sa jednom zvjezdicom počinje 08.07.2013.",
 "Za sve informacije koje ne možete naći na našim internet stranicama, a vezane su uz tečaj R1, možete kontaktirati Kristinu Crancich na 09X XXX XXXX"
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2013-06-19-eko-akcija-rjecina",
@@ -6829,7 +7045,8 @@
 "U Subotu 06.07.2013. održava se vec tradicionalna ekološka akcija na Rječini.",
 "Svi zainteresirani neka se jave Vedranu Ljubeticu na 09X XXX XXXX ili na mail <a href=\"mailto:vedran@klana.com\">vedran@klana.com</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2013-06-19-dan-tehnicke-kulture",
@@ -6861,7 +7078,8 @@
 960,
 720
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2013-06-18-eko-akcija-morski-prasac-2013",
@@ -6887,7 +7105,8 @@
 800,
 530
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2013-06-17-eko-akcija-bakar-2013",
@@ -6913,7 +7132,8 @@
 800,
 600
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2013-05-16-eko-akcija-bakar",
@@ -6925,7 +7145,8 @@
 "Područje akcije čišćenja je na djelu obale od ulaza u Luku za rasute terete do Suhe Marine",
 "Svi zainteresirani neka se jave Vedranu Ljubeticu na 09X XXX XXXX ili na mail <a href=\"mailto:vedran@klana.com\">vedran@klana.com</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2013-05-16-eko-akcija-kostrena",
@@ -6936,7 +7157,8 @@
 "U subotu 01.06.2013. godine s početkom u 9:00 sati u Kostreni, Rožići 3 odrzava se eko akcija.",
 "Svi zainteresirani neka se jave Vedranu Ljubeticu do 26.05.2013. na 09X XXX XXXX ili na mail <a href=\"mailto:vedran@klana.com\">vedran@klana.com</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2013-04-09-uron-izmedu-stabala",
@@ -6967,7 +7189,8 @@
 960,
 638
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2013-03-11-skupstina-2013-slike",
@@ -6998,7 +7221,8 @@
 450,
 600
 ]
-]
+],
+"cat": "klub"
 },
 {
 "id": "2013-03-06-eko-akcija-jarun-svjetski-dan-voda",
@@ -7009,7 +7233,8 @@
 "Akcija se održava u subotu 23.3.2013. s početkom u 10 sati, svi zainteresirani neka se jave Vedranu Ljubeticu na 09X XXX XXXX ili na mail <a href=\"mailto:vedran@klana.com\">vedran@klana.com</a>",
 "<a href=\"docs/EKO_Jarun_2013.docx\">Pozivnica za EKO Akciju.</a>"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2013-03-01-remont-broda",
@@ -7022,7 +7247,8 @@
 "Nikola Kesten 09X XXX XXXX",
 "E-mail adresa <a href=\"mailto:nikola.kesten@ri.t-com.hr\">nikola.kesten@ri.t-com.hr</a>"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2013-02-28-skupstina-2013",
@@ -7038,7 +7264,8 @@
 1163,
 1600
 ]
-]
+],
+"cat": "klub"
 },
 {
 "id": "2013-02-18-placanje-clanarine",
@@ -7052,7 +7279,8 @@
 "Osobe koje zele postati clanovi Kluba mogu poslati upit na mail: kpa3maj@kpa3maj.hr ili nazvati na broj telefona: 09X XXX XXXX - Sanda tajnik, ili 09X XXX XXXX - Marin Klub ce tada poslati uvjete (odnosi se samo za osobe koje posjeduju ronilacku kategoriju) i pristupnicu koju je potrebno ispuniti i donijeti potpisanu u klub ili se potrebno dogovoriti sa tajnicom Sandom oko preuzimanju iste. Ako se clanarina placa na ziro racun potrebno je kopiju uplate donijeti s pristupnicom ili se ista moze platiti na licu mjesta tajnici.",
 "U slucaju bilo kakvih poteskoca molimo da se javite na broj telefon : 09X XXX XXXX - Marin ili putem maila: kpa3maj@kpa3maj.hr"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2013-02-11-jos-uvijek-ronimo",
@@ -7089,7 +7317,8 @@
 960,
 720
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2012-12-25-cestit-bozic-i-sretna-nova-godina",
@@ -7103,7 +7332,8 @@
 619,
 365
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2012-12-17-nagrada-zajednice-tehnicke-kulture-grada-rijeke",
@@ -7124,7 +7354,8 @@
 600,
 450
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2012-12-04-2-zagrebacka-subota-u-plivanju-perajama",
@@ -7151,7 +7382,8 @@
 800,
 600
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2012-11-30-festa",
@@ -7162,7 +7394,8 @@
 "Klupsko Božićno druženje održati će se 22.12.2012 u prostorijama kluba. Zamolili bi sve koji planiraju doći da se jave Vedranu Ljubetiću na mail vedran@klana.com ili na telefon 09X XXX XXXX najkasnije do 12.12.2012. Svi koji imaju volje mogu donijeti kolače (što više to bolje), ako bude puno dobrih kolača birati ćemo najbolje :)",
 "P.S. Kako nam se bliži skupština, zamolili bi sve članove da donesu neke sitnice za već poznatu i popularnu nam tombolu. Hvala."
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2012-10-02-prvenstvo-hrvatske-u-podvodnoj-fotografiji-odrzano",
@@ -7210,7 +7443,8 @@
 1459,
 1094
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2012-09-19-eko-akcija-kupa-2012",
@@ -7221,7 +7455,8 @@
 "U nedelju 23.09.2012 u 10:00 održava se EKO akcija „Volimo Kupu trajno“ , svi zainteresirani neka se jave voditelju ekološke sekcije,Vedranu Ljubetiću do petka.",
 "<a href=\"docs/eko_kupa_2012.doc\">Pozivnica za Eko akciju</a>"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2012-09-18-eko-akcija-rijecina-2012",
@@ -7231,7 +7466,8 @@
 "body": [
 "U subotu 22.09.2012 u 9:00 održava se EKO akcija Riječina, svi zainteresirani neka se jave voditelju ekološke sekcije,Vedranu Ljubetiću do petka."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2012-09-11-rezultati-results",
@@ -7245,7 +7481,8 @@
 "<a href=\"docs/Kup2012/Results_Team_Event_Nations_2012.pdf\">Rezultati ekipno države/Results team event nations</a>",
 "<a href=\"docs/Kup2012/Results_Team_Event_total_2012.pdf\">Rezultati ekipno ukupnp/Results team event total</a>"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2012-09-10-svjetski-kup-u-podvodnoj-orijentaciji-2012",
@@ -7255,7 +7492,8 @@
 "body": [
 "Par izabranih fotografija sa Svjetskog kupa u podvodnoj orijentaciji 2012 mozete pogledati u <a href=\"galerija.html\">fotogaleriji</a>"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2012-08-24-akcija-ciscenja-kontejnera",
@@ -7277,7 +7515,8 @@
 600,
 800
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2012-08-24-festa",
@@ -7288,7 +7527,8 @@
 "Fešta na ski liftu Cable Krk 29.09.2012 od 10:00 nadalje. Svi zainteresirani moraju se javiti našem dragom predsjedniku Marinu Peranu do 22.09.2012. Oni koji se ne jave morati će sami snositi troškove pića",
 "Link za Cable Krk <a href=\"http://www.wakeboarder.hr/\" target=\"_blank\" rel=\"noopener\"> Cable Krk</a>"
 ],
-"images": []
+"images": [],
+"cat": "ostalo"
 },
 {
 "id": "2012-08-24-gita-2012-tunarica",
@@ -7310,7 +7550,8 @@
 640,
 480
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2012-08-07-rad-sa-djecom",
@@ -7337,7 +7578,8 @@
 737,
 479
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2012-07-13-go-tunarica",
@@ -7348,7 +7590,8 @@
 "Ove godine organizira se godišnji odmor u Tunarici, sve informacije i kontakte možete naći na sljedećem linku.",
 "<a href=\"docs/GO_Tunarica.docx\">GO Tunarica</a>"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2012-07-13-mini-gita-2012",
@@ -7359,7 +7602,8 @@
 "U subotu 21.07.2012 kreće ovogodišnja Gita, trenutni plan je da se u Rijeku vratimo do 27.07.2012 no plan je podložan promjenama.",
 "Svi članovi koji su zainteresirani mogu se javiti kapetanima ili se zapisati na listu koja je obješena u prostorijama kluba"
 ],
-"images": []
+"images": [],
+"cat": "izlet"
 },
 {
 "id": "2012-07-10-izlazak-broda",
@@ -7391,7 +7635,8 @@
 800,
 600
 ]
-]
+],
+"cat": "izlet"
 },
 {
 "id": "2012-07-10-tecaj-r1",
@@ -7402,7 +7647,8 @@
 "Počeo je tečaj za ronioca sa jednom zvijezdicom (R1), i ove godine imamo dvadesetak polaznika.",
 "Nadamo se da ce svi polaznici uspješno savladati gradivo te da će se aktivno pridružiti radu kluba u svi budućim akcijama."
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2012-07-10-predavanje-r2",
@@ -7413,7 +7659,8 @@
 "Završen je tečaj za ronioca sa dvije zvjezdice (R2), svi polaznici uspješno su položili ovaj tečaj.",
 "Ovom prilikom želimo se zahvaliti svim instruktorima i ostalim pomagačima koji su sudjelovali u održavanju ovog tečaja, te se nadamo da će sljedeći tečaj R2 doći puno brže"
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2012-06-06-predavanje-r2",
@@ -7434,7 +7681,8 @@
 800,
 600
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2012-06-06-prstenovanje-supova-2012",
@@ -7472,7 +7720,8 @@
 800,
 600
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2012-04-24-eko-akcija-slike",
@@ -7508,7 +7757,8 @@
 787,
 591
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2012-04-16-eko-akcija",
@@ -7520,7 +7770,8 @@
 "Svi članovi koji žele prisustovati moraju se javiti Vedranu Ljubetiću na 09X XXX XXXX.",
 "<a href=\"docs/eko_njivice2012.pdf\">Pozivnica za Eko akciju</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2012-04-16-skupstina-2012-slike",
@@ -7549,7 +7800,8 @@
 800,
 600
 ]
-]
+],
+"cat": "klub"
 },
 {
 "id": "2012-01-05-cestit-bozic-i-sretna-nova-godina-svim-sadasnjim-i",
@@ -7557,7 +7809,8 @@
 "dateLabel": "05.01.2012",
 "title": "ČESTIT BOŽIĆ I SRETNA NOVA GODINA SVIM SADAŠNJIM I BUDUĆIM ČLANOVIMA KLUBA",
 "body": [],
-"images": []
+"images": [],
+"cat": "ostalo"
 },
 {
 "id": "2011-12-09-bazen-kantrida",
@@ -7571,7 +7824,8 @@
 "subota i nedjelja od 12h-13h",
 "Za sva pitanja kontaktirajte Vanju Dobovičeka na broj 09X XXX XXXX"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2011-12-06-17-klupsko-prvenstvo-republike-hrvatske",
@@ -7589,7 +7843,8 @@
 "7. DPS Zagreb 3.015",
 "Ovime je završila sezona 2011. još jedna uspješna u nizu. Čestitke svim takmičarima! Od 2012. godine ostajemo bez nekih članova. Dora Bassi i Iva Grubiša odlaze u RK Šoderica. Bilo nam je zadovoljstvo, sretno im bilo u novom klubu!"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2011-12-02-dani-tehnicke-kulture",
@@ -7605,7 +7860,8 @@
 800,
 600
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2011-12-01-dosao-nam-je-novi-kontejner",
@@ -7631,7 +7887,8 @@
 800,
 600
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2011-09-22-otvoreno-prvenstvo-hrvatske-u-podvodnoj-fotografij",
@@ -7672,7 +7929,8 @@
 724,
 537
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2011-09-19-svjetski-kup-u-podvodnoj-orijentaciji",
@@ -7704,7 +7962,8 @@
 720,
 480
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2011-09-15-eko-akcija",
@@ -7715,7 +7974,8 @@
 "U subotu 24.09.2011 u organizaciji KPA \"3. Maj\" i Mijesnog Odbora Sušak održava se Eko Akcija čišćenja korita rijeke Riječine od Hotela Continental do ušća Riječine.",
 "Svi članovi koji žele prisustovati moraju se javiti Vedranu Ljubetiću."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2011-09-06-gita-2011",
@@ -7725,7 +7985,8 @@
 "body": [
 "Par izabranih fotografija sa Gite 2011 mozete pogledati u <a href=\"galerija.html\">fotogaleriji</a>"
 ],
-"images": []
+"images": [],
+"cat": "izlet"
 },
 {
 "id": "2011-07-20-5-utrka-svjetskog-kupa-u-podvodnoj-orijentaciji-ku",
@@ -7738,7 +7999,8 @@
 "E-mail adresa za prijavu/ E-mail adress for registration: <a href=\"mailto:malakoca@yahoo.com\"><strong>KPA \"3. Maj\"</strong></a>",
 "Facebook link <a href=\"http://www.facebook.com/events/321848864574088/\" target=\"_blank\" rel=\"noopener\"> 5thWorld Cup Race in Underwater Orienteering - Cup \"3. Maj\" 2012.</a>"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2011-07-06-tecaj-r1-2011",
@@ -7764,7 +8026,8 @@
 800,
 600
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2011-06-16-eko-akcija",
@@ -7774,7 +8037,8 @@
 "body": [
 "U subotu 18.06.2011 održava se Eko Akcija u Karlovcu (rijeka Korana)svi članovi koji žele prisustovati moraju se javiti Vedranu Ljubetiću. Sve dodatne informacija možete naći <a href=\"docs/poziv za eko akciju 2011.doc\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2011-06-15-aeromiting-2011",
@@ -7841,7 +8105,8 @@
 800,
 458
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2011-06-14-otvoreni-kup-hrvatske-u-podvodnoj-fotografiji-9-me",
@@ -7867,7 +8132,8 @@
 450,
 600
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2011-06-13-registracijski-link-za-svjetski-kup-u-podvodnoj-or",
@@ -7878,7 +8144,8 @@
 "<a href=\"http://www.dani-software.hr/kpa/\" target=\"_blank\" rel=\"noopener\">Link za prijavu natjecatelja/registration link</a>",
 "Ovo i više o samom natjecanju možete pročitati <a href=\"natjecanja.html\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2011-06-08-pojedinacno-drzavno-prvenstvo-republike-hrvatske-u",
@@ -7936,7 +8203,8 @@
 800,
 600
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2011-05-31-eko-akcija",
@@ -7946,7 +8214,8 @@
 "body": [
 "U petak 03.06.2011 održava se Eko Akcija u Kraljevici svi članovi koji žele prisustovati moraju se javiti Vedranu Ljubetiću. Sve dodatne informacija možete naći ovdje..."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2011-05-28-eko-akcija-bakar",
@@ -7977,7 +8246,8 @@
 600,
 450
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2011-05-26-prstenovanje-supova",
@@ -8031,7 +8301,8 @@
 450,
 600
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2011-05-17-eko-akcija-opatija",
@@ -8052,7 +8323,8 @@
 800,
 600
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2011-05-16-eko-akcija",
@@ -8062,7 +8334,8 @@
 "body": [
 "U subotu 28.05.2011 održava se Eko Akcija u Bakru svi članovi koji žele prisustovati moraju se javiti Vedranu Ljubetiću do 23.05.2011. Sve dodatne informacija možete naći <a href=\"docs/luben 2.doc\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2011-05-11-4-utrka-svjetskog-kupa-3-maj-u-podvodnoj-orijentac",
@@ -8079,7 +8352,8 @@
 644,
 190
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2011-05-11-eko-akcija-njivice",
@@ -8115,7 +8389,8 @@
 452,
 600
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2011-05-08-eko-akcija",
@@ -8126,7 +8401,8 @@
 "RK Njivice u suradnji s Turističkom Zajednicom Malinska i ove godine organizira akciju čišćenja mora i podmorja. Akcija će se održati 14. svibnja u Malinskoj 9,00 sati. Nakon obavljenog posla zasluženi ručak i druženje u konobi Nino (gdje je sve fino). Za nedjelju je planirano lokacijsko ronjenje koje još nije definirano - ovisi poglavito o vremenu i broju zainteresiranih (osigurano punjenje boca).",
 "Svi članovi koji žele prisustovati moraju se javiti Vedranu Ljubetiću."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2011-05-05-19-otvoreno-pojedinacno-drzavno-prvenstvo-republik",
@@ -8137,7 +8413,8 @@
 "Dana 4. i 5. Lipnja 2011. na Bazenu na Kantridi održat će se 19. Otvoreno Pojedinačno Državno Prvenstvo Republike Hrvatske u Plivanju Perajama i Brzinskom Ronjenju u organizaciji Hrvatskog Ronilačkog Saveza i KPA 3. Maj.",
 "Sve potrebne informacije možete pročitati <a href=\"docs/Propozicije Otvorenog Drzavnog Prvenstva 2011. u PP i BR- Rijeka.doc\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2011-05-05-obavijest",
@@ -8147,7 +8424,8 @@
 "body": [
 "Svim članovima koji nemaju podmirenu članarinu za tekuću godinu a imaju klubski ormarić isti će biti oduzet i dodijeljen aktivnom članu kluba. Stvari koje se zateknu u ormariću klub će na mjesec dana čuvati u klubskim prostorijam. Svi članovi imaju mjesec dana da se jave odgovornim osobama, rok istječe od dana objave ove poruke na internet stranicama."
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2011-04-27-eko-akcija-opatija",
@@ -8158,7 +8436,8 @@
 "Zainteresirani se mogu javiti Vedranu Ljubetiću 5 dana ranije zbog potvrde sudjelovanja i organiziranja polaska tj. preuzimanja opreme.",
 "Pozivnicu za sudjelovanje kao i ostale informacije mozete pročitati <a href=\"docs/EKOLOSKA AKCIJA 2011.doc\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2011-04-20-eko-akcija-njivice",
@@ -8169,7 +8448,8 @@
 "Akcija će se održati 07. svibnja u Njivicama 9,00 sati. Okupljanje je u Njivicama u Miramare - restaurant na rivi, pa će se nakon kraćeg briefinga podijeliti u dvije grupe. Jedna će grupa ostati u Njivicama, a druga grupa će se prebaciti u Omišalj. Potrebna vam je vlastita ronilačka oprema i napunjene boce. Obavezno sa sobom ponesite i signalne plutače (jedna plutača po paru ronioca). Nakon obavljenog posla zasluženi ručak i druženje na rivi u Njivicama, a u 20,00 sati velika fešta za sve sudionike na rivi u Omišlju. Za nedjelju je planirano lokacijsko ronjenje koje još nije definirano - ovisi poglavito o vremenu i broju zainteresiranih. Svi ostali koji nisu ronioci, a vole i cijene čisto more također su dobrodošli.",
 "Svi zainteresirani K.P.A. 3.MAJ-evci neka potvrde odlazak Vedranu Ljubetiću na broj 09X XXX XXXX barem 5 dana ranije radi prijave."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2011-03-23-nova-bravarija-na-kompresorskoj-prostoriji",
@@ -8195,7 +8475,8 @@
 800,
 600
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2011-03-08-remont-broda-mb-andrej",
@@ -8217,7 +8498,8 @@
 800,
 600
 ]
-]
+],
+"cat": "klub"
 },
 {
 "id": "2011-03-03-skupstina-kluba-podvodnih-aktivnosti-3-maj",
@@ -8234,7 +8516,8 @@
 1163,
 1600
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2010-12-07-16-otvoreno-klupsko-prvenstvo-republike-hrvatske-u",
@@ -8279,7 +8562,8 @@
 720,
 540
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2010-09-01-finalna-utrka-svjetskog-kupa-3-maj-u-podvodnoj-ori",
@@ -8296,7 +8580,8 @@
 648,
 248
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2010-07-09-tecaj-s-djecom-s-poteskocama-u-razvoju",
@@ -8306,7 +8591,8 @@
 "body": [
 "I ove godine naš klub tradicionalno održava tečaj plivanja i ronjenja za djecu s poteškoćama u razvoju. Tečaj će se odvijati od ponedjeljka 12.07.2010. do petka 16.07.2010. svakim danom od 17 do 19 sati na plaži pored kluba. Svi koji hoće pomoći mogu doći u ponedjeljak 12.07. u 16:30 u klub ili se javiti kontakt osobama. U subotu će biti završna fešta i podjela priznanja svim učesnicima."
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2010-07-09-drzavno-prvenstvo-u-podvodnoj-orijentaciji",
@@ -8316,7 +8602,8 @@
 "body": [
 "Od 09.-11.07.2010. domaćini smo državnog prvenstva u podvodnoj orijentaciji. Natjecanje će se održati na jezeru Lepenice u Fužinama."
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2010-07-08-remont-broda",
@@ -8326,7 +8613,8 @@
 "body": [
 "Cijeli tjedan se vrši remont broda svakog dana od 18:00h čiščenje i pomoćni radovi. Svi članovi su dobrodošli pomoći tj. sudjelovati u nekom dijelu remonta. Prethodna najava nije potrebna."
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2010-06-09-kup-hrvatske-u-podvodnoj-fotografiji",
@@ -8357,7 +8645,8 @@
 1200,
 900
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2010-05-28-tecaj-r1",
@@ -8367,7 +8656,8 @@
 "body": [
 "Obavještavamo sve zainteresirane za polaganje tečaja R1 da se za proljetni termin (obično polovicom lipnja) već prijavio maksimalan broj kandidata. Svi kandidati koji se od danas na dalje prijave biti će obaviješteni o slijedećem terminu održavanja tečaja."
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2010-05-17-tecaj-za-kompresoristu-punioca-ronilackih-boca",
@@ -8378,7 +8668,8 @@
 "U organizaciji Hrvatske olimpijske akadenije, PSS Adrie i našeg kluba organiziran je Tečaj za Rukovalaca roničakih kompresora i punioca ronilačkih boca. Tečaj je uspješno prošlo 12 kandidata. Tečaj se odvijao 12. i 13. 04.2010.",
 "Obavijest o održavanju tečaja za STRUČNO OSPOSOBLJAVANJE ZA KOMPRESORISTU-PUNIOCA RONILAČKIH BOCA možete vidjeti <a href=\"docs/PSS KOMPRESORISTI TECAJ 2010.doc\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2010-05-16-tecaj-za-voditelje-ronjenja",
@@ -8395,7 +8686,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2010-05-15-tecaj-za-instruktore-ronjenja",
@@ -8412,7 +8704,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2010-05-14-imamo-novi-gumenjak",
@@ -8433,7 +8726,8 @@
 857,
 643
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2010-04-20-ekoloske-akcije",
@@ -8446,7 +8740,8 @@
 "Zainteresirani neka se jave voditelju ekološke sekcije Vedranu Ljubetiću na broj 09X XXX XXXX.",
 "<a href=\"vijesti.html\">Natrag na vijesti</a> →"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2009-12-11-ekoloska-akcija-u-lucici-brgudi",
@@ -8477,7 +8772,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2009-12-10-ekoloske-akcije-2009",
@@ -8487,7 +8783,8 @@
 "body": [
 "Voditelj ekološke sekcije sastavio je izvješće ekoloških akcija na kojima su sudjelovali članovi našeg kluba. Popis ekoloških akcija sa članovima koji su na njima sudjelovali možete vidjeti <a href=\"docs/eko_akcije 2009.pdf\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2009-12-09-otvoreni-kup-hrvatske-u-podvodnoj-fotografiji",
@@ -8519,7 +8816,8 @@
 800,
 600
 ]
-]
+],
+"cat": "foto"
 },
 {
 "id": "2009-07-13-atestiranje-klupskih-boca",
@@ -8529,7 +8827,8 @@
 "body": [
 "Obavještavamo sve članove kluba da su klupske ronilačke boce poslane na atestiranje te se stažna ronjenja do daljnjega mogu vršiti samo sa privatnim ronilačkim bocama. O ponovnoj mogućnosti korištenja klupskih boca za stažna ronjenja će biti obavijest na oglasnoj ploči i na web stranici."
 ],
-"images": []
+"images": [],
+"cat": "izlet"
 },
 {
 "id": "2009-07-08-17-otvoreno-ekipno-i-pojedinacno-prvenstvo-hrvatsk",
@@ -8566,7 +8865,8 @@
 1600,
 1170
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2009-06-30-3-utrka-svjetskog-kupa-3-maj-u-podvodnoj-orijentac",
@@ -8587,7 +8887,8 @@
 1600,
 1200
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2009-06-29-ekoloska-akcija-ciscenja-rjecine",
@@ -8613,7 +8914,8 @@
 640,
 480
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2009-06-15-3-utrka-svjetskog-kupa-3-maj-u-podvodnoj-orijentac",
@@ -8630,7 +8932,8 @@
 1600,
 492
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2009-06-08-drzavno-prvenstvo-u-podvodnoj-orijentaciji",
@@ -8640,7 +8943,8 @@
 "body": [
 "Slijedeći vikend 12.-14.06.2009. naš klub organizira državno prvenstvo u podvodnoj orijentaciji na jezeru Lepenice u Fužinama. Molimo sve članove kluba da se odazovu u što većem broju i pomognu oko organizacije prvenstva koje je uvertira svjetskom kupu u podvodnoj orijentaciji."
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2009-05-25-prstenovanje-supova",
@@ -8682,7 +8986,8 @@
 1024,
 768
 ]
-]
+],
+"cat": "eko"
 },
 {
 "id": "2009-05-20-ekoloska-akcija",
@@ -8696,7 +9001,8 @@
 "13.00 sati ...... domjenak",
 "Za prijave i informacije javiti se Vedranu Ljubetiću na 09X XXX XXXX."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2009-05-12-ekoloska-akcija",
@@ -8707,7 +9013,8 @@
 "TZO Malinska organizira akciju čišćenja podmorja u ovu subotu, 16.svibnja 2009. Okupljanje je u 09:00, a ronjenje u 10:00 sati. Poslije je naravno ručak i druženje.",
 "Za prijave i informacije javiti se Vedranu Ljubetiću na 09X XXX XXXX."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2009-05-11-tecaj-r1",
@@ -8727,7 +9034,8 @@
 "EKO AKCIJA KOSTRENA 6.LIPNJA 2009.",
 "Za prijave i informacije javiti se Vedranu Ljubetiću na 09X XXX XXXX."
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2009-05-06-otvoreno-prvenstvo-hrvatske-u-podvodnoj-fotografij",
@@ -8740,7 +9048,8 @@
 "Sve rezultate možete vidjeti <a href=\"docs/Rezultati_PF_Vis_2009_novo.pdf\">ovdje...</a>",
 "A fotografije i bodovanje <a href=\"http://dalibor-andres.from.hr/uw/natjecanja/ophpf2009/ophpf2009.htm\" target=\"_blank\" rel=\"noopener\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "foto"
 },
 {
 "id": "2009-04-22-ekoloska-akcija",
@@ -8761,7 +9070,8 @@
 "10,00 - brifing",
 "ČIŠĆENJE PODMORJA-AKVATORIJ OMIŠLJA"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2009-04-17-tecaj-za-kompresorista",
@@ -8771,7 +9081,8 @@
 "body": [
 "Od 20.04.2009. do 22.04.2009. u vremenu od 20 do 22 sata u prostorijama kluba održati će se tečaj za kompresorista. Cijena tečaja je 400 kn, a za sve informacije možete kontaktirati Marina Perana."
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2009-04-16-otvoreno-prvenstvo-hrvatske-u-podvodnoj-fotografij",
@@ -8788,7 +9099,8 @@
 "Organizator je osigurao i šatore (kamp GLAVOTOK) za one koji budu \"preumorni\" za povratak kući istog dana i dakako roštiljadu.",
 "Za sve informacije javiti se Vedranu Ljubetiću na 09X XXX XXXX."
 ],
-"images": []
+"images": [],
+"cat": "foto"
 },
 {
 "id": "2009-04-15-dezurstva-ronjenja-2009-godine",
@@ -8798,7 +9110,8 @@
 "body": [
 "Po uzoru na dosadašnju praksu dežurstva ronjenja napravljena je tablica dežurnih ronioca za stažna ronjenja srijedom u 17:30 sati. Svi zainteresirani za stažna ronjenja mogu se javiti dežurnim voditeljima prema rasporedu kojeg možete vidjeti <a href=\"klub.html\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "izlet"
 },
 {
 "id": "2009-04-14-remont-broda-mb-andrej",
@@ -8812,7 +9125,8 @@
 "25.04. SUBOTA - EKO AKCIJA PRELUKA - ORGANIZATOR(DC-LAMKRA)",
 "Za sve informacije javiti se Vedranu Ljubetiću na 09X XXX XXXX."
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2009-03-31-takmicenja-u-plivanju-perajama",
@@ -8853,7 +9167,8 @@
 800,
 514
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2009-03-06-skupstina-kluba-podvodnih-aktivnosti-3-maj",
@@ -8865,7 +9180,8 @@
 "<em><strong>Tečaj za instruktore ronjenja</strong></em>",
 "Danas počinje tečaj za instruktore ronjenja u organizaciji Hrvatske olimpijske akademije (HOA-e) i Hrvatskog ronilačkog saveza (HRS-a). Na tečaj se prijavilo tridesetak kandidata."
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2009-02-10-tecaj-za-instruktore-ronjenja",
@@ -8879,7 +9195,8 @@
 "U organizaciji Hrvatske olimpijske akademije (HOA-e) i Hrvatskog ronilačkog saveza (HRS-a), u Rijeci će se održati TEČAJ ZA VODITELJE RONJENJA R3*. Tečaj će biti održan u vremenu od 20. do 29. ožujka 2009. u Klubu podvodnih aktivnosti „3.MAJ“, Pulska 3, koji je ujedno i tehnički suorganizator tečaja.",
 "Sve detalje o tečaju možete vidjeti <a href=\"docs/RASPIS - VODITELJI RONJENJA.pdf\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2008-11-03-tecaj-za-trenere-ronjenja",
@@ -8892,7 +9209,8 @@
 "<em><strong>Tečaj ronjenja za ronioca s 3 zvjezdice</strong></em>",
 "Danas počinje tečaj ronjenja za ronioca s 3 zvjezdice. Predviđeno trajanje tečaja je 2 tjedna."
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2008-09-23-otvoreno-prvenstvo-hrvatske-u-podvodnoj-fotografij",
@@ -8903,7 +9221,8 @@
 "Otvoreno prvenstvo Hrvatske u podvodnoj fotografiji održati će se 11. i 12. listopada 2008. godine u Selcu. Svi zainteresirani za prisustvovanje natjecanju bilo kao modeli ili kao fotografi neka se jave Kristijanu Viteziću (mob. 09X XXX XXXX).",
 "Službeni poziv i sve detalje o natjecanju možete vidjeti <a href=\"docs/DRZ.PRV 2008- MIHURIC.pdf\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "foto"
 },
 {
 "id": "2008-07-23-tecaj-za-djecu-s-poteskocama-u-razvoju",
@@ -8937,7 +9256,8 @@
 640,
 480
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2008-07-22-natjecateljska-sekcija",
@@ -8948,7 +9268,8 @@
 "U proteklih nekoliko vikenda natjecateljska sekcija nastupila je na nekoliko natjecanja i ostvarila izvrsne rezultate.",
 "Popis natjecanja i rezultate možete vidjeti <a href=\"natjecanja.html\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2008-07-10-ljetna-dita",
@@ -8958,7 +9279,8 @@
 "body": [
 "Za ovogodišnju ljetnu đitu možete se prijaviti upisivanjem na spisak u klubu ili Nikoli Kestenu."
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2008-06-23-prijave-za-tecaj-r1-se-i-dalje-primaju-ali-ne-za-t",
@@ -8968,7 +9290,8 @@
 "body": [
 "Prijave za tečaj R1 se i dalje primaju, ali ne za termin 23.06.2008. zbog već sada prevelikog broja kandidata. Svi zainteresirani kandidati za tečaj koji ga neće moći sada odraditi mogu se prijaviti za slijedeći tečaj putem kontakt osoba ili na e-mail kluba. Siguran termin slijedećeg tečaja je lipanj 2009. godine, a ukoliko bude još jedan tečaj u ranijem terminu svi prijavljeni će biti na vrijeme obaviješteni. Molimo sve kandidate za razumijevanje."
 ],
-"images": []
+"images": [],
+"cat": "tecaj"
 },
 {
 "id": "2008-06-21-21-06-2008-s-pocetkom-u-9-00-sati-ce-se-u-organiza",
@@ -8978,7 +9301,8 @@
 "body": [
 "21.06.2008. s početkom u 9:00 sati će se u organizaciji Društva za športove na moru \"3.Maj\" održati ekološka akcija čišćenja područja lučice Brgudi. Budući da je u akciju uključeno i čišćenje podmorja ispred našeg kluba molimo sve članove da se odazovu u što većem broju. Svi zainteresirani neka se jave Vedranu Ljubetiću (mob. 09X XXX XXXX)."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2008-06-15-pracenje-utakmica-hrvatske-reprezentacije-na-ep-20",
@@ -9000,7 +9324,8 @@
 480,
 360
 ]
-]
+],
+"cat": "natjecanje"
 },
 {
 "id": "2008-06-15-svi-zainteresirani-neka-se-jave-kristijanu-vitezic",
@@ -9010,7 +9335,8 @@
 "body": [
 "Svi zainteresirani neka se jave Kristijanu Viteziću (mob. 09X XXX XXXX). Dodatne informacije i službeni poziv možete vidjeti <a href=\"docs/raspis - ADC Underwatered 2008 Kraljevica.pdf\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "ostalo"
 },
 {
 "id": "2008-06-13-izvjestaji-sa-ekoloskih-akcija",
@@ -9020,7 +9346,8 @@
 "body": [
 "Sve informacije o ekološkim akcijama u kojima su ove godine sudjelovali članovi našeg kluba možete vidjeti <a href=\"docs/EKO AKCIJE KPA 3. Maj 2008.pdf\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2008-06-08-svi-zainteresirani-neka-se-jave-vedranu-ljubeticu",
@@ -9030,7 +9357,8 @@
 "body": [
 "Svi zainteresirani neka se jave Vedranu Ljubetiću (mob. 09X XXX XXXX). Dodatne informacije i službeni poziv možete vidjeti <a href=\"docs/Pozivnica_eko08.doc\">ovdje...</a>"
 ],
-"images": []
+"images": [],
+"cat": "ostalo"
 },
 {
 "id": "2008-06-07-pozivaju-se-clanovi-kluba-na-eko-akciju-ciscenja-p",
@@ -9040,7 +9368,8 @@
 "body": [
 "Pozivaju se članovi kluba na eko akciju čišćenja podmorja Bakra u organizaciji Š.R.D. Luben. Polazak iz prostorija kluba u 7:30, okupljanje i pripremanje od 8:00-9:00 i početak eko akcije 9:00-12:00. Slijedi domjenak i druženje od 13:00 svi zainteresirani neka se jave Vedranu Ljubetiću (mob. 09X XXX XXXX) radi prisustvovanja akciji ili dodatnih informacija."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2008-05-26-drzavno-prvenstvo-u-plivanju-perajama-i-brzinskom",
@@ -9050,7 +9379,8 @@
 "body": [
 "Slijedećeg vikenda (31.05 - 01.06. 2008.) članovi natjecateljske sekcije kluba nastupit će u Zagrebu na bazenu u Utrinama na pojedinačnom prvenstvu u PP i BR. Sretno!"
 ],
-"images": []
+"images": [],
+"cat": "natjecanje"
 },
 {
 "id": "2008-05-08-eko-akcija-beli-otok-cres-22-05-2008",
@@ -9062,7 +9392,8 @@
 "<em><strong>Tečaj ronjenja za početnu kategoriju R1</strong></em>",
 "Tečaj ronjenja za R1 započinje 23.06.2008. godine, a sastanak sa kandidatima za tečaj se održava 13.06. u 20 sati u prostorijama kluba. Prijaviti se možete kontakt osobama ili na klupski e-mail <a href=\"mailto:kpa3maj@kpa3maj.hr\"><strong> kpa3maj@kpa3maj.hr</strong> </a> sa slijedećim podacima: ime i prezime, broj telefona, e-mail i godina rođenja. Svi koji se prijave kontakt osobama ili na klupski mail će biti obaviješteni o terminu sastanka nekoliko dana prije početka sastanka."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2008-05-07-dezurstva-ronjenja-za-clanove-kluba",
@@ -9074,7 +9405,8 @@
 "<em><strong>Prstenovanje supova</strong></em>",
 "I ove godine u suradnji s Eko centrom Beli sudjelujemo u prstenovanju supova. Kreće se klupskim brodom 10.05.2008."
 ],
-"images": []
+"images": [],
+"cat": "izlet"
 },
 {
 "id": "2008-05-05-ekoloska-akcija-rovinj-sluzbeni-poziv",
@@ -9086,7 +9418,8 @@
 "<strong>EKOLOŠKA AKCIJA čišćenja podmorja u Puntu-otok Krk.</strong>",
 "u subotu 10.05.2008. u 10:00h je Okupljanje učesnika u centru Punta. Svi zainteresirani članovi kluba neka dođu ispred kluba u subotu u 8:15h ili neka se jave Vedranu Ljubetiću radi dogovora."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2008-04-24-ekoloska-akcija-njivice-omisalj-sluzbeni-poziv-cla",
@@ -9098,7 +9431,8 @@
 "Akcija će trajati dva dana i to 26. travnja u Njivicama i 27.travnja 2008. godine u Omišlju s početkom u 10,00 sati.",
 "U Njivicama ćemo se okupiti na rivi ispred pošte, a u Omišlju na glavnoj rivi Uvala Pesja. Potrebna vam je vlastita ronilačka oprema i napunjene boce. Obavezno sa sobom ponesite i signalne plutače (jedna plutača po paru ronioca)."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2008-04-16-u-petak-18-04-2008-ce-se-izvaditi-brod-i-obaviti-r",
@@ -9109,7 +9443,8 @@
 "U petak 18.04.2008. će se izvaditi brod i obaviti redoviti godišnji remont. Remont bi trebao biti gotov do kraja 4 mjeseca jer se 10. 05. 2008. kreće s brodom na prstenovanje supova. Remont će se odvijati u lučici svako popodne i preko vikenda. Mole se svi članovi da dođu pomoći oko radova u što većem broju.",
 "Popis radova koji bi se trebali obaviti te tko je za što zadužen možete vidjeti <a href=\"docs/POPIS RADOVA ZA REMONT 2008.doc\">ovdje...</a> →"
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2008-04-15-vec-trecu-godinu-za-redom-sezonu-ekoloskih-akcija",
@@ -9119,7 +9454,8 @@
 "body": [
 "Već treću godinu za redom, sezonu ekoloških akcija započinjemo u Njivicama i Omišlju 26. i 27. travnja. Nadamo se da će se naši članovi kao i uvijek odazvati u velikom broju. Tri tjedna nakon toga održat će se ekološka akcija u Malinskoj. Svi zainteresirani neka se jave Vedranu Ljubetiću na broj 09X XXX XXXX najkasnije dva dana prije održavanja akcije."
 ],
-"images": []
+"images": [],
+"cat": "eko"
 },
 {
 "id": "2008-03-26-dana-21-03-2008-odrzana-je-3-izborna-skupstina-klu",
@@ -9129,7 +9465,8 @@
 "body": [
 "Dana 21.03.2008. održana je 3. IZBORNA SKUPŠTINA KLUBA PODVODNIH AKTIVNOSTI “3. MAJ”. Izabran je novi predsjednik kluba - Marin Peran te članovi izvršnog odbora."
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2008-03-17-obavjestavamo-sve-clanove-i-prijatelje-kluba-da-ce",
@@ -9143,7 +9480,8 @@
 "Eventualne ispravke i prijave ostalih osoba koje su položile tečaj a nisu na popisu mogu se izvršiti putem e-maila ili kontakt-osoba.",
 "<a href=\"docs/Tecaj_instruktori.doc\">POPIS</a> →"
 ],
-"images": []
+"images": [],
+"cat": "klub"
 },
 {
 "id": "2008-03-13-u-klubu-podvodnih-aktivnosti-3-maj-se-od-7-do-16-o",
@@ -9174,7 +9512,8 @@
 819,
 614
 ]
-]
+],
+"cat": "tecaj"
 },
 {
 "id": "2008-02-21-u-sklopu-radova-koji-se-svakog-dana-odvijaju-u-klu",
@@ -9190,7 +9529,8 @@
 432,
 576
 ]
-]
+],
+"cat": "ostalo"
 },
 {
 "id": "2008-02-13-tecaj-za-instruktore-ronjenja-07-03-16-03-2008",
@@ -9275,6 +9615,7 @@
 605,
 205
 ]
-]
+],
+"cat": "tecaj"
 }
 ]

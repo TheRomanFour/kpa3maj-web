@@ -9,7 +9,19 @@
   const fmt = iso => { const [y, m, d] = iso.split('-'); return `${+d}. ${MONTHS[m - 1]} ${y}.`; };
   const thumbUrl = img => img[0].startsWith('data:') ? img[0] : '../media/' + img[0] + '-t.webp';
 
-  let mode = 'demo', csrf = '', setup = false, news = [], editing = null, photos = [], busy = 0;
+  let mode = 'demo', csrf = '', setup = false, news = [], editing = null, photos = [], busy = 0, vrste = [];
+  const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  const catLabel = id => (vrste.find(v => v.id === id) || { label: 'Ostalo' }).label;
+  async function loadVrste() {
+    vrste = await (await fetch('../data/vrste.json', { cache: 'no-store' })).json();
+    if (mode === 'demo') JSON.parse(localStorage.getItem('kpa-demo-vrste') || '[]').forEach(v => { if (!vrste.some(x => x.id === v.id)) vrste.splice(vrste.length - 1, 0, v); });
+  }
+  function fillCats(sel) {
+    const s = form.cat;
+    s.innerHTML = vrste.map(v => `<option value="${esc(v.id)}">${esc(v.label)}</option>`).join('') + '<option value="__new">+ Nova vrsta…</option>';
+    s.value = vrste.some(v => v.id === sel) ? sel : 'ostalo';
+    $('.a-newcat').hidden = true;
+  }
 
   function toast(msg) {
     const t = $('.a-toast'); t.textContent = msg; t.classList.add('show');
@@ -77,6 +89,7 @@
 
   /* ---------- popis ---------- */
   async function loadNews() {
+    await loadVrste();
     const r = await fetch('../data/vijesti.json', { cache: 'no-store' });
     news = await r.json();
     if (mode === 'demo') {
@@ -93,7 +106,7 @@
     const list = news.filter(n => !q || n.title.toLowerCase().includes(q)).slice(0, 120);
     $('[data-list]').innerHTML = list.map(n => `<li><button data-id="${esc(n.id)}">
       ${n.images && n.images[0] ? `<img src="${esc(thumbUrl(n.images[0]))}" alt="" loading="lazy">` : '<span class="ph"></span>'}
-      <span><strong>${esc(n.title)}</strong><span>${fmt(n.date)}${n.images && n.images.length ? ' · ' + n.images.length + ' fot.' : ''}</span></span>
+      <span><strong>${esc(n.title)}</strong><span>${fmt(n.date)}${n.images && n.images.length ? ' · ' + n.images.length + ' fot.' : ''}<span class="a-cat-tag" data-cat="${esc(n.cat || 'ostalo')}">${esc(catLabel(n.cat || 'ostalo'))}</span></span></span>
       <em>Uredi</em></button></li>`).join('') || '<li class="empty">Nema vijesti za ovaj upit.</li>';
   }
   $('[data-q]').addEventListener('input', renderList);
@@ -106,7 +119,8 @@
     editing = item;
     photos = item ? (item.images || []).map(img => ({ img, url: thumbUrl(img) })) : [];
     form.title.value = item ? item.title : '';
-    form.date.value = item ? item.date : new Date().toISOString().slice(0, 10);
+    form.date.value = item ? item.date : today();
+    fillCats(item ? (item.cat || 'ostalo') : 'ostalo');
     form.body.value = item ? (item.body || []).join('\n\n') : '';
     $('[data-ed-title]').textContent = item ? 'Uredi vijest' : 'Nova vijest';
     $('[data-save]').textContent = item ? 'Spremi promjene' : 'Objavi';
@@ -116,6 +130,29 @@
     dlg.showModal();
     form.title.focus();
   }
+
+  form.cat.addEventListener('change', () => {
+    const n = form.cat.value === '__new';
+    $('.a-newcat').hidden = !n;
+    if (n) form.newcat.focus();
+  });
+  $('[data-addcat]').addEventListener('click', async () => {
+    const err = $('.a-err', form); err.textContent = '';
+    const label = form.newcat.value.trim();
+    if (!label) { err.textContent = 'Upiši naziv nove vrste.'; form.newcat.focus(); return; }
+    const exists = vrste.find(v => v.label.toLowerCase() === label.toLowerCase());
+    if (exists) { fillCats(exists.id); return; }
+    try {
+      let v;
+      if (mode === 'demo') {
+        v = { id: slug(label) || 'vrsta', label };
+        const ex = JSON.parse(localStorage.getItem('kpa-demo-vrste') || '[]'); ex.push(v);
+        localStorage.setItem('kpa-demo-vrste', JSON.stringify(ex));
+      } else v = (await api('vrste.php', { label })).vrsta;
+      if (!vrste.some(x => x.id === v.id)) vrste.splice(vrste.length - 1, 0, v);
+      form.newcat.value = ''; fillCats(v.id); toast(`Dodana vrsta „${v.label}”.`);
+    } catch (x) { err.textContent = x.message; }
+  });
 
   function renderThumbs() {
     const ul = $('[data-thumbs]');
@@ -177,7 +214,7 @@
   $('[data-save]').addEventListener('click', async () => {
     const err = $('.a-err', form); err.textContent = '';
     if (busy) { err.textContent = 'Pričekaj da se fotografije učitaju.'; return; }
-    const title = form.title.value.trim(), date = form.date.value;
+    const title = form.title.value.trim(), date = form.date.value, cat = form.cat.value === '__new' ? 'ostalo' : form.cat.value;
     if (!title) { err.textContent = 'Upiši naslov vijesti.'; form.title.focus(); return; }
     if (!date) { err.textContent = 'Odaberi datum.'; form.date.focus(); return; }
     const body = form.body.value.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
@@ -188,12 +225,12 @@
         const demo = JSON.parse(localStorage.getItem('kpa-demo-news') || '[]');
         const id = editing ? editing.id : date + '-' + slug(title) + '-demo';
         const [y, m, d] = date.split('-');
-        const item = { id, date, dateLabel: `${d}.${m}.${y}.`, title, body: body.map(p => esc(p).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')), images };
+        const item = { id, date, dateLabel: `${d}.${m}.${y}.`, cat, title, body: body.map(p => esc(p).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')), images };
         const k = demo.findIndex(x => x.id === id); k >= 0 ? demo[k] = item : demo.unshift(item);
         try { localStorage.setItem('kpa-demo-news', JSON.stringify(demo)); }
         catch (e) { throw new Error('Preglednik nema više mjesta za demo fotografije. Ukloni neke pa pokušaj ponovno.'); }
       } else {
-        await api('news.php', { id: editing ? editing.id : '', title, date, body, images });
+        await api('news.php', { id: editing ? editing.id : '', title, date, cat, body, images });
       }
       dlg.close(); toast(editing ? 'Promjene su spremljene.' : 'Vijest je objavljena.');
       await loadNews();

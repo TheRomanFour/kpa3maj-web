@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
-VERSION = '6'
+VERSION = '7'
 # Brojevi telefona privremeno skriveni (originali u brojevi-telefona-original.json, izvan repozitorija)
 TEL_DEZURSTVA = '09X XXX XXXX'
 
@@ -215,7 +215,10 @@ vij = page_head('Vijesti', 'Sve što se događalo u klubu od 2007. do danas: nat
     <label class="search"><span class="sr">Pretraži vijesti</span>{ICON['search']}<input type="search" placeholder="Pretraži, npr. Lepenice, supovi, R1…" autocomplete="off"></label>
     <span data-count style="color:var(--muted)"></span>
   </div>
-  <div class="years" role="group" aria-label="Godina"></div>
+  <div class="filterbar">
+    <div class="cats" role="group" aria-label="Vrsta"></div>
+    <label class="sel"><span class="sr">Godina</span><select class="year-select"></select></label>
+  </div>
   <div class="grid" data-news="list" aria-live="polite" style="margin-top:2rem"></div>
   <div class="more" hidden><button class="btn btn--sea" type="button">Prikaži još</button></div>
 </div></section>'''
@@ -289,6 +292,7 @@ tec = page_head('Tečajevi ronjenja', 'Instruktori kluba vode tečajeve za R1, R
     {''.join(f'<button data-full="{M(b)}" data-thumb="{M(b,True)}"><img src="{M(b,True)}" alt="" loading="lazy"></button>' for b in ['images/2019/tecajR1_2019_06','images/2019/tecajR1_2019_08','images/2019/tecajR1_2019_01'])}
   </div>
 
+  <p><a class="btn btn--sea" href="vijesti.html?vrsta=tecaj">Vijesti o tečajevima</a></p>
   <h2>Više kategorije i instruktori</h2>
   <p>Po potrebi organiziramo tečajeve za R2 i R3, a klub je bio domaćin i tečajeva za instruktore, voditelje ronjenja i kompresoriste. Trenutno ih vode licencirani instruktori kluba. Za termine pitaj na e-mail kluba.</p>
 
@@ -348,6 +352,7 @@ nat = page_head('Natjecanja', 'Podvodna orijentacija, plivanje perajama i brzins
     {doclink('Results World Cup 3.Maj.pdf','Svjetski kup 3. maj – rezultati')}
   </ul>
 
+  <p><a class="btn btn--sea" href="vijesti.html?vrsta=natjecanje">Sve vijesti s natjecanja</a></p>
   <h2 id="fotografija">Podvodna fotografija</h2>
   <p>Razvojem tehnologije fotoaparati i podvodna kućišta postali su dostupni širem krugu ljudi, pa je podvodna fotografija sve popularnija. Pod pokroviteljstvom Hrvatskog ronilačkog saveza svake se godine održavaju Kup Hrvatske, Memorijalni kup Antun Gavranović i Državno prvenstvo, u kategorijama ambijent, makro i riba. Članovi kluba redovito osvajaju zapažene rezultate, pojedinačno i ekipno.</p>
   <div class="gallery" data-lb style="columns:3 160px">
@@ -381,7 +386,7 @@ eko = page_head('Čistimo podmorje Kvarnera', 'Ekološka sekcija svake godine iz
     <li><strong>Rab, Kampor, svibanj 2025.</strong> S KPA Amfora uklonjeno oko 8 m³ otpada.</li>
     <li><strong>Brgudi, Pećine i Opatija, jesen 2024.</strong> Čišćenje ispred vlastitog kluba i na susjednim lokacijama.</li>
   </ul>
-  <p><a class="btn btn--sea" href="vijesti.html?q=eko">Sve eko akcije u vijestima</a></p>
+  <p><a class="btn btn--sea" href="vijesti.html?vrsta=eko">Sve eko akcije</a> <a class="btn btn--ghost" href="galerija.html?vrsta=eko">Fotografije s akcija</a></p>
   <h2>Supovi</h2>
   <p>Od 1990. pomažemo ornitolozima u prstenovanju mladih bjeloglavih supova na kvarnerskim liticama, do kojih se stiže samo s mora. U 2025., 36. godini zaredom, prstenovana su 53 mlada supa, ukupno 1250 od početka akcije.</p>
   <figure><img src="{M('images/2025/supovi2025_02')}" alt="Mladi bjeloglavi sup na litici" loading="lazy"><figcaption>Prstenovanje supova, svibanj 2025.</figcaption></figure>
@@ -402,10 +407,14 @@ page('ekologija.html', 'Ekologija i čišćenje podmorja', 'Eko akcije KPA „3.
 # =====================================================================
 # GALERIJA
 # =====================================================================
-gal = page_head('Galerija', 'Albumi iz vijesti po godinama i stari albumi s prve stranice kluba.') + '''
+gal = page_head('Galerija', 'Albumi iz vijesti, po vrsti događanja i godini, te stari albumi s prve stranice kluba.') + '''
 <section class="section section--tight"><div class="wrap">
-  <div class="years" role="group" aria-label="Godina"></div>
-  <div class="albums" data-news="gallery" style="margin-top:1.5rem"></div>
+  <div class="filterbar">
+    <div class="cats" role="group" aria-label="Vrsta"></div>
+    <label class="sel"><span class="sr">Godina</span><select class="year-select"></select></label>
+  </div>
+  <p data-count style="color:var(--muted);margin:1rem 0 0"></p>
+  <div class="albums" data-news="gallery" style="margin-top:1rem"></div>
 </div></section>'''
 page('galerija.html', 'Galerija', 'Fotogalerija Kluba podvodnih aktivnosti „3. maj” Rijeka.', 'inner', 'galerija.html', gal,
      '<script src="assets/js/news.js?v=' + VERSION + '" defer></script>\n')

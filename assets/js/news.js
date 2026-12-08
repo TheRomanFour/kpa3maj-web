@@ -8,8 +8,18 @@
   const src = (img, thumb) => MEDIA + img[0] + (thumb ? '-t' : '') + '.webp';
   const PLACEHOLDER = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 40c6-5 12-5 18 0s12 5 18 0 12-5 16-2"/><path d="M6 50c6-5 12-5 18 0s12 5 18 0 12-5 16-2"/><circle cx="40" cy="18" r="4"/><circle cx="48" cy="10" r="2.5"/><circle cx="33" cy="9" r="2"/></svg>';
 
+  let vrste = null;
+  async function loadVrste() {
+    if (vrste) return vrste;
+    try { vrste = await (await fetch('data/vrste.json', { cache: 'no-cache' })).json(); } catch (e) { vrste = []; }
+    try { const extra = JSON.parse(localStorage.getItem('kpa-demo-vrste') || '[]'); extra.forEach(v => { if (!vrste.some(x => x.id === v.id)) vrste.splice(vrste.length - 1, 0, v); }); } catch (e) {}
+    return vrste;
+  }
+  const catLabel = id => ((vrste || []).find(v => v.id === id) || { label: 'Ostalo' }).label;
+
   let cache;
   async function load() {
+    await loadVrste();
     if (cache) return cache;
     const r = await fetch('data/vijesti.json', { cache: 'no-cache' });
     let items = await r.json();
@@ -38,7 +48,7 @@
     const count = it.images && it.images.length > 1 ? `<span class="post__count">${it.images.length} fotografija</span>` : '';
     return `<a class="${cls}" href="vijest.html?id=${encodeURIComponent(it.id)}">
       <div class="post__img">${thumb}${variant === 'row' ? '' : count}</div>
-      <div><div class="post__date">${fmtDate(it.date)}</div>
+      <div><div class="post__date">${fmtDate(it.date)}<span class="post__tag" data-cat="${esc(it.cat || 'ostalo')}">${esc(catLabel(it.cat || 'ostalo'))}</span></div>
       <h3 class="post__title">${esc(it.title)}</h3>
       ${variant === 'row' ? '' : `<p class="post__ex">${esc(ex)}</p>`}</div></a>`;
   }
@@ -50,25 +60,54 @@
     el.innerHTML = `<div class="news-feature">${card(a, 'big')}<div class="news-side">${rest.slice(0, 3).map(i => card(i, 'row')).join('')}</div></div>`;
   }
 
+  /* ---- filtri: vrsta (gumbi) + godina (izbornik) ---- */
+  function filters(items, opts) {
+    const params = new URLSearchParams(location.search);
+    const st = { cat: params.get('vrsta') || 'sve', year: params.get('godina') || 'sve' };
+    const catsEl = document.querySelector('.cats'), yearEl = document.querySelector('.year-select');
+    const counts = {}; items.forEach(i => counts[i.cat || 'ostalo'] = (counts[i.cat || 'ostalo'] || 0) + 1);
+    const list = [{ id: 'sve', label: 'Sve' }, ...vrste.filter(v => counts[v.id]), ...(opts.extraCats || [])];
+    catsEl.innerHTML = list.map(v => `<button class="chip" data-c="${esc(v.id)}" aria-pressed="${v.id === st.cat}">${v.id !== 'sve' && v.id !== 'stari' ? `<i data-cat="${esc(v.id)}"></i>` : ''}${esc(v.label)}${counts[v.id] ? ` <small>${counts[v.id]}</small>` : ''}</button>`).join('');
+    function fillYears() {
+      const pool = st.cat === 'sve' ? items : items.filter(i => (i.cat || 'ostalo') === st.cat);
+      const ys = [...new Set(pool.map(i => i.date.slice(0, 4)))];
+      if (st.year !== 'sve' && !ys.includes(st.year)) st.year = 'sve';
+      yearEl.innerHTML = `<option value="sve">Sve godine</option>` + ys.map(y => `<option${y === st.year ? ' selected' : ''}>${y}</option>`).join('');
+      yearEl.disabled = st.cat === 'stari';
+    }
+    fillYears();
+    const sync = () => {
+      const u = new URL(location);
+      st.cat === 'sve' ? u.searchParams.delete('vrsta') : u.searchParams.set('vrsta', st.cat);
+      st.year === 'sve' ? u.searchParams.delete('godina') : u.searchParams.set('godina', st.year);
+      history.replaceState(null, '', u);
+    };
+    catsEl.addEventListener('click', e => {
+      const b = e.target.closest('[data-c]'); if (!b) return;
+      st.cat = b.dataset.c; catsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+      fillYears(); sync(); opts.onChange();
+    });
+    yearEl.addEventListener('change', () => { st.year = yearEl.value; sync(); opts.onChange(); });
+    st.match = it => (st.cat === 'sve' || (it.cat || 'ostalo') === st.cat) && (st.year === 'sve' || it.date.startsWith(st.year));
+    return st;
+  }
+
   /* ---- popis vijesti ---- */
   async function list(el) {
     const items = await load();
     const params = new URLSearchParams(location.search);
-    let year = params.get('godina') || 'sve';
     let q = params.get('q') || '';
     let shown = 18;
-    const years = [...new Set(items.map(i => i.date.slice(0, 4)))];
-    const yearsEl = document.querySelector('.years');
     const searchEl = document.querySelector('.search input');
     const countEl = document.querySelector('[data-count]');
-    yearsEl.innerHTML = ['sve', ...years].map(y => `<button class="chip" data-y="${y}" aria-pressed="${y === year}">${y === 'sve' ? 'Sve godine' : y}</button>`).join('');
     searchEl.value = q;
-    const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+    const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
     const index = items.map(i => norm(i.title + ' ' + strip((i.body || []).join(' '))));
+    const st = filters(items, { onChange: () => { shown = 18; render(); } });
 
     function filtered() {
       const nq = norm(q.trim());
-      return items.filter((it, k) => (year === 'sve' || it.date.startsWith(year)) && (!nq || nq.split(/\s+/).every(w => index[k].includes(w))));
+      return items.filter((it, k) => st.match(it) && (!nq || nq.split(/\s+/).every(w => index[k].includes(w))));
     }
     function render(append) {
       const f = filtered();
@@ -76,22 +115,15 @@
       let html = '', lastY = null, start = append ? el.querySelectorAll('.post').length : 0;
       slice.forEach((it, k) => {
         const y = it.date.slice(0, 4);
-        if (year === 'sve' && !q && y !== lastY) html += `<div class="year-split" aria-hidden="true">${y}</div>`;
+        if (st.year === 'sve' && !q && y !== lastY) html += `<div class="year-split" aria-hidden="true">${y}</div>`;
         lastY = y;
         html += card(it).replace('class="post', k >= start ? 'class="post is-new' : 'class="post');
       });
-      el.innerHTML = html || `<p class="empty">Nema vijesti za ovaj upit. Pokušaj s drugom riječi ili odaberi „Sve godine”.</p>`;
+      el.innerHTML = html || `<p class="empty">Nema vijesti za ovaj odabir. Promijeni vrstu, godinu ili pojam za pretragu.</p>`;
       countEl.textContent = f.length === 1 ? '1 vijest' : `${f.length} vijesti`;
       document.querySelector('.more').hidden = f.length <= shown;
-      const u = new URL(location); year === 'sve' ? u.searchParams.delete('godina') : u.searchParams.set('godina', year);
-      q ? u.searchParams.set('q', q) : u.searchParams.delete('q'); history.replaceState(null, '', u);
+      const u = new URL(location); q ? u.searchParams.set('q', q) : u.searchParams.delete('q'); history.replaceState(null, '', u);
     }
-    yearsEl.addEventListener('click', e => {
-      const b = e.target.closest('[data-y]'); if (!b) return;
-      year = b.dataset.y; shown = 18;
-      yearsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
-      render();
-    });
     let t; searchEl.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { q = searchEl.value; shown = 18; render(); }, 180); });
     document.querySelector('.more button').addEventListener('click', () => { shown += 18; render(true); });
     render();
@@ -130,26 +162,23 @@
     const items = (await load()).filter(i => (i.images || []).length >= 3);
     let extra = [];
     try { extra = await (await fetch('data/galerija.json')).json(); } catch (e) {}
-    const years = [...new Set(items.map(i => i.date.slice(0, 4)))];
-    const yearsEl = document.querySelector('.years');
-    let year = years[0];
-    yearsEl.innerHTML = [...years, 'stari'].map(y => `<button class="chip" data-y="${y}" aria-pressed="${y === year}">${y === 'stari' ? 'Stari albumi' : y}</button>`).join('');
+    const countEl = document.querySelector('[data-count]');
+    const st = filters(items, { extraCats: extra.length ? [{ id: 'stari', label: 'Stari albumi' }] : [], onChange: render });
     function render() {
       let albums;
-      if (year === 'stari') albums = extra.map(a => ({ title: a.title, sub: `${a.images.length} fotografija`, images: a.images }));
-      else albums = items.filter(i => i.date.startsWith(year)).map(i => ({ title: i.title, sub: `${fmtDate(i.date)} · ${i.images.length} fotografija`, images: i.images, id: i.id }));
+      if (st.cat === 'stari') albums = extra.map(a => ({ title: a.title, sub: `${a.images.length} fotografija`, images: a.images }));
+      else albums = items.filter(st.match).map(i => ({ title: i.title, sub: `${fmtDate(i.date)} · ${i.images.length} fot.`, images: i.images, id: i.id, cat: i.cat }));
+      const photos = albums.reduce((n, a) => n + a.images.length, 0);
+      countEl.textContent = `${albums.length} albuma · ${photos} fotografija`;
       el.innerHTML = albums.map((a, k) => `<button class="album${k === 0 ? ' album--wide' : ''}" data-k="${k}">
         <img src="${esc(imgSrc(a.images[0], k !== 0))}" alt="" loading="lazy">
-        <span class="album__t"><strong>${esc(a.title)}</strong><span>${esc(a.sub)}</span></span></button>`).join('');
+        <span class="album__t">${a.cat && st.cat === 'sve' ? `<em class="post__tag" data-cat="${esc(a.cat)}">${esc(catLabel(a.cat))}</em>` : ''}<strong>${esc(a.title)}</strong><span>${esc(a.sub)}</span></span></button>`).join('')
+        || '<p class="empty">Nema albuma za ovaj odabir.</p>';
       el.querySelectorAll('.album').forEach(b => b.onclick = () => {
         const a = albums[+b.dataset.k];
         KPA.lightbox(a.images.map(img => ({ full: imgSrc(img), thumb: imgSrc(img, true) })), 0);
       });
     }
-    yearsEl.addEventListener('click', e => {
-      const b = e.target.closest('[data-y]'); if (!b) return;
-      year = b.dataset.y; yearsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); render();
-    });
     render();
   }
 

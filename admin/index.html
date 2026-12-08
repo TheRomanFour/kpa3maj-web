@@ -8,8 +8,8 @@
 <link rel="icon" href="../assets/img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=6">
-<link rel="stylesheet" href="admin.css?v=6">
+<link rel="stylesheet" href="../assets/css/style.css?v=7">
+<link rel="stylesheet" href="admin.css?v=7">
 <script>try{var t=localStorage.getItem('kpa-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 </head>
 <body class="admin">
@@ -49,7 +49,16 @@
     <div class="a-ed-head"><h2 data-ed-title>Nova vijest</h2><button class="icon-btn" value="cancel" aria-label="Zatvori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="a-ed-body">
       <label>Naslov<input name="title" required maxlength="200" placeholder="npr. Eko akcija u Preluku"></label>
-      <label class="a-date">Datum<input name="date" type="date" required></label>
+      <div class="a-row">
+        <label class="a-date">Kada se dogodilo<input name="date" type="date" required></label>
+        <label class="a-cat">Vrsta
+          <select name="cat"></select>
+        </label>
+      </div>
+      <div class="a-newcat" hidden>
+        <label>Naziv nove vrste<input name="newcat" maxlength="40" placeholder="npr. Hodočašća"></label>
+        <button class="btn btn--sea a-small" type="button" data-addcat>Dodaj vrstu</button>
+      </div>
       <label>Tekst<textarea name="body" rows="9" placeholder="Napiši tekst vijesti. Prazan red započinje novi odlomak. Linkovi (https://…) postaju klikabilni."></textarea></label>
       <div class="a-photos">
         <span class="a-label">Fotografije <small>prva je naslovna; povuci za promjenu redoslijeda</small></span>

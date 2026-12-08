@@ -22,6 +22,9 @@ $date = (string)($b['date'] ?? '');
 if ($title === '' || mb_strlen($title) > 200) fail('Upiši naslov (do 200 znakova).');
 if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) fail('Datum nije ispravan.');
 $paras = array_values(array_filter(array_map('clean_para', (array)($b['body'] ?? [])), fn($p) => trim(strip_tags($p)) !== ''));
+$vrste = json_decode(@file_get_contents(ROOT . '/data/vrste.json') ?: '[]', true) ?: [];
+$cat = (string)($b['cat'] ?? 'ostalo');
+if (!in_array($cat, array_column($vrste, 'id'), true)) $cat = 'ostalo';
 $images = [];
 foreach ((array)($b['images'] ?? []) as $img) {
     if (!is_array($img) || !isset($img[0]) || !preg_match('#^[A-Za-z0-9/_. -]+$#', (string)$img[0]) || str_contains((string)$img[0], '..')) continue;
@@ -30,7 +33,7 @@ foreach ((array)($b['images'] ?? []) as $img) {
 
 $id = (string)($b['id'] ?? '');
 $saved = null;
-with_news(function ($items) use (&$id, $title, $date, $paras, $images, &$saved) {
+with_news(function ($items) use (&$id, $title, $date, $cat, $paras, $images, &$saved) {
     $existing = array_column($items, 'id');
     if ($id === '' || !in_array($id, $existing, true)) {
         $base = $date . '-' . slugify($title); $id = $base; $n = 2;
@@ -41,7 +44,7 @@ with_news(function ($items) use (&$id, $title, $date, $paras, $images, &$saved) 
         $k = array_search($id, $existing, true);
     }
     [$y, $m, $d] = explode('-', $date);
-    $items[$k] = ['id' => $id, 'date' => $date, 'dateLabel' => "$d.$m.$y.", 'title' => $title, 'body' => $paras, 'images' => $images,
+    $items[$k] = ['id' => $id, 'date' => $date, 'dateLabel' => "$d.$m.$y.", 'title' => $title, 'cat' => $cat, 'body' => $paras, 'images' => $images,
                   'author' => $_SESSION['user'], 'updated' => date('c')];
     $saved = $items[$k];
     return ['items' => $items];

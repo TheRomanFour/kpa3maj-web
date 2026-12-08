@@ -10,6 +10,7 @@ Isti kod radi na **GitHub Pages** (za testiranje) i na **Plus Hostingu** (Plesk,
 | `index.html`, `klub.html`, `tecajevi.html`, `natjecanja.html`, `ekologija.html`, `galerija.html`, `clanstvo.html`, `kontakt.html` | Stranice |
 | `vijesti.html`, `vijest.html` | Popis vijesti s pretragom i filtrom po godini, te jedna vijest s galerijom |
 | `data/vijesti.json` | **Sve vijesti** (341 vijest od 2007. do 2025.) |
+| `data/vrste.json` | Vrste događanja (Eko akcije, Tečajevi, Natjecanja…); nove se dodaju iz admina |
 | `data/galerija.json` | Stari albumi iz Foto galerije |
 | `media/` | Fotografije u WebP formatu (`*.webp` velika, `*-t.webp` sličica) |
 | `docs/` | PDF i Word dokumenti na koje vijesti linkaju |
@@ -20,7 +21,9 @@ Isti kod radi na **GitHub Pages** (za testiranje) i na **Plus Hostingu** (Plesk,
 
 ## Dodavanje vijesti
 
-Na adresi `/admin/` prijava → narančasti gumb **Nova vijest** → naslov, datum, tekst, fotografije (povuci ih ili odaberi; same se smanje) → **Objavi**.
+Na adresi `/admin/` prijava → narančasti gumb **Nova vijest** → naslov, **kada se dogodilo** (unaprijed je današnji datum), **vrsta** (iz izbornika; ako ne odgovara nijedna, „Ostalo” ili „+ Nova vrsta…”), tekst, fotografije (povuci ih ili odaberi; same se smanje) → **Objavi**.
+
+Vrsta određuje gdje se vijest prikazuje u filtrima na stranicama Vijesti i Galerija (npr. `vijesti.html?vrsta=eko&godina=2025`).
 
 - Na **Plus Hostingu** vijest se odmah sprema u `data/vijesti.json`, a fotografije u `media/uploads/GODINA/`.
 - Na **GitHub Pages** nema PHP-a, pa admin radi u **demo načinu**: možeš isprobati cijeli postupak, ali vijest vidiš samo ti u svom pregledniku.
@@ -30,7 +33,7 @@ Na adresi `/admin/` prijava → narančasti gumb **Nova vijest** → naslov, dat
 1. U Plesku za domenu kpa3maj.hr provjeri da je uključen **PHP 8.x** (Hosting Settings → PHP support).
 2. Napravi sigurnosnu kopiju stare stranice (preuzmi `httpdocs` kao ZIP).
 3. Prenesi sve datoteke iz ovog repozitorija u `httpdocs` (File Manager → Upload ZIP → Extract, ili FTP). Mapu `_izvor` ne treba.
-4. Daj pravo pisanja (Write) korisniku IIS-a / PHP-a na mape **`data`**, **`media/uploads`** i **`api`** (File Manager → Change Permissions).
+4. Daj pravo pisanja (Write) korisniku IIS-a / PHP-a na mape **`data`** (vijesti i vrste), **`media/uploads`** i **`api`** (File Manager → Change Permissions).
 5. Otvori `https://www.kpa3maj.hr/admin/`. Prvi put stranica traži da **postaviš korisničko ime i lozinku** za urednike (spremaju se u `api/config.local.php`, koja se nikad ne šalje na GitHub). Napravi to odmah nakon prijenosa.
 6. **E-mail se ne dira.** Pošta @kpa3maj.hr ostaje kako jest jer se ne mijenjaju DNS ni MX zapisi.
 

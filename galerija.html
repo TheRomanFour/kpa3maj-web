@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=6">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
 <script>try{var t=localStorage.getItem('kpa-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 </head>
 <body class="page-inner">
@@ -32,10 +32,14 @@
 </header>
 <div class="gauge" data-max="20" aria-hidden="true"><div class="gauge__track"></div><span class="gauge__mark">−0,0 m</span></div>
 <main id="sadrzaj">
-<section class="page-head"><div class="wrap"><h1>Galerija</h1><p>Albumi iz vijesti po godinama i stari albumi s prve stranice kluba.</p></div></section>
+<section class="page-head"><div class="wrap"><h1>Galerija</h1><p>Albumi iz vijesti, po vrsti događanja i godini, te stari albumi s prve stranice kluba.</p></div></section>
 <section class="section section--tight"><div class="wrap">
-  <div class="years" role="group" aria-label="Godina"></div>
-  <div class="albums" data-news="gallery" style="margin-top:1.5rem"></div>
+  <div class="filterbar">
+    <div class="cats" role="group" aria-label="Vrsta"></div>
+    <label class="sel"><span class="sr">Godina</span><select class="year-select"></select></label>
+  </div>
+  <p data-count style="color:var(--muted);margin:1rem 0 0"></p>
+  <div class="albums" data-news="gallery" style="margin-top:1rem"></div>
 </div></section></main>
 <footer class="site-foot">
   <div class="wrap">
@@ -54,7 +58,7 @@
   </div>
 </footer>
 <a class="m-cta" href="kontakt.html"><span class="m-cta__dot" aria-hidden="true"></span>Zaroni s nama</a>
-<script src="assets/js/main.js?v=6" defer></script>
-<script src="assets/js/news.js?v=6" defer></script>
+<script src="assets/js/main.js?v=7" defer></script>
+<script src="assets/js/news.js?v=7" defer></script>
 </body>
 </html>

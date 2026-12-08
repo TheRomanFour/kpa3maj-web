@@ -1,0 +1,139 @@
+/* KPA "3. maj" — stanje mora i vremena uživo (Open-Meteo, bez ključa, CC BY 4.0) */
+(function () {
+  const RIJEKA = { name: 'Rijeka (Kantrida)', lat: 45.336, lon: 14.375 };
+  const COAST = [
+    { name: 'Umag', lat: 45.43, lon: 13.52 }, { name: 'Pula', lat: 44.87, lon: 13.84 },
+    { name: 'Rijeka', lat: 45.336, lon: 14.375 }, { name: 'Krk', lat: 45.02, lon: 14.57 },
+    { name: 'Mali Lošinj', lat: 44.53, lon: 14.47 }, { name: 'Rab', lat: 44.76, lon: 14.76 },
+    { name: 'Zadar', lat: 44.12, lon: 15.22 }, { name: 'Šibenik', lat: 43.73, lon: 15.89 },
+    { name: 'Split', lat: 43.51, lon: 16.44 }, { name: 'Hvar', lat: 43.17, lon: 16.44 },
+    { name: 'Korčula', lat: 42.96, lon: 17.14 }, { name: 'Dubrovnik', lat: 42.64, lon: 18.11 }
+  ];
+  const TZ = 'Europe%2FZagreb';
+  const nf = (v, d = 1) => v == null || isNaN(v) ? '–' : Number(v).toFixed(d).replace('.', ',');
+
+  // lokalni nazivi vjetrova po smjeru odakle pušu
+  const WINDS = ['tramontana', 'bura', 'levant', 'jugo', 'oštro', 'lebić', 'pulenat', 'maestral'];
+  const DIRS = ['S', 'SI', 'I', 'JI', 'J', 'JZ', 'Z', 'SZ'];
+  const sector = deg => Math.round(((deg % 360) + 360) % 360 / 45) % 8;
+  function wind(kmh, deg) {
+    if (kmh == null) return { text: '–', short: '–' };
+    const s = sector(deg);
+    const strength = kmh < 5 ? 'tiho' : kmh < 20 ? 'slab' : kmh < 39 ? 'umjeren' : kmh < 62 ? 'jak' : 'olujni';
+    if (kmh < 5) return { text: `tiho, ${nf(kmh, 0)} km/h`, short: 'tiho', name: '', dir: DIRS[s], strength };
+    return { text: `${strength} ${WINDS[s]}, ${nf(kmh, 0)} km/h`, short: `${WINDS[s]} ${nf(kmh, 0)} km/h`, name: WINDS[s], dir: DIRS[s], strength };
+  }
+  function sky(code) {
+    if (code == null) return '';
+    if (code === 0) return 'vedro';
+    if (code <= 2) return 'djelomično oblačno';
+    if (code === 3) return 'oblačno';
+    if (code <= 48) return 'magla';
+    if (code <= 57) return 'rosulja';
+    if (code <= 67) return 'kiša';
+    if (code <= 77) return 'snijeg';
+    if (code <= 82) return 'pljuskovi';
+    return 'grmljavina';
+  }
+  // orijentacijska ocjena za ronjenje s obale/broda
+  function diveRating(wave, gust) {
+    if (wave == null) return null;
+    const g = gust || 0;
+    if (wave < 0.5 && g < 30) return { k: 'ok', t: 'povoljno' };
+    if (wave < 1.0 && g < 45) return { k: 'mid', t: 'umjereno' };
+    return { k: 'bad', t: 'nepovoljno' };
+  }
+
+  async function getJSON(url, key, ttlMin = 15) {
+    try { const c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < ttlMin * 60000) return c.d; } catch (e) {}
+    const r = await fetch(url); if (!r.ok) throw new Error('Open-Meteo ' + r.status);
+    const d = await r.json();
+    try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d })); } catch (e) {}
+    return d;
+  }
+  const marineURL = (lat, lon, extra = '') => `https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&current=sea_surface_temperature,wave_height,wave_direction,wave_period${extra}&timezone=${TZ}`;
+  const wxURL = (lat, lon, extra = '') => `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code${extra}&wind_speed_unit=kmh&timezone=${TZ}`;
+
+  async function rijekaNow() {
+    const [m, w] = await Promise.all([
+      getJSON(marineURL(RIJEKA.lat, RIJEKA.lon), 'kpa-more-m'),
+      getJSON(wxURL(RIJEKA.lat, RIJEKA.lon), 'kpa-more-w')
+    ]);
+    return { m: m.current, w: w.current };
+  }
+
+  /* ---- oznaka uz dubinomjer + traka na naslovnici ---- */
+  async function widgets() {
+    const pill = document.querySelector('[data-sea-pill]'), bar = document.querySelector('[data-conditions]');
+    if (!pill && !bar) return;
+    let d;
+    try { d = await rijekaNow(); } catch (e) { if (bar) bar.hidden = true; if (pill) pill.hidden = true; return; }
+    const sst = d.m.sea_surface_temperature, wv = d.m.wave_height, wi = wind(d.w.wind_speed_10m, d.w.wind_direction_10m);
+    if (pill && sst != null) { pill.querySelector('b').textContent = `${nf(sst)} °C`; pill.hidden = false; pill.title = `Temperatura mora kod Rijeke, ${d.m.time.slice(11)} h`; }
+    if (bar) {
+      bar.querySelector('[data-c="air"]').textContent = `${nf(d.w.temperature_2m)} °C`;
+      bar.querySelector('[data-c="wind"]').textContent = wi.short;
+      bar.querySelector('[data-c="wave"]').textContent = `${nf(wv)} m`;
+      bar.querySelector('[data-c="sea"]').textContent = `${nf(sst)} °C`;
+      bar.classList.add('is-live');
+    }
+  }
+
+  /* ---- stranica Stanje mora ---- */
+  async function page() {
+    const now = document.querySelector('[data-more-now]');
+    if (!now) return;
+    try {
+      const [m, w] = await Promise.all([
+        getJSON(marineURL(RIJEKA.lat, RIJEKA.lon, '&daily=wave_height_max,wave_direction_dominant&forecast_days=5'), 'kpa-more-m5', 30),
+        getJSON(wxURL(RIJEKA.lat, RIJEKA.lon, '&daily=temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,weather_code&forecast_days=5'), 'kpa-more-w5', 30)
+      ]);
+      // temperatura mora po danu: prosjek satnih vrijednosti
+      let sstDaily = {};
+      try {
+        const h = await getJSON(`https://marine-api.open-meteo.com/v1/marine?latitude=${RIJEKA.lat}&longitude=${RIJEKA.lon}&hourly=sea_surface_temperature&forecast_days=5&timezone=${TZ}`, 'kpa-more-sst5', 30);
+        h.hourly.time.forEach((t, i) => { const d = t.slice(0, 10), v = h.hourly.sea_surface_temperature[i]; if (v != null) (sstDaily[d] = sstDaily[d] || []).push(v); });
+        Object.keys(sstDaily).forEach(k => sstDaily[k] = sstDaily[k].reduce((a, b) => a + b, 0) / sstDaily[k].length);
+      } catch (e) {}
+      const c = m.current, cw = w.current, wi = wind(cw.wind_speed_10m, cw.wind_direction_10m), r = diveRating(c.wave_height, cw.wind_gusts_10m);
+      now.innerHTML = `
+        <div class="cond cond--sea"><span>More</span><strong>${nf(c.sea_surface_temperature)} °C</strong><small>temperatura površine</small></div>
+        <div class="cond"><span>Zrak</span><strong>${nf(cw.temperature_2m)} °C</strong><small>${sky(cw.weather_code)}</small></div>
+        <div class="cond"><span>Vjetar</span><strong>${nf(cw.wind_speed_10m, 0)} <em>km/h</em></strong><small>${wi.name ? `${wi.strength} ${wi.name} (${wi.dir})` : 'tiho'} · udari ${nf(cw.wind_gusts_10m, 0)} km/h</small></div>
+        <div class="cond"><span>Valovi</span><strong>${nf(c.wave_height)} <em>m</em></strong><small>period ${nf(c.wave_period)} s</small></div>
+        ${r ? `<div class="cond cond--dive" data-r="${r.k}"><span>Za ronjenje</span><strong>${r.t}</strong><small>orijentacijski, prema valovima i udarima vjetra</small></div>` : ''}`;
+      document.querySelector('[data-more-time]').textContent = `Ažurirano ${c.time.slice(11)} h · ${c.time.slice(8, 10)}.${c.time.slice(5, 7)}.${c.time.slice(0, 4)}.`;
+      const days = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub'];
+      const fc = document.querySelector('[data-more-forecast]');
+      fc.innerHTML = w.daily.time.map((t, i) => {
+        const dd = new Date(t + 'T12:00'), wd = wind(w.daily.wind_speed_10m_max[i], w.daily.wind_direction_10m_dominant[i]);
+        const wave = m.daily?.wave_height_max?.[i], rr = diveRating(wave, w.daily.wind_gusts_10m_max[i]);
+        return `<li><b>${i === 0 ? 'danas' : days[dd.getDay()]} <small>${dd.getDate()}.${dd.getMonth() + 1}.</small></b>
+          <span class="fc-sky">${sky(w.daily.weather_code[i])}</span>
+          <span>${nf(w.daily.temperature_2m_min[i], 0)}–${nf(w.daily.temperature_2m_max[i], 0)} °C</span>
+          <span>${wd.name ? wd.name : 'tiho'} do ${nf(w.daily.wind_speed_10m_max[i], 0)} km/h</span>
+          <span>valovi do ${nf(wave)} m</span>
+          <span>more ${sstDaily[t] ? nf(sstDaily[t]) + ' °C' : '–'}</span>
+          ${rr ? `<i data-r="${rr.k}">${rr.t}</i>` : ''}</li>`;
+      }).join('');
+    } catch (e) {
+      now.innerHTML = '<p class="empty">Podaci se trenutno ne mogu učitati. Pokušaj ponovno za nekoliko minuta.</p>';
+    }
+
+    // cijela obala – jedan zahtjev za sve lokacije
+    const tb = document.querySelector('[data-more-coast]');
+    try {
+      const lat = COAST.map(p => p.lat).join(','), lon = COAST.map(p => p.lon).join(',');
+      const [ms, ws] = await Promise.all([getJSON(marineURL(lat, lon), 'kpa-coast-m'), getJSON(wxURL(lat, lon), 'kpa-coast-w')]);
+      const M = Array.isArray(ms) ? ms : [ms], W = Array.isArray(ws) ? ws : [ws];
+      tb.innerHTML = COAST.map((p, i) => {
+        const c = M[i]?.current || {}, cw = W[i]?.current || {}, wi = wind(cw.wind_speed_10m, cw.wind_direction_10m), r = diveRating(c.wave_height, cw.wind_gusts_10m);
+        return `<tr${p.name === 'Rijeka' ? ' class="is-home"' : ''}><th scope="row">${p.name}</th>
+          <td class="num sea">${nf(c.sea_surface_temperature)} °C</td><td class="num">${nf(cw.temperature_2m)} °C</td>
+          <td>${wi.short}</td><td class="num">${nf(c.wave_height)} m</td><td>${r ? `<i data-r="${r.k}">${r.t}</i>` : '–'}</td></tr>`;
+      }).join('');
+    } catch (e) { tb.innerHTML = '<tr><td colspan="6" class="empty">Podaci za obalu trenutno nisu dostupni.</td></tr>'; }
+  }
+
+  widgets(); page();
+})();

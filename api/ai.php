@@ -14,7 +14,7 @@ if ($action === 'status') out(['ok' => true, 'hasKey' => !empty($cfg['ai_key'])]
 
 if ($action === 'setkey') {
     $key = trim((string)($b['key'] ?? ''));
-    if (!preg_match('/^[A-Za-z0-9_\-]{20,120}$/', $key)) fail('Ključ ne izgleda ispravno.');
+    if (!preg_match('/^[A-Za-z0-9_.\-]{20,200}$/', $key)) fail('Ključ ne izgleda ispravno.');
     $cfg['ai_key'] = $key;
     $php = "<?php\n// Generirano " . date('c') . ". Ne objavljivati na GitHubu.\nreturn " . var_export($cfg, true) . ";\n";
     if (file_put_contents(CONFIG_FILE, $php, LOCK_EX) === false) fail('Ne mogu zapisati api/config.local.php.', 500);

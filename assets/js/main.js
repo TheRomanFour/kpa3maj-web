@@ -67,6 +67,7 @@
       mark.style.top = (p * 100) + '%';
       mark.firstChild.textContent = '−' + (p * maxDepth).toFixed(1).replace('.', ',') + ' m';
       gauge.classList.toggle('on-hero', !!hero && y < heroH - 200);
+      document.body.classList.toggle('past-hero', !!hero && y > heroH - 200);
       gauge.classList.add('active');
       clearTimeout(gauge._t); gauge._t = setTimeout(() => gauge.classList.remove('active'), 1300);
     }

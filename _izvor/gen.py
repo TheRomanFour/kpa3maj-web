@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
-VERSION = '12'
+VERSION = '13'
 # Brojevi telefona privremeno skriveni (originali u brojevi-telefona-original.json, izvan repozitorija)
 TEL_DEZURSTVA = '09X XXX XXXX'
 
@@ -24,7 +24,7 @@ ICON = {
 }
 
 NAV = [('vijesti.html', 'Vijesti'), ('klub.html', 'Klub'), ('tecajevi.html', 'Tečajevi'), ('natjecanja.html', 'Natjecanja'),
-       ('ekologija.html', 'Ekologija'), ('galerija.html', 'Galerija'), ('clanstvo.html', 'Članstvo'), ('kontakt.html', 'Kontakt')]
+       ('ekologija.html', 'Ekologija'), ('galerija.html', 'Galerija'), ('more.html', 'More'), ('clanstvo.html', 'Članstvo'), ('kontakt.html', 'Kontakt')]
 
 def head(title, desc, page, current):
     nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in NAV) + '<a class="btn nav-cta" href="kontakt.html">Zaroni s nama</a>'
@@ -61,6 +61,7 @@ def head(title, desc, page, current):
     </div>
   </div>
 </header>
+<a class="sea-pill" href="more.html" data-sea-pill hidden><i aria-hidden="true"></i><span>More</span> <b>–</b></a>
 <div class="gauge" data-max="{40 if page == 'home' else 20}" aria-hidden="true"><div class="gauge__track"></div><span class="gauge__mark">−0,0 m</span></div>
 <main id="sadrzaj">
 '''
@@ -75,7 +76,7 @@ FOOT = '''</main>
         <p><a href="mailto:kpa3maj@kpa3maj.hr">kpa3maj@kpa3maj.hr</a></p>
       </div>
       <div><h2>Klub</h2><ul><li><a href="klub.html">O nama</a></li><li><a href="klub.html#povijest">Povijest</a></li><li><a href="klub.html#brod">MB Andrej</a></li><li><a href="kontakt.html">Kontakt osobe</a></li></ul></div>
-      <div><h2>Aktivnosti</h2><ul><li><a href="tecajevi.html">Tečajevi</a></li><li><a href="natjecanja.html">Natjecanja</a></li><li><a href="ekologija.html">Ekologija</a></li><li><a href="galerija.html">Galerija</a></li></ul></div>
+      <div><h2>Aktivnosti</h2><ul><li><a href="tecajevi.html">Tečajevi</a></li><li><a href="natjecanja.html">Natjecanja</a></li><li><a href="ekologija.html">Ekologija</a></li><li><a href="galerija.html">Galerija</a></li><li><a href="more.html">Stanje mora</a></li></ul></div>
       <div><h2>Za članove</h2><ul><li><a href="clanstvo.html">Članarina</a></li><li><a href="clanstvo.html#dezurstva">Dežurstva</a></li><li><a href="clanstvo.html#pravilnik">Pravilnik i privatnost</a></li><li><a href="admin/">Prijava za urednike</a></li></ul></div>
     </div>
     <p class="foot-big" aria-hidden="true"><a href="kontakt.html" tabindex="-1">Zaroni s nama.</a></p>
@@ -84,6 +85,7 @@ FOOT = '''</main>
 </footer>
 <a class="m-cta" href="kontakt.html"><span class="m-cta__dot" aria-hidden="true"></span>Zaroni s nama</a>
 <script src="assets/js/main.js?v=''' + VERSION + '''" defer></script>
+<script src="assets/js/more.js?v=''' + VERSION + '''" defer></script>
 '''
 
 def page(name, title, desc, pagekey, current, body, scripts=''):
@@ -127,6 +129,10 @@ home = f'''
 <section class="hero">
   <div class="hero__img"><img class="hero__day" src="assets/img/hero.webp" srcset="assets/img/hero-s.webp 900w, assets/img/hero.webp 1440w" sizes="100vw" alt="Grupa ronilaca kluba pod morem" fetchpriority="high"><img class="hero__night" data-src="assets/img/hero-night.webp" data-srcset="assets/img/hero-night-s.webp 900w, assets/img/hero-night.webp 1920w" sizes="100vw" alt="Ronilac sa svjetiljkom u tami podmorja"></div>
   <canvas aria-hidden="true"></canvas>
+  <div class="wrap cond-wrap"><a class="cond-bar" href="more.html" data-conditions aria-label="Stanje mora i vremena u Rijeci uživo">
+    <span class="cond-bar__live"><i aria-hidden="true"></i>Rijeka uživo</span>
+    <span>Zrak <b data-c="air">…</b></span><span>Vjetar <b data-c="wind">…</b></span><span>Valovi <b data-c="wave">…</b></span><span class="cond-bar__sea">More <b data-c="sea">…</b></span>
+  </a></div>
   <div class="wrap hero__body">
     <h1><span class="l">Zaroni</span><span class="l">s nama</span><span class="l">u Kvarner.</span></h1>
     <p class="hero__lead">Klub podvodnih aktivnosti „3. maj” iz Rijeke. Ronimo, natječemo se i čistimo podmorje, a sve to volonterski, iz lučice Brgudi na Kantridi.</p>
@@ -487,6 +493,29 @@ ko = page_head('Kontakt', 'Najbrže ćeš nas dobiti e-mailom. Za tečajeve i u�
   <a class="btn" href="mailto:kpa3maj@kpa3maj.hr?subject=Zaroni%20s%20nama">{ICON['mail']} Piši klubu</a>
 </div></section>'''
 page('kontakt.html', 'Kontakt', 'Kontakt Kluba podvodnih aktivnosti „3. maj” Rijeka: e-mail, adresa, kontakt osobe i karta.', 'inner', 'kontakt.html', ko)
+
+# =====================================================================
+# STANJE MORA
+# =====================================================================
+mo = '<style>.sea-pill{display:none!important}</style>' + page_head('Stanje mora', 'Temperatura mora, vjetar i valovi kod Rijeke i duž cijele obale – uživo i za sljedećih pet dana.') + """
+<section class="section section--tight"><div class="wrap">
+  <div class="sec-head"><h2>Rijeka, Kantrida</h2><p data-more-time>Učitavam…</p></div>
+  <div class="conds" data-more-now aria-live="polite"><p class="empty">Učitavam podatke…</p></div>
+  <h3 style="margin-top:2.5rem">Sljedećih 5 dana</h3>
+  <ol class="forecast" data-more-forecast></ol>
+</div></section>
+<section class="section section--tight"><div class="wrap">
+  <div class="sec-head"><h2>Duž obale</h2><p>Trenutno stanje, od Umaga do Dubrovnika.</p></div>
+  <div class="coast-wrap"><table class="coast">
+    <thead><tr><th scope="col">Mjesto</th><th scope="col">More</th><th scope="col">Zrak</th><th scope="col">Vjetar</th><th scope="col">Valovi</th><th scope="col">Za ronjenje</th></tr></thead>
+    <tbody data-more-coast><tr><td colspan="6" class="empty">Učitavam…</td></tr></tbody>
+  </table></div>
+  <div class="note" style="margin-top:2rem">
+    <h3>Kako čitati</h3>
+    <p>Podaci su modelske procjene servisa <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), osvježavaju se svakih 15 minuta, a temperatura mora odnosi se na površinu otvorenog mora najbližeg Rijeci. Ocjena „za ronjenje” je samo orijentacijska, prema visini valova i udarima vjetra – odluku o uronu uvijek donosi voditelj ronjenja. Službene prognoze: <a href="https://meteo.hr/prognoze.php?section=prognoze_specp&param=pomorci" target="_blank" rel="noopener">DHMZ za pomorce</a>.</p>
+  </div>
+</div></section>"""
+page('more.html', 'Stanje mora uživo', 'Temperatura mora, vjetar i valovi u Rijeci i duž hrvatske obale uživo, s prognozom za 5 dana.', 'inner', 'more.html', mo)
 
 # 404
 nf = '<section class="page-head" style="min-height:70vh"><div class="wrap"><h1>Ovdje je samo pijesak.</h1><p>Stranica koju tražiš ne postoji ili je premještena s nove stranice kluba.</p><p><a class="btn" href="index.html">Na naslovnicu</a> <a class="btn btn--sea" href="vijesti.html">Vijesti</a></p></div></section>'

@@ -51,6 +51,10 @@
   const gauge = document.querySelector('.gauge');
   const mark = gauge && gauge.querySelector('.gauge__mark');
   const maxDepth = gauge ? +gauge.dataset.max || 30 : 30;
+  // procijenjena temperatura na dubini (iz more.js) – drugi redak oznake
+  let tempEl = null;
+  if (mark) { tempEl = document.createElement('small'); tempEl.className = 'gauge__temp'; mark.appendChild(tempEl); }
+  document.addEventListener('kpa:sea', () => { if (tempEl) { mark.title = 'Procjena temperature mora na toj dubini (sezonski profil + izmjerena površina)'; requestAnimationFrame(onScroll); } });
   const mcta = /kontakt\.html$/.test(location.pathname) ? null : document.querySelector('.m-cta');
   const foot = document.querySelector('.site-foot');
   let lastY = scrollY, ticking = false;
@@ -65,7 +69,10 @@
       const max = document.documentElement.scrollHeight - innerHeight;
       const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
       mark.style.top = (p * 100) + '%';
-      mark.firstChild.textContent = '−' + (p * maxDepth).toFixed(1).replace('.', ',') + ' m';
+      const z = p * maxDepth;
+      mark.firstChild.textContent = '−' + z.toFixed(1).replace('.', ',') + ' m';
+      const sp = window.KPA && KPA.seaProfile;
+      if (sp && tempEl) { const t = sp.at(z); tempEl.textContent = t == null ? '' : '≈ ' + t.toFixed(1).replace('.', ',') + ' °C'; }
       gauge.classList.toggle('on-hero', !!hero && y < heroH - 200);
       document.body.classList.toggle('past-hero', !!hero && y > heroH - 200);
       gauge.classList.add('active');

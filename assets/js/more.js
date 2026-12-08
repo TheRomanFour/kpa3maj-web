@@ -44,6 +44,29 @@
     return { k: 'bad', t: 'nepovoljno' };
   }
 
+  /* ---- procjena temperature po dubini (Riječki zaljev) ----
+     Površina = izmjerena temperatura mora uživo. Ispod: tipičan sezonski profil –
+     zimi izmiješan stupac (gotovo ista temperatura do dna), ljeti topao površinski sloj,
+     termoklina i hladnija dubinska voda. Ovo je ORIJENTACIJSKA procjena, ne mjerenje. */
+  //                 sij   velj  ožu   tra   svi   lip   srp   kol   ruj   lis   stu   pro
+  const DEEP     = [12.5, 11.8, 11.6, 12.0, 12.8, 13.8, 14.6, 15.2, 15.8, 16.3, 15.8, 14.6]; // °C na ~40 m
+  const MIXED    = [  60,   60,   50,   14,   10,    9,   11,   14,   20,   28,   40,   55]; // dubina izmiješanog sloja, m
+  const THICK    = [  12,   12,   12,    8,    8,    8,    9,   10,   10,   12,   12,   12]; // debljina termokline, m
+  function profile(T0, month) {
+    const m = month - 1, Td = DEEP[m], mld = MIXED[m], th = THICK[m];
+    return z => {
+      if (T0 == null) return null;
+      const f = 1 / (1 + Math.exp((z - (mld + th / 2)) / (th / 4.4))); // 1 iznad termokline, 0 ispod
+      return Td + (T0 - Td) * f;
+    };
+  }
+  window.KPA = Object.assign(window.KPA || {}, { seaProfile: null });
+  function publishProfile(T0) {
+    const now = new Date();
+    KPA.seaProfile = { T0, at: profile(T0, now.getMonth() + 1) };
+    document.dispatchEvent(new CustomEvent('kpa:sea'));
+  }
+
   async function getJSON(url, key, ttlMin = 15) {
     try { const c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < ttlMin * 60000) return c.d; } catch (e) {}
     const r = await fetch(url); if (!r.ok) throw new Error('Open-Meteo ' + r.status);
@@ -69,6 +92,7 @@
     let d;
     try { d = await rijekaNow(); } catch (e) { if (bar) bar.hidden = true; if (pill) pill.hidden = true; return; }
     const sst = d.m.sea_surface_temperature, wv = d.m.wave_height, wi = wind(d.w.wind_speed_10m, d.w.wind_direction_10m);
+    if (sst != null) publishProfile(sst);
     if (pill && sst != null) { pill.querySelector('b').textContent = `${nf(sst)} °C`; pill.hidden = false; pill.title = `Temperatura mora kod Rijeke, ${d.m.time.slice(11)} h`; }
     if (bar) {
       bar.querySelector('[data-c="air"]').textContent = `${nf(d.w.temperature_2m)} °C`;
@@ -103,6 +127,7 @@
         <div class="cond"><span>Valovi</span><strong>${nf(c.wave_height)} <em>m</em></strong><small>period ${nf(c.wave_period)} s</small></div>
         ${r ? `<div class="cond cond--dive" data-r="${r.k}"><span>Za ronjenje</span><strong>${r.t}</strong><small>orijentacijski, prema valovima i udarima vjetra</small></div>` : ''}`;
       document.querySelector('[data-more-time]').textContent = `Ažurirano ${c.time.slice(11)} h · ${c.time.slice(8, 10)}.${c.time.slice(5, 7)}.${c.time.slice(0, 4)}.`;
+      drawProfile(c.sea_surface_temperature);
       const days = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub'];
       const fc = document.querySelector('[data-more-forecast]');
       fc.innerHTML = w.daily.time.map((t, i) => {
@@ -133,6 +158,25 @@
           <td>${wi.short}</td><td class="num">${nf(c.wave_height)} m</td><td>${r ? `<i data-r="${r.k}">${r.t}</i>` : '–'}</td></tr>`;
       }).join('');
     } catch (e) { tb.innerHTML = '<tr><td colspan="6" class="empty">Podaci za obalu trenutno nisu dostupni.</td></tr>'; }
+  }
+
+  function drawProfile(T0) {
+    const el = document.querySelector('[data-more-profile]');
+    if (!el || T0 == null) return;
+    const f = profile(T0, new Date().getMonth() + 1), maxZ = 40;
+    const pts = []; for (let z = 0; z <= maxZ; z += 1) pts.push([f(z), z]);
+    const tMin = Math.floor(Math.min(...pts.map(p => p[0])) - 1), tMax = Math.ceil(Math.max(...pts.map(p => p[0])) + 1);
+    const W = 520, H = 300, L = 46, T = 18, R = 16, B = 34;
+    const x = t => L + (t - tMin) / (tMax - tMin) * (W - L - R), y = z => T + z / maxZ * (H - T - B);
+    const path = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
+    const area = path + `L${x(tMin)},${y(maxZ)}L${x(tMin)},${y(0)}Z`;
+    let grid = '';
+    for (let z = 0; z <= maxZ; z += 10) grid += `<line x1="${L}" x2="${W - R}" y1="${y(z)}" y2="${y(z)}" class="pf-grid"/><text x="${L - 8}" y="${y(z) + 4}" text-anchor="end">${z} m</text>`;
+    for (let t = tMin; t <= tMax; t += Math.max(1, Math.round((tMax - tMin) / 5))) grid += `<text x="${x(t)}" y="${H - 10}" text-anchor="middle">${t}°</text>`;
+    const marks = [5, 15, 30].map(z => `<circle cx="${x(f(z))}" cy="${y(z)}" r="4" class="pf-dot"/><text x="${x(f(z)) + 8}" y="${y(z) + 4}" class="pf-val">${nf(f(z))} °C</text>`).join('');
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Procjena temperature mora po dubini">
+      <defs><linearGradient id="pfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--seaglass)" stop-opacity=".55"/><stop offset="1" stop-color="var(--deep)" stop-opacity=".5"/></linearGradient></defs>
+      ${grid}<path d="${area}" fill="url(#pfg)"/><path d="${path}" class="pf-line"/>${marks}</svg>`;
   }
 
   widgets(); page();

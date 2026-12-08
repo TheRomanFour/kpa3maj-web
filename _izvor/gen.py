@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
-VERSION = '13'
+VERSION = '14'
 # Brojevi telefona privremeno skriveni (originali u brojevi-telefona-original.json, izvan repozitorija)
 TEL_DEZURSTVA = '09X XXX XXXX'
 
@@ -501,6 +501,12 @@ mo = '<style>.sea-pill{display:none!important}</style>' + page_head('Stanje mora
 <section class="section section--tight"><div class="wrap">
   <div class="sec-head"><h2>Rijeka, Kantrida</h2><p data-more-time>Učitavam…</p></div>
   <div class="conds" data-more-now aria-live="polite"><p class="empty">Učitavam podatke…</p></div>
+  <div class="profile-wrap">
+    <div><h3>Temperatura po dubini</h3>
+      <p>Procjena za Riječki zaljev: površina je izmjerena temperatura mora, a ispod nje tipičan profil za ovo doba godine. Zimi je more izmiješano pa je gotovo jednako toplo do dna. Od proljeća do jeseni topli površinski sloj završava termoklinom na 10–20 m, ispod koje je voda primjetno hladnija.</p>
+      <p class="profile-note">Orijentacijska procjena, ne mjerenje. Isti izračun vidiš uz dubinomjer dok se spuštaš niz stranicu.</p></div>
+    <div class="profile" data-more-profile></div>
+  </div>
   <h3 style="margin-top:2.5rem">Sljedećih 5 dana</h3>
   <ol class="forecast" data-more-forecast></ol>
 </div></section>

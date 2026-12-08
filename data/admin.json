@@ -1,7 +1,12 @@
 {
+ "nacin": "auto",
  "github": {
   "owner": "TheRomanFour",
   "repo": "kpa3maj-web",
   "branch": "main"
+ },
+ "ai": {
+  "model": "gemini-flash-latest",
+  "rezerva": "gemini-flash-lite-latest"
  }
 }

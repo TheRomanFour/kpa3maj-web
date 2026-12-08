@@ -94,3 +94,14 @@
 .a-top .search{flex:1 1 260px}
 .admin input[type=checkbox]{width:18px!important;height:18px;padding:0!important;flex:none;box-shadow:none}.admin .a-check{display:flex!important;justify-content:flex-start}
 .a-toast{opacity:0;visibility:hidden;transition:transform .35s var(--ease),opacity .3s,visibility 0s .35s}.a-toast.show{opacity:1;visibility:visible;transition:transform .35s var(--ease),opacity .3s}
+
+.a-ai{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:-.4rem}
+.a-ai-hint{font-size:.88rem;color:var(--muted);flex:1 1 240px}
+.a-ai [data-ai].busy{opacity:.7;pointer-events:none}
+.a-ai [data-ai].busy span{display:inline-block;animation:spin 1.2s linear infinite}
+.a-ai-key{border-radius:var(--r-m);padding:1rem 1.1rem;background:color-mix(in srgb,var(--bova) 9%,transparent);border:1px solid color-mix(in srgb,var(--bova) 35%,transparent);display:grid;gap:.6rem;font-size:.95rem}
+.a-ai-key p,.a-ai-key ol{margin:0}
+.a-ai-key ol{padding-left:1.2rem;display:grid;gap:.2rem}
+.a-ai-note{font-size:.85rem;color:var(--muted)}
+textarea.ai-filled{animation:aiGlow 1.4s var(--ease)}
+@keyframes aiGlow{0%{box-shadow:0 0 0 4px color-mix(in srgb,var(--bova) 45%,transparent)}100%{box-shadow:0 0 0 0 transparent}}

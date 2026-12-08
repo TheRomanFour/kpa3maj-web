@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css?v=10">
-<link rel="stylesheet" href="admin.css?v=12">
+<link rel="stylesheet" href="admin.css?v=13">
 <script>try{var t=localStorage.getItem('kpa-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 </head>
 <body class="admin">
@@ -79,7 +79,22 @@
         <label>Naziv nove vrste<input name="newcat" maxlength="40" placeholder="npr. Hodočašća"></label>
         <button class="btn btn--sea a-small" type="button" data-addcat>Dodaj vrstu</button>
       </div>
-      <label>Tekst<textarea name="body" rows="9" placeholder="Napiši tekst vijesti. Prazan red započinje novi odlomak. Linkovi (https://…) postaju klikabilni."></textarea></label>
+      <label>Tekst<textarea name="body" rows="9" placeholder="Napiši tekst vijesti – ili samo par riječi što se dogodilo pa klikni ✨ Složi tekst. Prazan red započinje novi odlomak."></textarea></label>
+      <div class="a-ai">
+        <button class="btn btn--sea a-small" type="button" data-ai><span aria-hidden="true">✨</span> Složi tekst</button>
+        <span class="a-ai-hint" data-ai-status>Napiši par riječi (tko, što, gdje) i dodaj fotografije – AI složi naslov i tekst. Prije objave sve pregledaj.</span>
+        <button class="a-link" type="button" data-ai-undo hidden>Vrati moj tekst</button>
+      </div>
+      <div class="a-ai-key" data-ai-key hidden>
+        <p><strong>AI ključ (Google Gemini, besplatno)</strong> – napraviš ga jednom:</p>
+        <ol>
+          <li>Otvori <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> i prijavi se Google računom.</li>
+          <li>Klikni <strong>Create API key</strong> i kopiraj ga.</li>
+          <li>Zalijepi ga ovdje i klikni <strong>Spremi ključ</strong>.</li>
+        </ol>
+        <div class="a-row"><label style="flex:1">Ključ<input name="aikey" type="password" autocomplete="off" placeholder="AIza…"></label><button class="btn a-small" type="button" data-ai-savekey style="align-self:end">Spremi ključ</button></div>
+        <p class="a-ai-note" data-ai-keynote>Ključ se sprema samo u ovaj preglednik.</p>
+      </div>
       <div class="a-photos">
         <span class="a-label">Fotografije <small>prva je naslovna; povuci za promjenu redoslijeda</small></span>
         <div class="a-drop" tabindex="0">
@@ -101,6 +116,7 @@
 
 <div class="a-toast" role="status" aria-live="polite"></div>
 <script src="github.js?v=1" defer></script>
-<script src="admin.js?v=10" defer></script>
+<script src="ai.js?v=1" defer></script>
+<script src="admin.js?v=11" defer></script>
 </body>
 </html>

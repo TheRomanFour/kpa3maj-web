@@ -10,7 +10,7 @@
   const fmt = iso => { const [y, m, d] = iso.split('-'); return `${+d}. ${MONTHS[m - 1]} ${y}.`; };
   const thumbUrl = img => img[0].startsWith('data:') ? img[0] : '../media/' + img[0] + '-t.webp';
 
-  let mode = 'demo', csrf = '', setup = false, gh = null, ghCfg = null, news = [], editing = null, photos = [], busy = 0, vrste = [];
+  let mode = 'demo', csrf = '', setup = false, gh = null, ghCfg = null, aiCfg = {}, ai = null, aiUndo = null, news = [], editing = null, photos = [], busy = 0, vrste = [];
   const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
   // datumi: u formi hrvatski oblik d.m.gggg., spremamo ISO (gggg-mm-dd) radi sortiranja
   const toHR = iso => { const [y, m, d] = iso.split('-'); return `${d}.${m}.${y}.`; };
@@ -69,13 +69,19 @@
 
   /* ---------- pokretanje ---------- */
   async function init() {
-    try {
+    let cfg = {};
+    try { cfg = await (await fetch('../data/admin.json', { cache: 'no-store' })).json(); } catch (e) {}
+    aiCfg = cfg.ai || {};
+    const forced = cfg.nacin && cfg.nacin !== 'auto' ? cfg.nacin : null;
+    if (forced === 'demo') sessionStorage.setItem('kpa-force-demo', '1');
+    if (forced !== 'github' && forced !== 'demo') try {
       const r = await fetch(API + 'status.php', { credentials: 'same-origin', cache: 'no-store' });
       const j = await r.json();
       if (j && j.php) { mode = 'server'; csrf = j.csrf; setup = j.setup; if (j.user) return enter(j.user); }
     } catch (e) { mode = 'demo'; }
+    if (forced === 'server' && mode !== 'server') { $('#login').hidden = false; $('#login .a-err').textContent = 'Server za spremanje (PHP) nije dostupan. Provjeri postavke hostinga.'; return; }
     if (mode === 'demo' && !sessionStorage.getItem('kpa-force-demo')) {
-      try { ghCfg = (await (await fetch('../data/admin.json', { cache: 'no-store' })).json()).github; } catch (e) {}
+      ghCfg = cfg.github;
       if (ghCfg) {
         mode = 'github';
         const tok = localStorage.getItem('kpa-gh-token') || sessionStorage.getItem('kpa-gh-token');
@@ -204,6 +210,8 @@
     $('[data-save]').textContent = item ? 'Spremi promjene' : 'Objavi';
     const del = $('[data-delete]'); del.hidden = !item; del.textContent = 'Obriši vijest'; del.dataset.armed = '';
     $('.a-err', form).textContent = ''; $('[data-progress]').textContent = '';
+    aiUndo = null; $('[data-ai-undo]').hidden = true; $('[data-ai-key]').hidden = true;
+    $('[data-ai-status]').textContent = 'Napiši par riječi (tko, što, gdje) i dodaj fotografije – AI složi naslov i tekst. Prije objave sve pregledaj.';
     renderThumbs();
     dlg.showModal();
     form.title.focus();
@@ -252,6 +260,70 @@
       if (!vrste.some(x => x.id === v.id)) vrste.push(v);
       form.newcat.value = ''; fillCats(v.id); toast(`Dodana vrsta „${v.label}”.`);
     } catch (x) { err.textContent = x.message; }
+  });
+
+  /* ---------- AI: složi tekst ---------- */
+  const aiKey = () => localStorage.getItem('kpa-ai-key') || '';
+  function getAI() {
+    if (ai) return ai;
+    ai = KPAAI({
+      model: aiCfg.model, fallback: aiCfg.rezerva, getKey: aiKey,
+      viaServer: mode === 'server' ? async (model, body) => {
+        const r = await fetch(API + 'ai.php', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-CSRF': csrf }, body: JSON.stringify({ action: 'generate', model, body }) });
+        const j = await r.json().catch(() => ({}));
+        if (j.code === 'nokey') throw Object.assign(new Error(j.error), { code: 'nokey' });
+        if (!j.status && !j.ok) throw new Error(j.error || 'Greška na serveru.');
+        if (j.status >= 400) throw ai.httpError(j.status, j.data || {});
+        return j.data;
+      } : null
+    });
+    return ai;
+  }
+  function showKeyPanel(msg) {
+    $('[data-ai-key]').hidden = false;
+    $('[data-ai-keynote]').textContent = mode === 'server' ? 'Ključ se sprema na server kluba i vrijedi za sve urednike.' : 'Ključ se sprema samo u ovaj preglednik.';
+    if (msg) $('[data-ai-status]').textContent = msg;
+    form.aikey.focus();
+  }
+  $('[data-ai-savekey]').addEventListener('click', async () => {
+    const k = form.aikey.value.trim(), st = $('[data-ai-status]');
+    if (k.length < 20) { st.textContent = 'Zalijepi cijeli ključ.'; return; }
+    try {
+      if (mode === 'server') await api('ai.php', { action: 'setkey', key: k });
+      else localStorage.setItem('kpa-ai-key', k);
+      form.aikey.value = ''; $('[data-ai-key]').hidden = true; st.textContent = 'Ključ je spremljen. Klikni ✨ Složi tekst.';
+    } catch (x) { st.textContent = x.message; }
+  });
+  $('[data-ai]').addEventListener('click', async () => {
+    const st = $('[data-ai-status]'), btn = $('[data-ai]');
+    const note = form.body.value.trim() || form.title.value.trim();
+    if (!note) { st.textContent = 'Prvo napiši bar jednu rečenicu što se dogodilo (u polje Tekst).'; form.body.focus(); return; }
+    if (busy) { st.textContent = 'Pričekaj da se fotografije učitaju.'; return; }
+    if (mode !== 'server' && !aiKey()) return showKeyPanel('Za AI treba besplatni ključ – upute su ispod.');
+    btn.classList.add('busy'); st.textContent = 'AI slaže tekst…';
+    try {
+      const date = parseHR(form.date.value) || today();
+      const res = await getAI().compose({
+        note, date: toHR(date), title: form.title.value.trim(),
+        vrste, photos: photos.filter(p => p.url).map(p => p.url)
+      });
+      aiUndo = { title: form.title.value, body: form.body.value, cat: form.cat.value };
+      if (res.title) form.title.value = res.title;
+      form.body.value = res.body.join('\n\n');
+      if (res.cat && vrste.some(v => v.id === res.cat)) form.cat.value = res.cat;
+      form.body.classList.remove('ai-filled'); void form.body.offsetWidth; form.body.classList.add('ai-filled');
+      st.textContent = 'Gotovo. Pročitaj, ispravi što treba pa objavi.';
+      $('[data-ai-undo]').hidden = false;
+    } catch (x) {
+      if (x.code === 'nokey') showKeyPanel(x.message);
+      else st.textContent = x.message;
+    }
+    btn.classList.remove('busy');
+  });
+  $('[data-ai-undo]').addEventListener('click', () => {
+    if (!aiUndo) return;
+    form.title.value = aiUndo.title; form.body.value = aiUndo.body; form.cat.value = aiUndo.cat;
+    aiUndo = null; $('[data-ai-undo]').hidden = true; $('[data-ai-status]').textContent = 'Vraćen je tvoj tekst.';
   });
 
   function renderThumbs() {

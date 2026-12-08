@@ -6,14 +6,28 @@
 
   /* ---- tema ---- */
   const themeBtn = document.querySelector('.theme-btn');
-  const setTheme = (t) => {
+  // noćna naslovna fotografija se učitava tek kad zatreba (tamna tema)
+  const night = document.querySelector('.hero__night');
+  const loadNight = () => {
+    if (!night || night.src) return;
+    night.onload = () => night.classList.add('loaded');
+    night.srcset = night.dataset.srcset; night.src = night.dataset.src;
+  };
+  const applyTheme = (t) => {
     root.dataset.theme = t;
-    try { localStorage.setItem('kpa-theme', t); } catch (e) {}
+    if (t === 'dark') loadNight();
     if (themeBtn) themeBtn.setAttribute('aria-label', t === 'dark' ? 'Uključi svijetlu temu' : 'Uključi tamnu temu');
   };
   if (themeBtn) {
-    setTheme(root.dataset.theme || 'light');
-    themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+    applyTheme(root.dataset.theme || 'light');
+    themeBtn.addEventListener('click', () => {
+      const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(t);
+      try { localStorage.setItem('kpa-theme', t); } catch (e) {}
+    });
+    // dok korisnik sam ne odabere, tema prati postavku uređaja
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', e => { try { if (!localStorage.getItem('kpa-theme')) applyTheme(e.matches ? 'dark' : 'light'); } catch (x) {} });
   }
 
   /* ---- izbornik (mobitel) ---- */

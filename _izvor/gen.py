@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
-VERSION = '11'
+VERSION = '12'
 # Brojevi telefona privremeno skriveni (originali u brojevi-telefona-original.json, izvan repozitorija)
 TEL_DEZURSTVA = '09X XXX XXXX'
 
@@ -125,7 +125,7 @@ def old_archive(path):
 # =====================================================================
 home = f'''
 <section class="hero">
-  <div class="hero__img"><img src="assets/img/hero.webp" srcset="assets/img/hero-s.webp 900w, assets/img/hero.webp 1440w" sizes="100vw" alt="Grupa ronilaca kluba pod morem" fetchpriority="high"></div>
+  <div class="hero__img"><img class="hero__day" src="assets/img/hero.webp" srcset="assets/img/hero-s.webp 900w, assets/img/hero.webp 1440w" sizes="100vw" alt="Grupa ronilaca kluba pod morem" fetchpriority="high"><img class="hero__night" data-src="assets/img/hero-night.webp" data-srcset="assets/img/hero-night-s.webp 900w, assets/img/hero-night.webp 1920w" sizes="100vw" alt="Ronilac sa svjetiljkom u tami podmorja"></div>
   <canvas aria-hidden="true"></canvas>
   <div class="wrap hero__body">
     <h1><span class="l">Zaroni</span><span class="l">s nama</span><span class="l">u Kvarner.</span></h1>

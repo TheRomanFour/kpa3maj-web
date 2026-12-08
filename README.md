@@ -34,6 +34,19 @@ Vrsta određuje gdje se vijest prikazuje u filtrima na stranicama Vijesti i Gale
   Drugi urednici trebaju svoj GitHub račun dodan kao *collaborator* repozitorija (Settings → Collaborators) i svoj token.
   Postavke repozitorija su u `data/admin.json`. Gumb „Samo isprobaj” na prijavi otvara demo bez spremanja.
 
+## AI pomoćnik za pisanje (✨ Složi tekst)
+
+U formi za vijest napiši par riječi (tko, što, gdje), dodaj fotografije i klikni **✨ Složi tekst**: Google Gemini složi naslov, 2–4 odlomka i predloži vrstu. Upute modelu zabranjuju izmišljanje imena, brojki i rezultata; tekst uvijek pregledaj prije objave. „Vrati moj tekst” poništava prijedlog.
+
+- Besplatni ključ: https://aistudio.google.com/apikey → Create API key.
+- **GitHub / demo:** ključ se upisuje u adminu i sprema samo u preglednik tog urednika.
+- **Plus Hosting:** ključ se jednom upiše u adminu i sprema na server (`api/config.local.php`), pa ga urednici ne trebaju. Zahtjevi idu preko `api/ai.php`.
+- Model i rezervni model su u `data/admin.json` (`ai.model`, `ai.rezerva`); ako je glavni preopterećen ili je dnevna kvota potrošena, koristi se rezervni.
+
+## Način rada admina
+
+`data/admin.json` → `"nacin"`: `auto` (zadano: PHP ako postoji, inače GitHub), `server`, `github` ili `demo`. Pri prijenosu na Plus Hosting ne treba ništa mijenjati – `auto` sam prepozna PHP i prikaže običnu prijavu korisničkim imenom i lozinkom.
+
 ## Sigurnosne kopije – kako vijesti ne možemo izgubiti
 
 1. **Git povijest** (GitHub): svaka objava, izmjena i brisanje je zaseban commit s imenom urednika. Svako ranije stanje može se vratiti (History na `data/vijesti.json` ili `git revert`).

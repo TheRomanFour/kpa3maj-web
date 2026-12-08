@@ -11,6 +11,17 @@
 
   let mode = 'demo', csrf = '', setup = false, news = [], editing = null, photos = [], busy = 0, vrste = [];
   const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  // datumi: u formi hrvatski oblik d.m.gggg., spremamo ISO (gggg-mm-dd) radi sortiranja
+  const toHR = iso => { const [y, m, d] = iso.split('-'); return `${d}.${m}.${y}.`; };
+  const isoOffset = days => { const d = new Date(); d.setDate(d.getDate() + days); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  function parseHR(s) {
+    const m = String(s).trim().match(/^(\d{1,2})\s*[.\/-]\s*(\d{1,2})\s*[.\/-]\s*(\d{4})\.?$/);
+    if (!m) return null;
+    const d = +m[1], mo = +m[2], y = +m[3];
+    const dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d || y < 1950 || y > 2100) return null;
+    return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  }
   const catLabel = id => (vrste.find(v => v.id === id) || { label: 'Klupski život' }).label;
   async function loadVrste() {
     vrste = await (await fetch('../data/vrste.json', { cache: 'no-store' })).json();
@@ -119,7 +130,7 @@
     editing = item;
     photos = item ? (item.images || []).map(img => ({ img, url: thumbUrl(img) })) : [];
     form.title.value = item ? item.title : '';
-    form.date.value = item ? item.date : today();
+    form.date.value = toHR(item ? item.date : today());
     fillCats(item ? (item.cat || 'klub') : 'klub');
     form.body.value = item ? (item.body || []).join('\n\n') : '';
     $('[data-ed-title]').textContent = item ? 'Uredi vijest' : 'Nova vijest';
@@ -130,6 +141,17 @@
     dlg.showModal();
     form.title.focus();
   }
+
+  // kalendar i brzi gumbi za datum
+  $('.a-cal').addEventListener('click', () => {
+    const p = $('.a-datepick');
+    p.value = parseHR(form.date.value) || today();
+    if (p.showPicker) { try { p.showPicker(); return; } catch (e) {} }
+    p.style.pointerEvents = 'auto'; p.focus(); p.click();
+  });
+  $('.a-datepick').addEventListener('change', e => { if (e.target.value) form.date.value = toHR(e.target.value); });
+  $('.a-quick').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b) form.date.value = toHR(isoOffset(+b.dataset.day)); });
+  form.date.addEventListener('blur', () => { const iso = parseHR(form.date.value); if (iso) form.date.value = toHR(iso); });
 
   form.cat.addEventListener('change', () => {
     const n = form.cat.value === '__new';
@@ -214,9 +236,9 @@
   $('[data-save]').addEventListener('click', async () => {
     const err = $('.a-err', form); err.textContent = '';
     if (busy) { err.textContent = 'Pričekaj da se fotografije učitaju.'; return; }
-    const title = form.title.value.trim(), date = form.date.value, cat = form.cat.value === '__new' ? 'klub' : form.cat.value;
+    const title = form.title.value.trim(), date = parseHR(form.date.value), cat = form.cat.value === '__new' ? 'klub' : form.cat.value;
     if (!title) { err.textContent = 'Upiši naslov vijesti.'; form.title.focus(); return; }
-    if (!date) { err.textContent = 'Odaberi datum.'; form.date.focus(); return; }
+    if (!date) { err.textContent = 'Datum upiši kao dan.mjesec.godina, npr. 8.12.2026.'; form.date.focus(); return; }
     const body = form.body.value.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
     const images = photos.filter(p => p.img).map(p => p.img);
     const btn = $('[data-save]'); btn.disabled = true;

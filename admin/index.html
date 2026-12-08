@@ -8,8 +8,8 @@
 <link rel="icon" href="../assets/img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=7">
-<link rel="stylesheet" href="admin.css?v=7">
+<link rel="stylesheet" href="../assets/css/style.css?v=9">
+<link rel="stylesheet" href="admin.css?v=9">
 <script>try{var t=localStorage.getItem('kpa-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 </head>
 <body class="admin">
@@ -50,7 +50,15 @@
     <div class="a-ed-body">
       <label>Naslov<input name="title" required maxlength="200" placeholder="npr. Eko akcija u Preluku"></label>
       <div class="a-row">
-        <label class="a-date">Kada se dogodilo<input name="date" type="date" required></label>
+        <div class="a-date">
+          <label for="f-date">Kada se dogodilo</label>
+          <span class="a-datefield">
+            <input id="f-date" name="date" inputmode="decimal" placeholder="dd.mm.gggg." autocomplete="off" required>
+            <button type="button" class="a-cal" aria-label="Odaberi datum u kalendaru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
+            <input type="date" class="a-datepick" tabindex="-1" aria-hidden="true">
+          </span>
+          <span class="a-quick"><button type="button" data-day="0">Danas</button><button type="button" data-day="-1">Jučer</button></span>
+        </div>
         <label class="a-cat">Vrsta
           <select name="cat"></select>
         </label>

@@ -734,3 +734,14 @@ i[data-r]{font-style:normal;font:700 .78rem var(--f-display);padding:.25rem .55r
   .hero__cta .btn{padding:.8rem 1.1rem}
 }
 @media (min-width:761px){.hero__body{padding-bottom:clamp(5.2rem,11.5svh,8rem)}.hero__meta{bottom:clamp(5.2rem,11.5svh,8rem)}}
+
+/* traka „Rijeka uživo” na uskom ekranu: samo zrak i more, ostalo klikom */
+.cond-bar__more{display:none}
+@media (max-width:760px){
+  .cond-bar{overflow:visible;gap:.85rem;font-size:.82rem;padding:.45rem .55rem .45rem .85rem}
+  .cond-bar .cb-extra{display:none}
+  .cond-bar__live{display:flex;font-size:.82rem}
+  .cond-bar__more{display:inline-flex;align-items:center;gap:.1rem;padding:.2rem .5rem .2rem .6rem;border-radius:999px;background:rgba(234,246,246,.14);font-weight:700;font-family:var(--f-display)}
+  .cond-bar__more svg{width:14px;height:14px}
+}
+@media (max-width:360px){.cond-bar__live{display:none}}

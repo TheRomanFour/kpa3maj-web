@@ -52,11 +52,38 @@
       if (t === 'n') { const n = parseFloat(v.replace(',', '.')); if (!isNaN(n)) o[k] = n; }
       else o[k] = v.slice(0, 200);
     }
+    // vrijednosti koje je admin sam predložio i nitko ih nije promijenio = procjena
+    const est = ['tpov', 'tdno'].filter(k => o[k] != null && form['d_' + k].classList.contains('is-est'));
+    if (est.length) o.procjena = est;
     return Object.keys(o).length ? o : null;
   }
   function fillDive(d) {
-    for (const k of Object.keys(DIVE)) form['d_' + k].value = d && d[k] != null ? String(d[k]).replace('.', ',') : '';
+    for (const k of Object.keys(DIVE)) { form['d_' + k].value = d && d[k] != null ? String(d[k]).replace('.', ',') : ''; form['d_' + k].classList.remove('is-est'); }
+    const estF = d && d.procjena ? (Array.isArray(d.procjena) ? d.procjena : ['tpov', 'tdno']) : [];
+    estF.forEach(k => form['d_' + k].value && form['d_' + k].classList.add('is-est'));
     $('[data-dive]').open = !!d;
+    $('[data-dive-est]').hidden = !(d && d.procjena);
+    $('[data-dive-est]').textContent = d && d.procjena ? 'Temperature označene kosim slovima su procjena, ne mjerenje.' : '';
+  }
+  // uron ispred kluba: predloži temperature (površina uživo, dno procjena) samo za današnji/jučerašnji uron
+  const HERE = /ispred kluba|kantrid|brgud/i;
+  async function suggestTemps() {
+    if (!window.KPA || !KPA.seaEstimate) return;
+    if (!HERE.test(form.d_mjesto.value)) return;
+    const iso = parseHR(form.date.value);
+    if (!iso || (Date.now() - new Date(iso + 'T12:00')) / 864e5 > 1.6) return;
+    const z = parseFloat((form.d_dubina.value || '').replace(',', '.'));
+    let est; try { est = await KPA.seaEstimate(isNaN(z) ? null : z); } catch (e) { return; }
+    if (!est) return;
+    let used = false;
+    const put = (name, v) => {
+      const el = form[name];
+      if (v == null || (el.value && !el.classList.contains('is-est'))) return; // ne diraj ono što je netko upisao
+      el.value = String(v).replace('.', ','); el.classList.add('is-est'); used = true;
+    };
+    put('d_tpov', est.tpov);
+    put('d_tdno', est.tdno);
+    if (used) { const n = $('[data-dive-est]'); n.hidden = false; n.textContent = `Predloženo: površina prema podacima uživo, dno procjena za ${isNaN(z) ? 'dubinu' : String(z).replace('.', ',') + ' m'}. Ako si izmjerio drugačije, samo prepiši – kosa slova znače procjenu.`; }
   }
   const catLabel = id => (vrste.find(v => v.id === id) || { label: 'Klupski život' }).label;
   async function loadVrste() {
@@ -244,6 +271,11 @@
   $('.a-datepick').addEventListener('change', e => { if (e.target.value) form.date.value = toHR(e.target.value); });
   $('.a-quick').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b) form.date.value = toHR(isoOffset(+b.dataset.day)); });
   form.date.addEventListener('blur', () => { const iso = parseHR(form.date.value); if (iso) form.date.value = toHR(iso); });
+
+  $('[data-here]').addEventListener('click', () => { form.d_mjesto.value = 'Kantrida, ispred kluba'; suggestTemps(); form.d_dubina.focus(); });
+  ['d_mjesto', 'd_dubina'].forEach(n => form[n].addEventListener('change', suggestTemps));
+  ['d_tpov', 'd_tdno'].forEach(n => form[n].addEventListener('input', () => form[n].classList.remove('is-est')));
+  form.date.addEventListener('change', suggestTemps);
 
   form.cat.addEventListener('change', () => {
     if (['izlet', 'tecaj'].includes(form.cat.value)) $('[data-dive]').open = true;

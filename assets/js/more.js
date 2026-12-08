@@ -10,6 +10,7 @@
     { name: 'Korčula', lat: 42.96, lon: 17.14 }, { name: 'Dubrovnik', lat: 42.64, lon: 18.11 }
   ];
   const TZ = 'Europe%2FZagreb';
+  const BASE = window.KPA_BASE || '';
   const nf = (v, d = 1) => v == null || isNaN(v) ? '–' : Number(v).toFixed(d).replace('.', ',');
 
   // lokalni nazivi vjetrova po smjeru odakle pušu
@@ -77,11 +78,13 @@
   // najnoviji uron kluba (zadnjih 7 dana) s izmjerenom temperaturom
   async function clubDive() {
     try {
-      const list = await (await fetch('data/vijesti.json', { cache: 'no-cache' })).json();
+      const list = await (await fetch(BASE + 'data/vijesti.json', { cache: 'no-cache' })).json();
       const lim = Date.now() - 7 * 864e5;
-      const it = list.find(i => i.uron && (i.uron.tpov != null || i.uron.tdno != null) && new Date(i.date + 'T12:00') >= lim);
+      // samo stvarna mjerenja (ne vrijednosti koje je admin sam predložio)
+      const measured = (u, k) => u[k] != null && !(u.procjena === true || (Array.isArray(u.procjena) && u.procjena.includes(k)));
+      const it = list.find(i => i.uron && (measured(i.uron, 'tpov') || measured(i.uron, 'tdno')) && new Date(i.date + 'T12:00') >= lim);
       if (!it) return null;
-      return { tpov: it.uron.tpov, tdno: it.uron.tdno, z: it.uron.dubina, date: it.date, title: it.title, id: it.id };
+      return { tpov: measured(it.uron, 'tpov') ? it.uron.tpov : null, tdno: measured(it.uron, 'tdno') ? it.uron.tdno : null, z: it.uron.dubina, date: it.date, title: it.title, id: it.id };
     } catch (e) { return null; }
   }
 
@@ -202,6 +205,15 @@
       <defs><linearGradient id="pfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--seaglass)" stop-opacity=".55"/><stop offset="1" stop-color="var(--deep)" stop-opacity=".5"/></linearGradient></defs>
       ${grid}<path d="${area}" fill="url(#pfg)"/><path d="${path}" class="pf-line"/>${marks}</svg>`;
   }
+
+  // za admin: prijedlog temperature površine (uživo) i na zadanoj dubini (procjena)
+  KPA.seaEstimate = async depth => {
+    const d = await rijekaNow();
+    const T0 = d.m.sea_surface_temperature;
+    if (T0 == null) return null;
+    const f = profile(T0, new Date().getMonth() + 1);
+    return { tpov: Math.round(T0 * 10) / 10, tdno: depth ? Math.round(f(depth) * 10) / 10 : null };
+  };
 
   widgets(); page();
 })();

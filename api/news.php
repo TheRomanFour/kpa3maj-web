@@ -32,6 +32,10 @@ if (is_array($b['uron'] ?? null)) {
         if (!isset($b['uron'][$k]) || $b['uron'][$k] === '') continue;
         $uron[$k] = $t === 'n' ? round((float)$b['uron'][$k], 1) : mb_substr(trim(strip_tags((string)$b['uron'][$k])), 0, 200);
     }
+    if ($uron && !empty($b['uron']['procjena'])) {
+        $est = array_values(array_intersect((array)$b['uron']['procjena'], ['tpov', 'tdno']));
+        if ($est) $uron['procjena'] = $est;
+    }
     if (!$uron) $uron = null;
 }
 $images = [];

@@ -64,18 +64,28 @@
   function filters(items, opts) {
     const params = new URLSearchParams(location.search);
     const st = { cat: params.get('vrsta') || 'sve', year: params.get('godina') || 'sve' };
-    const catsEl = document.querySelector('.cats'), yearEl = document.querySelector('.year-select');
+    const catsEl = document.querySelector('.cats'), yearEl = document.querySelector('.yearbar');
+    const TOP = 5;
     const counts = {}; items.forEach(i => counts[i.cat || 'klub'] = (counts[i.cat || 'klub'] || 0) + 1);
     const list = [{ id: 'sve', label: 'Sve' }, ...vrste.filter(v => counts[v.id]), ...(opts.extraCats || [])];
     catsEl.innerHTML = list.map(v => `<button class="chip" data-c="${esc(v.id)}" aria-pressed="${v.id === st.cat}">${v.id !== 'sve' && v.id !== 'stari' ? `<i data-cat="${esc(v.id)}"></i>` : ''}${esc(v.label)}${counts[v.id] ? ` <small>${counts[v.id]}</small>` : ''}</button>`).join('');
     function fillYears() {
+      if (st.cat === 'stari') { yearEl.hidden = true; return; }
+      yearEl.hidden = false;
       const pool = st.cat === 'sve' ? items : items.filter(i => (i.cat || 'klub') === st.cat);
-      const ys = [...new Set(pool.map(i => i.date.slice(0, 4)))];
+      const yc = {}; pool.forEach(i => { const y = i.date.slice(0, 4); yc[y] = (yc[y] || 0) + 1; });
+      const ys = Object.keys(yc).sort().reverse();
       if (st.year !== 'sve' && !ys.includes(st.year)) st.year = 'sve';
-      yearEl.innerHTML = `<option value="sve">Sve godine</option>` + ys.map(y => `<option${y === st.year ? ' selected' : ''}>${y}</option>`).join('');
-      yearEl.disabled = st.cat === 'stari';
+      const top = ys.slice(0, TOP), older = ys.slice(TOP);
+      const olderOn = older.includes(st.year);
+      yearEl.innerHTML = `<button class="chip chip--year" data-y="sve" aria-pressed="${st.year === 'sve'}">Sve godine</button>`
+        + top.map(y => `<button class="chip chip--year" data-y="${y}" aria-pressed="${y === st.year}">${y}</button>`).join('')
+        + (older.length ? `<label class="sel${olderOn ? ' is-on' : ''}"><span class="sr">Starije godine</span><select>
+            <option value="">${olderOn ? st.year : 'Starije'}</option>${older.map(y => `<option value="${y}"${y === st.year ? ' selected' : ''}>${y} (${yc[y]})</option>`).join('')}</select></label>` : '');
     }
     fillYears();
+    const on = catsEl.querySelector('[aria-pressed="true"]');
+    if (on) catsEl.scrollLeft = on.offsetLeft - catsEl.offsetLeft - 16;
     const sync = () => {
       const u = new URL(location);
       st.cat === 'sve' ? u.searchParams.delete('vrsta') : u.searchParams.set('vrsta', st.cat);
@@ -87,7 +97,14 @@
       st.cat = b.dataset.c; catsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
       fillYears(); sync(); opts.onChange();
     });
-    yearEl.addEventListener('change', () => { st.year = yearEl.value; sync(); opts.onChange(); });
+    yearEl.addEventListener('click', e => {
+      const b = e.target.closest('[data-y]'); if (!b) return;
+      st.year = b.dataset.y; fillYears(); sync(); opts.onChange();
+    });
+    yearEl.addEventListener('change', e => {
+      if (!e.target.value) return;
+      st.year = e.target.value; fillYears(); sync(); opts.onChange();
+    });
     st.match = it => (st.cat === 'sve' || (it.cat || 'klub') === st.cat) && (st.year === 'sve' || it.date.startsWith(st.year));
     return st;
   }

@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
-VERSION = '7'
+VERSION = '8'
 # Brojevi telefona privremeno skriveni (originali u brojevi-telefona-original.json, izvan repozitorija)
 TEL_DEZURSTVA = '09X XXX XXXX'
 
@@ -217,7 +217,7 @@ vij = page_head('Vijesti', 'Sve što se događalo u klubu od 2007. do danas: nat
   </div>
   <div class="filterbar">
     <div class="cats" role="group" aria-label="Vrsta"></div>
-    <label class="sel"><span class="sr">Godina</span><select class="year-select"></select></label>
+    <div class="yearbar" role="group" aria-label="Godina"></div>
   </div>
   <div class="grid" data-news="list" aria-live="polite" style="margin-top:2rem"></div>
   <div class="more" hidden><button class="btn btn--sea" type="button">Prikaži još</button></div>
@@ -411,7 +411,7 @@ gal = page_head('Galerija', 'Albumi iz vijesti, po vrsti događanja i godini, te
 <section class="section section--tight"><div class="wrap">
   <div class="filterbar">
     <div class="cats" role="group" aria-label="Vrsta"></div>
-    <label class="sel"><span class="sr">Godina</span><select class="year-select"></select></label>
+    <div class="yearbar" role="group" aria-label="Godina"></div>
   </div>
   <p data-count style="color:var(--muted);margin:1rem 0 0"></p>
   <div class="albums" data-news="gallery" style="margin-top:1rem"></div>

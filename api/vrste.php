@@ -13,9 +13,7 @@ foreach ($vrste as $v) if (mb_strtolower($v['label']) === mb_strtolower($label))
 $id = slugify($label) ?: 'vrsta'; $base = $id; $n = 2;
 while (in_array($id, array_column($vrste, 'id'), true)) $id = $base . '-' . $n++;
 $new = ['id' => $id, 'label' => $label];
-// „Ostalo” ostaje zadnje
-$last = end($vrste);
-if ($last && $last['id'] === 'ostalo') array_splice($vrste, count($vrste) - 1, 0, [$new]); else $vrste[] = $new;
+$vrste[] = $new;
 ftruncate($fp, 0); rewind($fp); fwrite($fp, json_encode($vrste, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
 flock($fp, LOCK_UN); fclose($fp);
 out(['ok' => true, 'vrsta' => $new]);

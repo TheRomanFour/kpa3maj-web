@@ -21,7 +21,7 @@ Isti kod radi na **GitHub Pages** (za testiranje) i na **Plus Hostingu** (Plesk,
 
 ## Dodavanje vijesti
 
-Na adresi `/admin/` prijava → narančasti gumb **Nova vijest** → naslov, **kada se dogodilo** (unaprijed je današnji datum), **vrsta** (iz izbornika; ako ne odgovara nijedna, „Ostalo” ili „+ Nova vrsta…”), tekst, fotografije (povuci ih ili odaberi; same se smanje) → **Objavi**.
+Na adresi `/admin/` prijava → narančasti gumb **Nova vijest** → naslov, **kada se dogodilo** (unaprijed je današnji datum), **vrsta** (iz izbornika; za fešte, obavijesti, skupštine i slično „Klupski život”, a može se dodati i „+ Nova vrsta…”), tekst, fotografije (povuci ih ili odaberi; same se smanje) → **Objavi**.
 
 Vrsta određuje gdje se vijest prikazuje u filtrima na stranicama Vijesti i Galerija (npr. `vijesti.html?vrsta=eko&godina=2025`).
 

@@ -11,15 +11,15 @@
 
   let mode = 'demo', csrf = '', setup = false, news = [], editing = null, photos = [], busy = 0, vrste = [];
   const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
-  const catLabel = id => (vrste.find(v => v.id === id) || { label: 'Ostalo' }).label;
+  const catLabel = id => (vrste.find(v => v.id === id) || { label: 'Klupski život' }).label;
   async function loadVrste() {
     vrste = await (await fetch('../data/vrste.json', { cache: 'no-store' })).json();
-    if (mode === 'demo') JSON.parse(localStorage.getItem('kpa-demo-vrste') || '[]').forEach(v => { if (!vrste.some(x => x.id === v.id)) vrste.splice(vrste.length - 1, 0, v); });
+    if (mode === 'demo') JSON.parse(localStorage.getItem('kpa-demo-vrste') || '[]').forEach(v => { if (!vrste.some(x => x.id === v.id)) vrste.push(v); });
   }
   function fillCats(sel) {
     const s = form.cat;
     s.innerHTML = vrste.map(v => `<option value="${esc(v.id)}">${esc(v.label)}</option>`).join('') + '<option value="__new">+ Nova vrsta…</option>';
-    s.value = vrste.some(v => v.id === sel) ? sel : 'ostalo';
+    s.value = vrste.some(v => v.id === sel) ? sel : 'klub';
     $('.a-newcat').hidden = true;
   }
 
@@ -106,7 +106,7 @@
     const list = news.filter(n => !q || n.title.toLowerCase().includes(q)).slice(0, 120);
     $('[data-list]').innerHTML = list.map(n => `<li><button data-id="${esc(n.id)}">
       ${n.images && n.images[0] ? `<img src="${esc(thumbUrl(n.images[0]))}" alt="" loading="lazy">` : '<span class="ph"></span>'}
-      <span><strong>${esc(n.title)}</strong><span>${fmt(n.date)}${n.images && n.images.length ? ' · ' + n.images.length + ' fot.' : ''}<span class="a-cat-tag" data-cat="${esc(n.cat || 'ostalo')}">${esc(catLabel(n.cat || 'ostalo'))}</span></span></span>
+      <span><strong>${esc(n.title)}</strong><span>${fmt(n.date)}${n.images && n.images.length ? ' · ' + n.images.length + ' fot.' : ''}<span class="a-cat-tag" data-cat="${esc(n.cat || 'klub')}">${esc(catLabel(n.cat || 'klub'))}</span></span></span>
       <em>Uredi</em></button></li>`).join('') || '<li class="empty">Nema vijesti za ovaj upit.</li>';
   }
   $('[data-q]').addEventListener('input', renderList);
@@ -120,7 +120,7 @@
     photos = item ? (item.images || []).map(img => ({ img, url: thumbUrl(img) })) : [];
     form.title.value = item ? item.title : '';
     form.date.value = item ? item.date : today();
-    fillCats(item ? (item.cat || 'ostalo') : 'ostalo');
+    fillCats(item ? (item.cat || 'klub') : 'klub');
     form.body.value = item ? (item.body || []).join('\n\n') : '';
     $('[data-ed-title]').textContent = item ? 'Uredi vijest' : 'Nova vijest';
     $('[data-save]').textContent = item ? 'Spremi promjene' : 'Objavi';
@@ -149,7 +149,7 @@
         const ex = JSON.parse(localStorage.getItem('kpa-demo-vrste') || '[]'); ex.push(v);
         localStorage.setItem('kpa-demo-vrste', JSON.stringify(ex));
       } else v = (await api('vrste.php', { label })).vrsta;
-      if (!vrste.some(x => x.id === v.id)) vrste.splice(vrste.length - 1, 0, v);
+      if (!vrste.some(x => x.id === v.id)) vrste.push(v);
       form.newcat.value = ''; fillCats(v.id); toast(`Dodana vrsta „${v.label}”.`);
     } catch (x) { err.textContent = x.message; }
   });
@@ -214,7 +214,7 @@
   $('[data-save]').addEventListener('click', async () => {
     const err = $('.a-err', form); err.textContent = '';
     if (busy) { err.textContent = 'Pričekaj da se fotografije učitaju.'; return; }
-    const title = form.title.value.trim(), date = form.date.value, cat = form.cat.value === '__new' ? 'ostalo' : form.cat.value;
+    const title = form.title.value.trim(), date = form.date.value, cat = form.cat.value === '__new' ? 'klub' : form.cat.value;
     if (!title) { err.textContent = 'Upiši naslov vijesti.'; form.title.focus(); return; }
     if (!date) { err.textContent = 'Odaberi datum.'; form.date.focus(); return; }
     const body = form.body.value.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);

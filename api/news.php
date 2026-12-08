@@ -23,8 +23,8 @@ if ($title === '' || mb_strlen($title) > 200) fail('Upiši naslov (do 200 znakov
 if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) fail('Datum nije ispravan.');
 $paras = array_values(array_filter(array_map('clean_para', (array)($b['body'] ?? [])), fn($p) => trim(strip_tags($p)) !== ''));
 $vrste = json_decode(@file_get_contents(ROOT . '/data/vrste.json') ?: '[]', true) ?: [];
-$cat = (string)($b['cat'] ?? 'ostalo');
-if (!in_array($cat, array_column($vrste, 'id'), true)) $cat = 'ostalo';
+$cat = (string)($b['cat'] ?? 'klub');
+if (!in_array($cat, array_column($vrste, 'id'), true)) $cat = 'klub';
 $images = [];
 foreach ((array)($b['images'] ?? []) as $img) {
     if (!is_array($img) || !isset($img[0]) || !preg_match('#^[A-Za-z0-9/_. -]+$#', (string)$img[0]) || str_contains((string)$img[0], '..')) continue;

@@ -12,10 +12,10 @@
   async function loadVrste() {
     if (vrste) return vrste;
     try { vrste = await (await fetch('data/vrste.json', { cache: 'no-cache' })).json(); } catch (e) { vrste = []; }
-    try { const extra = JSON.parse(localStorage.getItem('kpa-demo-vrste') || '[]'); extra.forEach(v => { if (!vrste.some(x => x.id === v.id)) vrste.splice(vrste.length - 1, 0, v); }); } catch (e) {}
+    try { const extra = JSON.parse(localStorage.getItem('kpa-demo-vrste') || '[]'); extra.forEach(v => { if (!vrste.some(x => x.id === v.id)) vrste.push(v); }); } catch (e) {}
     return vrste;
   }
-  const catLabel = id => ((vrste || []).find(v => v.id === id) || { label: 'Ostalo' }).label;
+  const catLabel = id => ((vrste || []).find(v => v.id === id) || { label: 'Klupski život' }).label;
 
   let cache;
   async function load() {
@@ -48,7 +48,7 @@
     const count = it.images && it.images.length > 1 ? `<span class="post__count">${it.images.length} fotografija</span>` : '';
     return `<a class="${cls}" href="vijest.html?id=${encodeURIComponent(it.id)}">
       <div class="post__img">${thumb}${variant === 'row' ? '' : count}</div>
-      <div><div class="post__date">${fmtDate(it.date)}<span class="post__tag" data-cat="${esc(it.cat || 'ostalo')}">${esc(catLabel(it.cat || 'ostalo'))}</span></div>
+      <div><div class="post__date">${fmtDate(it.date)}<span class="post__tag" data-cat="${esc(it.cat || 'klub')}">${esc(catLabel(it.cat || 'klub'))}</span></div>
       <h3 class="post__title">${esc(it.title)}</h3>
       ${variant === 'row' ? '' : `<p class="post__ex">${esc(ex)}</p>`}</div></a>`;
   }
@@ -65,11 +65,11 @@
     const params = new URLSearchParams(location.search);
     const st = { cat: params.get('vrsta') || 'sve', year: params.get('godina') || 'sve' };
     const catsEl = document.querySelector('.cats'), yearEl = document.querySelector('.year-select');
-    const counts = {}; items.forEach(i => counts[i.cat || 'ostalo'] = (counts[i.cat || 'ostalo'] || 0) + 1);
+    const counts = {}; items.forEach(i => counts[i.cat || 'klub'] = (counts[i.cat || 'klub'] || 0) + 1);
     const list = [{ id: 'sve', label: 'Sve' }, ...vrste.filter(v => counts[v.id]), ...(opts.extraCats || [])];
     catsEl.innerHTML = list.map(v => `<button class="chip" data-c="${esc(v.id)}" aria-pressed="${v.id === st.cat}">${v.id !== 'sve' && v.id !== 'stari' ? `<i data-cat="${esc(v.id)}"></i>` : ''}${esc(v.label)}${counts[v.id] ? ` <small>${counts[v.id]}</small>` : ''}</button>`).join('');
     function fillYears() {
-      const pool = st.cat === 'sve' ? items : items.filter(i => (i.cat || 'ostalo') === st.cat);
+      const pool = st.cat === 'sve' ? items : items.filter(i => (i.cat || 'klub') === st.cat);
       const ys = [...new Set(pool.map(i => i.date.slice(0, 4)))];
       if (st.year !== 'sve' && !ys.includes(st.year)) st.year = 'sve';
       yearEl.innerHTML = `<option value="sve">Sve godine</option>` + ys.map(y => `<option${y === st.year ? ' selected' : ''}>${y}</option>`).join('');
@@ -88,7 +88,7 @@
       fillYears(); sync(); opts.onChange();
     });
     yearEl.addEventListener('change', () => { st.year = yearEl.value; sync(); opts.onChange(); });
-    st.match = it => (st.cat === 'sve' || (it.cat || 'ostalo') === st.cat) && (st.year === 'sve' || it.date.startsWith(st.year));
+    st.match = it => (st.cat === 'sve' || (it.cat || 'klub') === st.cat) && (st.year === 'sve' || it.date.startsWith(st.year));
     return st;
   }
 

@@ -49,7 +49,7 @@ U formi za vijest napiši par riječi (tko, što, gdje), dodaj fotografije i kli
 - **Temperatura zraka i mora: DHMZ mjerenja** (meteo.hr – zrak postaja Rijeka, more postaja Opatija). GitHub Action `.github/workflows/dhmz.yml` svakih 30 minuta preuzme `hrvatska_n.xml` i `more_n.xml` i spremi `dhmz.json` u granu **podaci**; stranica ga čita s raw.githubusercontent.com. Ručno pokretanje: Actions → DHMZ podaci → Run workflow.
 - **Cloudflare Worker** (`_izvor/cloudflare-worker-dhmz.js`) je glavni izvor DHMZ podataka: dohvaća ih kad netko otvori stranicu (pamti 10 min). Njegova adresa je `DHMZ_WORKER` na vrhu `assets/js/more.js`. GitHub Action je samo rezerva – GitHub zakazane poslove pokreće nepouzdano.
 - Vjetar, valovi, prognoza i mjesta bez DHMZ postaje: **Open-Meteo** (besplatno, bez ključa). Ako DHMZ nije dostupan, i temperature dolaze odande.
-- Redoslijed za temperaturu mora: mjerenje kluba (mlađe od 24 h) → DHMZ Opatija → mjerenje kluba (do 3 dana) → model.
+- Temperatura mora: DHMZ Opatija (najbliža postaja), inače model. Mjerenje ispred kluba prikazuje se zasebno („Klub” / „Ispred kluba”) dok nije starije od 3 dana, i tada se koristi i za profil po dubini.
 - Temperatura po dubini uz dubinomjer i na stranici More je **procjena**: površina s interneta + sezonski profil Riječkog zaljeva (`assets/js/more.js`).
 - U adminu gumb **Temperatura ispred kluba**: upiše se izmjereno (površina i bilo koje dubine). Uz svako polje vidi se što stranica procjenjuje i razlika. Mjerenja se spremaju u `data/mjerenja.json`.
 - Ako postoji mjerenje **mlađe od 3 dana**, stranica ga koristi umjesto procjene (između dubina računa linearno); inače se sama vraća na podatke s interneta.

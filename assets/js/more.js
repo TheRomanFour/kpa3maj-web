@@ -81,21 +81,22 @@
   window.KPA = Object.assign(window.KPA || {}, { seaProfile: null });
   // model ili, ako postoji svježe mjerenje ispred kluba, izmjerene vrijednosti (model samo dopunjava površinu ako nije izmjerena)
   function buildProfile(modelT0, meas, dsea) {
-    const freshClub = meas && Date.now() - new Date(meas.vrijeme) < 864e5;
-    if (dsea && !freshClub) meas = null;
+    // površina: DHMZ (najbliža postaja), inače model; profil po dubini: mjerenje kluba ako je mlađe od 3 dana
     const base = dsea ? dsea.t : modelT0;
     const model = profile(base, new Date().getMonth() + 1);
     if (!meas) return { T0: base, at: model, src: dsea ? 'dhmz' : 'model', dsea };
     const pts = meas.tocke.slice();
-    if (!pts.some(p => p.z === 0) && modelT0 != null) pts.push({ z: 0, t: modelT0 });
+    if (!pts.some(p => p.z === 0) && base != null) pts.push({ z: 0, t: base });
     const f = measuredProfile(pts);
-    return { T0: f(0), at: f, src: 'mjerenje', meas };
+    return { T0: base, at: f, src: 'mjerenje', meas, dsea };
   }
   function publishProfile(modelT0, meas, dsea) {
     KPA.seaProfile = buildProfile(modelT0, meas, dsea);
     document.dispatchEvent(new CustomEvent('kpa:sea'));
   }
   // najnovije mjerenje ispred kluba (upisano u adminu), ako nije starije od 3 dana
+  // temperatura na površini iz mjerenja kluba (najplića točka)
+  const clubSurface = m => m.tocke.slice().sort((a, b) => a.z - b.z)[0];
   async function clubMeasurement() {
     try {
       let list = await (await fetch(BASE + 'data/mjerenja.json', { cache: 'no-cache' })).json();
@@ -162,13 +163,16 @@
     publishProfile(d.m.sea_surface_temperature, meas, dsea);
     const sp = KPA.seaProfile, sst = sp.T0, wv = d.m.wave_height, wi = wind(d.w.wind_speed_10m, d.w.wind_direction_10m);
     const airT = dair ? dair.t : d.w.temperature_2m;
-    if (pill && sst != null) { pill.querySelector('b').textContent = `${nf(sst)} °C`; pill.hidden = false; pill.title = sp.src === 'mjerenje' ? `Izmjereno ispred kluba ${fmtWhen(sp.meas.vrijeme)}` : sp.src === 'dhmz' ? `DHMZ postaja Opatija, mjereno u ${hhmm(sp.dsea.at)}` : `Temperatura mora kod Rijeke (model), ${d.m.time.slice(11)} h`; }
+    const seaSrc = dsea ? `DHMZ Opatija, mjereno u ${hhmm(dsea.at)}` : `model za otvoreno more, ${d.m.time.slice(11)} h`;
+    if (pill && sst != null) { pill.querySelector('b').textContent = `${nf(sst)} °C`; pill.hidden = false; pill.title = `More: ${seaSrc}` + (meas ? ` · ispred kluba ${nf(clubSurface(meas).t)} °C (${fmtWhen(meas.vrijeme)})` : ''); }
     if (bar) {
       bar.querySelector('[data-c="air"]').textContent = `${nf(airT)} °C`;
-      bar.title = `Zrak: ${dair ? 'DHMZ Rijeka ' + hhmm(dair.at) : 'model'} · More: ${sp.src === 'mjerenje' ? 'mjerenje kluba' : sp.src === 'dhmz' ? 'DHMZ Opatija ' + hhmm(sp.dsea.at) : 'model'} · vjetar i valovi: Open-Meteo`;
+      bar.title = `Zrak: ${dair ? 'DHMZ Rijeka ' + hhmm(dair.at) : 'model'} · More: ${seaSrc}${meas ? ' · Klub: izmjereno ispred kluba ' + fmtWhen(meas.vrijeme) : ''} · vjetar i valovi: Open-Meteo`;
       bar.querySelector('[data-c="wind"]').textContent = wi.short;
       bar.querySelector('[data-c="wave"]').textContent = `${nf(wv)} m`;
       bar.querySelector('[data-c="sea"]').textContent = `${nf(sst)} °C`;
+      const club = bar.querySelector('[data-c="club"]');
+      if (club) { club.textContent = meas ? `${nf(clubSurface(meas).t)} °C` : ''; club.parentElement.hidden = !meas; }
       bar.classList.add('is-live');
     }
   }
@@ -194,21 +198,23 @@
       const dsea = dSea(D, 'Opatija'), dair = dAir(D, 'Rijeka');
       const prof = buildProfile(c.sea_surface_temperature, meas, dsea);
       const T0 = prof.T0;
-      const seaNote = prof.src === 'mjerenje' ? `izmjereno ispred kluba ${fmtWhen(prof.meas.vrijeme)} · model ${nf(c.sea_surface_temperature)} °C`
-        : prof.src === 'dhmz' ? `DHMZ Opatija, mjereno u ${hhmm(dsea.at)} · model ${nf(c.sea_surface_temperature)} °C` : 'model za otvoreno more';
+      const seaNote = dsea ? `DHMZ Opatija (najbliža postaja), mjereno u ${hhmm(dsea.at)}` : 'model za otvoreno more';
+      const cs = meas && clubSurface(meas);
+      const clubBox = meas ? `<div class="cond cond--club"><span>Ispred kluba</span><strong>${nf(cs.t)} °C</strong><small>naše mjerenje ${fmtWhen(meas.vrijeme)}${cs.z ? ` · na ${nf(cs.z, 0)} m` : ''}${meas.tocke.length > 1 ? ` · do ${nf(Math.max(...meas.tocke.map(p => p.z)), 0)} m dubine` : ''}</small></div>` : '';
       const airT = dair ? dair.t : cw.temperature_2m;
       const airNote = dair ? `DHMZ Rijeka u ${hhmm(dair.at)} · ${dair.vrijeme || sky(cw.weather_code)}` : sky(cw.weather_code);
       now.innerHTML = `
         <div class="cond cond--sea"><span>More</span><strong>${nf(T0)} °C</strong><small>${seaNote}</small></div>
+        ${clubBox}
         <div class="cond"><span>Zrak</span><strong>${nf(airT)} °C</strong><small>${airNote}</small></div>
         <div class="cond"><span>Vjetar</span><strong>${nf(cw.wind_speed_10m, 0)} <em>km/h</em></strong><small>${wi.name ? `${wi.strength} ${wi.name} (${wi.dir})` : 'tiho'} · udari ${nf(cw.wind_gusts_10m, 0)} km/h</small></div>
         <div class="cond"><span>Valovi</span><strong>${nf(c.wave_height)} <em>m</em></strong><small>period ${nf(c.wave_period)} s</small></div>
         ${r ? `<div class="cond cond--dive" data-r="${r.k}"><span>Za ronjenje</span><strong>${r.t}</strong><small>orijentacijski, prema valovima i udarima vjetra</small></div>` : ''}`;
       document.querySelector('[data-more-time]').textContent = `Ažurirano ${c.time.slice(11)} h · ${c.time.slice(8, 10)}.${c.time.slice(5, 7)}.${c.time.slice(0, 4)}.`;
-      drawProfile(prof, prof.src === 'mjerenje' ? (dsea ? dsea.t : c.sea_surface_temperature) : prof.T0);
+      drawProfile(prof, prof.T0);
       const pn = document.querySelector('[data-profile-note]');
       if (pn) pn.textContent = prof.src === 'mjerenje' ? `Narančaste točke su mjerenje ispred kluba (${fmtWhen(prof.meas.vrijeme)}), između njih vrijednosti su izračunate. Isprekidana linija je procjena.`
-        : prof.src === 'dhmz' ? `Površina: DHMZ mjerenje u Opatiji (${hhmm(dsea.at)}). Ispod površine je procjena prema sezonskom profilu. Isti izračun vidiš uz dubinomjer.`
+        : prof.src === 'dhmz' ? `Površina: DHMZ mjerenje u Opatiji (${hhmm(prof.dsea.at)}). Ispod površine je procjena prema sezonskom profilu. Isti izračun vidiš uz dubinomjer.`
         : 'Orijentacijska procjena s interneta, ne mjerenje. Isti izračun vidiš uz dubinomjer dok se spuštaš niz stranicu.';
       const days = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub'];
       const fc = document.querySelector('[data-more-forecast]');

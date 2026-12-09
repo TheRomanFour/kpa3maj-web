@@ -743,3 +743,9 @@ i[data-r]{font-style:normal;font:700 .78rem var(--f-display);padding:.25rem .55r
 @media (max-width:360px){.cond-bar__live{display:none}}
 
 .coast sup{font:700 .58rem var(--f-display);color:var(--muted);letter-spacing:.02em;margin-left:.15rem;vertical-align:super}
+
+/* mjerenje ispred kluba (prikazuje se samo ako nije starije od 3 dana) */
+.cond-bar__club b{color:#FFD9BD}
+.cond--club{border-color:color-mix(in srgb,var(--bova) 45%,var(--line));background:color-mix(in srgb,var(--bova) 9%,var(--surface))}
+.cond--club strong{color:var(--accent-text,var(--bova-ink))}
+@media (max-width:760px){.cond-bar:has(.cond-bar__club:not([hidden])) .cond-bar__live{display:none}}

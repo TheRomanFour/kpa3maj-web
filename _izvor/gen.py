@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 SITE = os.environ.get('SITE', os.path.join(os.path.dirname(__file__), '..'))
 OLD = os.environ.get('OLD', os.path.join(os.path.dirname(__file__), 'stara-stranica'))
-VERSION = '23'
+VERSION = '24'
 # Brojevi telefona privremeno skriveni (originali u brojevi-telefona-original.json, izvan repozitorija)
 TEL_DEZURSTVA = '09X XXX XXXX'
 # javna adresa stranice (za Facebook/WhatsApp preglede i Google) – mijenja se u data/admin.json "adresa"
@@ -137,7 +137,7 @@ home = f'''
   <canvas aria-hidden="true"></canvas>
   <div class="wrap cond-wrap"><a class="cond-bar" href="more.html" data-conditions aria-label="Stanje mora i vremena u Rijeci uživo">
     <span class="cond-bar__live"><i aria-hidden="true"></i>Rijeka uživo</span>
-    <span>Zrak <b data-c="air">…</b></span><span class="cb-extra">Vjetar <b data-c="wind">…</b></span><span class="cb-extra">Valovi <b data-c="wave">…</b></span><span class="cond-bar__sea">More <b data-c="sea">…</b></span><span class="cond-bar__more" aria-hidden="true">više<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    <span>Zrak <b data-c="air">…</b></span><span class="cb-extra">Vjetar <b data-c="wind">…</b></span><span class="cb-extra">Valovi <b data-c="wave">…</b></span><span class="cond-bar__sea">More <b data-c="sea">…</b></span><span class="cond-bar__club" hidden>Klub <b data-c="club">…</b></span><span class="cond-bar__more" aria-hidden="true">više<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
   </a></div>
   <div class="wrap hero__body">
     <h1><span class="l">Zaroni</span><span class="l">s nama</span><span class="l">u Kvarner.</span></h1>

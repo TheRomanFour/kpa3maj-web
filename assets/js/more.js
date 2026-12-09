@@ -17,7 +17,10 @@
     { name: 'Dubrovnik', lat: 42.64, lon: 18.11, air: 'Dubrovnik', sea: 'Dubrovnik' }
   ];
   // DHMZ mjerenja – svakih 30 min ih GitHub Action sprema u granu "podaci"
-  const DHMZ_URL = window.KPA_DHMZ || 'https://raw.githubusercontent.com/TheRomanFour/kpa3maj-web/podaci/dhmz.json';
+  // DHMZ mjerenja: prvo Cloudflare Worker (uvijek svježe, _izvor/cloudflare-worker-dhmz.js),
+  // a ako ne radi, kopija koju GitHub Action sprema u granu "podaci"
+  const DHMZ_WORKER = window.KPA_DHMZ || '';
+  const DHMZ_GITHUB = 'https://raw.githubusercontent.com/TheRomanFour/kpa3maj-web/podaci/dhmz.json';
   const TZ = 'Europe%2FZagreb';
   const BASE = window.KPA_BASE || '';
   const nf = (v, d = 1) => v == null || isNaN(v) ? '–' : Number(v).toFixed(d).replace('.', ',');
@@ -106,7 +109,9 @@
 
   let dhmzP = null;
   function dhmz() {
-    if (!dhmzP) dhmzP = getJSON(DHMZ_URL, 'kpa-dhmz', 10).catch(() => null);
+    if (!dhmzP) dhmzP = (DHMZ_WORKER ? getJSON(DHMZ_WORKER, 'kpa-dhmz-w', 10) : Promise.reject())
+      .then(d => { if (!d || d.greska || (!d.zrak && !d.more)) throw 0; return d; })
+      .catch(() => getJSON(DHMZ_GITHUB, 'kpa-dhmz', 10)).catch(() => null);
     return dhmzP;
   }
   const dTime = (datum, h) => { const [d, m, y] = String(datum || '').split('.'); return d ? new Date(`${y}-${m}-${d}T${String(h).padStart(2, '0')}:00:00`) : null; };

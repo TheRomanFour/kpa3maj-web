@@ -47,6 +47,7 @@ U formi za vijest napiši par riječi (tko, što, gdje), dodaj fotografije i kli
 ## Stanje mora i temperatura ispred kluba
 
 - **Temperatura zraka i mora: DHMZ mjerenja** (meteo.hr – zrak postaja Rijeka, more postaja Opatija). GitHub Action `.github/workflows/dhmz.yml` svakih 30 minuta preuzme `hrvatska_n.xml` i `more_n.xml` i spremi `dhmz.json` u granu **podaci**; stranica ga čita s raw.githubusercontent.com. Ručno pokretanje: Actions → DHMZ podaci → Run workflow.
+- **Cloudflare Worker** (`_izvor/cloudflare-worker-dhmz.js`) je glavni izvor DHMZ podataka: dohvaća ih kad netko otvori stranicu (pamti 10 min). Njegova adresa je `DHMZ_WORKER` na vrhu `assets/js/more.js`. GitHub Action je samo rezerva – GitHub zakazane poslove pokreće nepouzdano.
 - Vjetar, valovi, prognoza i mjesta bez DHMZ postaje: **Open-Meteo** (besplatno, bez ključa). Ako DHMZ nije dostupan, i temperature dolaze odande.
 - Redoslijed za temperaturu mora: mjerenje kluba (mlađe od 24 h) → DHMZ Opatija → mjerenje kluba (do 3 dana) → model.
 - Temperatura po dubini uz dubinomjer i na stranici More je **procjena**: površina s interneta + sezonski profil Riječkog zaljeva (`assets/js/more.js`).

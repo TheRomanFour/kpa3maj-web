@@ -19,7 +19,7 @@
   // DHMZ mjerenja – svakih 30 min ih GitHub Action sprema u granu "podaci"
   // DHMZ mjerenja: prvo Cloudflare Worker (uvijek svježe, _izvor/cloudflare-worker-dhmz.js),
   // a ako ne radi, kopija koju GitHub Action sprema u granu "podaci"
-  const DHMZ_WORKER = window.KPA_DHMZ || '';
+  const DHMZ_WORKER = window.KPA_DHMZ || 'https://kpa-dhmz.vrsalovic-ivan.workers.dev/';
   const DHMZ_GITHUB = 'https://raw.githubusercontent.com/TheRomanFour/kpa3maj-web/podaci/dhmz.json';
   const TZ = 'Europe%2FZagreb';
   const BASE = window.KPA_BASE || '';

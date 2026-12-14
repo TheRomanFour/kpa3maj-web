@@ -119,6 +119,15 @@
   }
   const dTime = (datum, h) => { const [d, m, y] = String(datum || '').split('.'); return d ? new Date(`${y}-${m}-${d}T${String(h).padStart(2, '0')}:00:00`) : null; };
   // zrak s DHMZ postaje (svježe = do 3 h)
+  // gdje su postaje (za opis izvora); morske postaje nemaju koordinate u DHMZ podacima
+  const PLACE = { 'Rijeka': 'Kozala', 'Rijeka-aerodrom': 'Omišalj, Krk', 'Opatija': 'Opatija' };
+  const SEA_POS = { 'Opatija': [45.337, 14.306] };
+  function km(lat, lon) {
+    if (lat == null || lon == null) return null;
+    const r = Math.PI / 180, a = Math.sin((lat - RIJEKA.lat) * r / 2) ** 2 + Math.cos(lat * r) * Math.cos(RIJEKA.lat * r) * Math.sin((lon - RIJEKA.lon) * r / 2) ** 2;
+    return Math.round(12742 * Math.asin(Math.sqrt(a)));
+  }
+  const where = (name, lat, lon) => { const d = km(lat, lon); return `postaja ${name}${PLACE[name] && PLACE[name] !== name ? ` (${PLACE[name]})` : ''}${d != null ? `, ${d} km od kluba` : ''}`; };
   // zrak: prva postaja s popisa koja ima svježe mjerenje
   function dAir(D, names) {
     for (const n of [].concat(names)) { const r = dAir1(D, n); if (r) return r; }
@@ -129,7 +138,7 @@
     if (!p || p.t == null) return null;
     const at = dTime(z.datum, z.termin);
     if (!at || Date.now() - at > 2 * 36e5) return null;
-    return { t: p.t, at, name, vrijeme: p.vrijeme };
+    return { t: p.t, at, name, vrijeme: p.vrijeme, lat: p.lat, lon: p.lon };
   }
   // more s DHMZ postaje: zadnje mjerenje (svježe = do 12 h)
   function dSea(D, name) {
@@ -217,6 +226,11 @@
         <div class="cond"><span>Vjetar</span><strong>${nf(cw.wind_speed_10m, 0)} <em>km/h</em></strong><small>${wi.name ? `${wi.strength} ${wi.name} (${wi.dir})` : 'tiho'} · udari ${nf(cw.wind_gusts_10m, 0)} km/h</small></div>
         <div class="cond"><span>Valovi</span><strong>${nf(c.wave_height)} <em>m</em></strong><small>period ${nf(c.wave_period)} s</small></div>
         ${r ? `<div class="cond cond--dive" data-r="${r.k}"><span>Za ronjenje</span><strong>${r.t}</strong><small>orijentacijski, prema valovima i udarima vjetra</small></div>` : ''}`;
+      const sp = SEA_POS[dsea ? dsea.name : ''] || [];
+      now.insertAdjacentHTML('beforeend', `<p class="conds__src"><strong>Odakle su podaci:</strong>
+        zrak – ${dair ? `DHMZ, ${where(dair.name, dair.lat, dair.lon)}, mjereno u ${hhmm(dair.at)}` : 'model Open-Meteo za Kantridu (DHMZ trenutno nema svježe mjerenje u blizini)'};
+        more – ${dsea ? `DHMZ, ${where(dsea.name, sp[0], sp[1])}, mjereno u ${hhmm(dsea.at)}` : 'model Open-Meteo za otvoreno more kod Rijeke'};
+        ${meas ? `ispred kluba – naše mjerenje (${fmtWhen(meas.vrijeme)}); ` : ''}vjetar, valovi i prognoza – model Open-Meteo za Kantridu.</p>`);
       document.querySelector('[data-more-time]').textContent = `Ažurirano ${c.time.slice(11)} h · ${c.time.slice(8, 10)}.${c.time.slice(5, 7)}.${c.time.slice(0, 4)}.`;
       drawProfile(prof, prof.T0);
       const pn = document.querySelector('[data-profile-note]');

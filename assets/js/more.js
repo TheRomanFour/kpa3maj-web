@@ -2,19 +2,21 @@
 (function () {
   const RIJEKA = { name: 'Rijeka (Kantrida)', lat: 45.336, lon: 14.375 };
   // air/sea = nazivi DHMZ postaja (zrak: hrvatska_n.xml, more: more_n.xml)
+  // zrak za Rijeku: DHMZ noću (oko 22–05 h) javlja samo nekoliko postaja, pa redom: Rijeka, Opatija, Rijeka-aerodrom (Krk)
+  const AIR_RIJEKA = ['Rijeka', 'Opatija', 'Rijeka-aerodrom'];
   const COAST = [
     { name: 'Umag', lat: 45.43, lon: 13.52 },
-    { name: 'Pula', lat: 44.87, lon: 13.84, air: 'Pula-aerodrom', sea: 'Pula' },
-    { name: 'Rijeka', lat: 45.336, lon: 14.375, air: 'Rijeka', sea: 'Opatija' },
+    { name: 'Pula', lat: 44.87, lon: 13.84, air: ['Pula-aerodrom', 'Pula'], sea: 'Pula' },
+    { name: 'Rijeka', lat: 45.336, lon: 14.375, air: AIR_RIJEKA, sea: 'Opatija' },
     { name: 'Krk', lat: 45.02, lon: 14.57, air: 'Malinska', sea: 'Malinska' },
     { name: 'Mali Lošinj', lat: 44.53, lon: 14.47, air: 'Mali Lošinj', sea: 'Mali Losinj' },
     { name: 'Rab', lat: 44.76, lon: 14.76, air: 'Rab', sea: 'Rab' },
-    { name: 'Zadar', lat: 44.12, lon: 15.22, air: 'Zadar', sea: 'Zadar' },
+    { name: 'Zadar', lat: 44.12, lon: 15.22, air: ['Zadar', 'Zadar-aerodrom'], sea: 'Zadar' },
     { name: 'Šibenik', lat: 43.73, lon: 15.89, air: 'Šibenik', sea: 'Šibenik' },
-    { name: 'Split', lat: 43.51, lon: 16.44, air: 'Split-Marjan', sea: 'Split' },
+    { name: 'Split', lat: 43.51, lon: 16.44, air: ['Split-Marjan', 'Split-aerodrom'], sea: 'Split' },
     { name: 'Hvar', lat: 43.17, lon: 16.44, air: 'Hvar' },
     { name: 'Korčula', lat: 42.96, lon: 17.14 },
-    { name: 'Dubrovnik', lat: 42.64, lon: 18.11, air: 'Dubrovnik', sea: 'Dubrovnik' }
+    { name: 'Dubrovnik', lat: 42.64, lon: 18.11, air: ['Dubrovnik', 'Dubrovnik-aerodrom'], sea: 'Dubrovnik' }
   ];
   // DHMZ mjerenja – svakih 30 min ih GitHub Action sprema u granu "podaci"
   // DHMZ mjerenja: prvo Cloudflare Worker (uvijek svježe, _izvor/cloudflare-worker-dhmz.js),
@@ -117,7 +119,12 @@
   }
   const dTime = (datum, h) => { const [d, m, y] = String(datum || '').split('.'); return d ? new Date(`${y}-${m}-${d}T${String(h).padStart(2, '0')}:00:00`) : null; };
   // zrak s DHMZ postaje (svježe = do 3 h)
-  function dAir(D, name) {
+  // zrak: prva postaja s popisa koja ima svježe mjerenje
+  function dAir(D, names) {
+    for (const n of [].concat(names)) { const r = dAir1(D, n); if (r) return r; }
+    return null;
+  }
+  function dAir1(D, name) {
     const z = D && D.zrak, p = z && z.postaje && z.postaje[name];
     if (!p || p.t == null) return null;
     const at = dTime(z.datum, z.termin);
@@ -159,7 +166,7 @@
     let d;
     try { d = await rijekaNow(); } catch (e) { if (bar) bar.hidden = true; if (pill) pill.hidden = true; return; }
     const [meas, D] = await Promise.all([clubMeasurement(), dhmz()]);
-    const dsea = dSea(D, 'Opatija'), dair = dAir(D, 'Rijeka');
+    const dsea = dSea(D, 'Opatija'), dair = dAir(D, AIR_RIJEKA);
     publishProfile(d.m.sea_surface_temperature, meas, dsea);
     const sp = KPA.seaProfile, sst = sp.T0, wv = d.m.wave_height, wi = wind(d.w.wind_speed_10m, d.w.wind_direction_10m);
     const airT = dair ? dair.t : d.w.temperature_2m;
@@ -167,7 +174,7 @@
     if (pill && sst != null) { pill.querySelector('b').textContent = `${nf(sst)} °C`; pill.hidden = false; pill.title = `More: ${seaSrc}` + (meas ? ` · ispred kluba ${nf(clubSurface(meas).t)} °C (${fmtWhen(meas.vrijeme)})` : ''); }
     if (bar) {
       bar.querySelector('[data-c="air"]').textContent = `${nf(airT)} °C`;
-      bar.title = `Zrak: ${dair ? 'DHMZ Rijeka ' + hhmm(dair.at) : 'model'} · More: ${seaSrc}${meas ? ' · Klub: izmjereno ispred kluba ' + fmtWhen(meas.vrijeme) : ''} · vjetar i valovi: Open-Meteo`;
+      bar.title = `Zrak: ${dair ? 'DHMZ ' + dair.name + ' ' + hhmm(dair.at) : 'model'} · More: ${seaSrc}${meas ? ' · Klub: izmjereno ispred kluba ' + fmtWhen(meas.vrijeme) : ''} · vjetar i valovi: Open-Meteo`;
       bar.querySelector('[data-c="wind"]').textContent = wi.short;
       bar.querySelector('[data-c="wave"]').textContent = `${nf(wv)} m`;
       bar.querySelector('[data-c="sea"]').textContent = `${nf(sst)} °C`;
@@ -195,14 +202,14 @@
       } catch (e) {}
       const c = m.current, cw = w.current, wi = wind(cw.wind_speed_10m, cw.wind_direction_10m), r = diveRating(c.wave_height, cw.wind_gusts_10m);
       const [meas, D] = await Promise.all([clubMeasurement(), dhmz()]);
-      const dsea = dSea(D, 'Opatija'), dair = dAir(D, 'Rijeka');
+      const dsea = dSea(D, 'Opatija'), dair = dAir(D, AIR_RIJEKA);
       const prof = buildProfile(c.sea_surface_temperature, meas, dsea);
       const T0 = prof.T0;
       const seaNote = dsea ? `DHMZ Opatija (najbliža postaja), mjereno u ${hhmm(dsea.at)}` : 'model za otvoreno more';
       const cs = meas && clubSurface(meas);
       const clubBox = meas ? `<div class="cond cond--club"><span>Ispred kluba</span><strong>${nf(cs.t)} °C</strong><small>naše mjerenje ${fmtWhen(meas.vrijeme)}${cs.z ? ` · na ${nf(cs.z, 0)} m` : ''}${meas.tocke.length > 1 ? ` · do ${nf(Math.max(...meas.tocke.map(p => p.z)), 0)} m dubine` : ''}</small></div>` : '';
       const airT = dair ? dair.t : cw.temperature_2m;
-      const airNote = dair ? `DHMZ Rijeka u ${hhmm(dair.at)} · ${dair.vrijeme || sky(cw.weather_code)}` : sky(cw.weather_code);
+      const airNote = dair ? `DHMZ ${dair.name}${dair.name === 'Rijeka-aerodrom' ? ' (Krk)' : ''} u ${hhmm(dair.at)} · ${dair.vrijeme && dair.vrijeme !== '-' ? dair.vrijeme : sky(cw.weather_code)}` : sky(cw.weather_code);
       now.innerHTML = `
         <div class="cond cond--sea"><span>More</span><strong>${nf(T0)} °C</strong><small>${seaNote}</small></div>
         ${clubBox}

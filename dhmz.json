@@ -1,0 +1,483 @@
+{
+ "dohvaceno": "2026-12-26T15:13:42+00:00",
+ "izvor": "DHMZ – meteo.hr",
+ "zrak": {
+  "datum": "26.12.2026",
+  "termin": "16",
+  "postaje": {
+   "RC Bilogora": {
+    "lat": 45.884,
+    "lon": 17.2,
+    "t": 5.0,
+    "vlaga": 80.0,
+    "tlak": 1031.3,
+    "vjetar_smjer": "NW",
+    "vjetar_ms": 3.3,
+    "vrijeme": "pretežno oblačno"
+   },
+   "Dubrovnik-aerodrom": {
+    "lat": 42.563,
+    "lon": 18.27,
+    "t": 11.5,
+    "vlaga": 33.0,
+    "tlak": 1022.8,
+    "vjetar_smjer": "NE",
+    "vjetar_ms": 10.0,
+    "vrijeme": "vedro, vjetrovito"
+   },
+   "RC Gorice (kod Nove Gradiške)": {
+    "lat": 45.224,
+    "lon": 17.278,
+    "t": 6.9,
+    "vlaga": 77.0,
+    "tlak": 1030.2,
+    "vjetar_smjer": "W",
+    "vjetar_ms": 3.0,
+    "vrijeme": "umjereno oblačno"
+   },
+   "RC Osijek-Čepin": {
+    "lat": 45.503,
+    "lon": 18.561,
+    "t": 6.9,
+    "vlaga": 81.0,
+    "tlak": 1030.6,
+    "vjetar_smjer": "SW",
+    "vjetar_ms": 1.8,
+    "vrijeme": "pretežno oblačno"
+   },
+   "Osijek-aerodrom": {
+    "lat": 45.468,
+    "lon": 18.806,
+    "t": 6.2,
+    "vlaga": 85.0,
+    "tlak": 1030.8,
+    "vjetar_smjer": "W",
+    "vjetar_ms": 2.0,
+    "vrijeme": "vedro"
+   },
+   "Palagruža": {
+    "lat": 42.393,
+    "lon": 16.255,
+    "t": 12.8,
+    "vlaga": 59.0,
+    "tlak": 1025.2,
+    "vjetar_smjer": "N",
+    "vjetar_ms": null,
+    "vrijeme": "vedro"
+   },
+   "Pula-aerodrom": {
+    "lat": 44.896,
+    "lon": 13.932,
+    "t": 11.8,
+    "vlaga": 65.0,
+    "tlak": 1028.4,
+    "vjetar_smjer": "C",
+    "vjetar_ms": 0.0,
+    "vrijeme": "vedro"
+   },
+   "RC Puntijarka": {
+    "lat": 45.908,
+    "lon": 15.968,
+    "t": 1.0,
+    "vlaga": 99.0,
+    "tlak": null,
+    "vjetar_smjer": "NW",
+    "vjetar_ms": 2.5,
+    "vrijeme": "magla"
+   },
+   "Rijeka-aerodrom": {
+    "lat": 45.224,
+    "lon": 14.582,
+    "t": 11.1,
+    "vlaga": 55.0,
+    "tlak": 1028.3,
+    "vjetar_smjer": "N",
+    "vjetar_ms": 6.0,
+    "vrijeme": "vedro"
+   },
+   "Slavonski Brod": {
+    "lat": 45.159,
+    "lon": 17.995,
+    "t": 7.5,
+    "vlaga": 79.0,
+    "tlak": 1030.0,
+    "vjetar_smjer": "W",
+    "vjetar_ms": 2.0,
+    "vrijeme": "pretežno oblačno"
+   },
+   "Split-Marjan": {
+    "lat": 43.508,
+    "lon": 16.426,
+    "t": 10.8,
+    "vlaga": 43.0,
+    "tlak": 1025.1,
+    "vjetar_smjer": "NE",
+    "vjetar_ms": 8.0,
+    "vrijeme": "vedro, vjetrovito"
+   },
+   "Split-aerodrom": {
+    "lat": 43.539,
+    "lon": 16.301,
+    "t": 11.6,
+    "vlaga": 40.0,
+    "tlak": 1025.8,
+    "vjetar_smjer": "NE",
+    "vjetar_ms": 6.0,
+    "vrijeme": "vedro"
+   },
+   "Varaždin": {
+    "lat": 46.283,
+    "lon": 16.364,
+    "t": 6.1,
+    "vlaga": 83.0,
+    "tlak": 1031.1,
+    "vjetar_smjer": "S",
+    "vjetar_ms": 1.0,
+    "vrijeme": "potpuno oblačno"
+   },
+   "Zadar-aerodrom": {
+    "lat": 44.097,
+    "lon": 15.363,
+    "t": 12.1,
+    "vlaga": 46.0,
+    "tlak": 1027.2,
+    "vjetar_smjer": "W",
+    "vjetar_ms": 1.0,
+    "vrijeme": "vedro"
+   },
+   "Zagreb-Maksimir": {
+    "lat": 45.822,
+    "lon": 16.034,
+    "t": 7.2,
+    "vlaga": 73.0,
+    "tlak": 1031.3,
+    "vjetar_smjer": "SW",
+    "vjetar_ms": 1.7,
+    "vrijeme": "potpuno oblačno"
+   },
+   "Zagreb-aerodrom": {
+    "lat": 45.729,
+    "lon": 16.054,
+    "t": 6.3,
+    "vlaga": 82.0,
+    "tlak": 1031.9,
+    "vjetar_smjer": "SW",
+    "vjetar_ms": 1.0,
+    "vrijeme": "potpuno oblačno"
+   }
+  }
+ },
+ "more": {
+  "datum": "26.12.2026",
+  "termini": [
+   "06",
+   "07",
+   "10",
+   "13",
+   "14",
+   "16"
+  ],
+  "postaje": {
+   "Božava": {
+    "autom": false,
+    "mjerenja": [
+     {
+      "h": "07",
+      "t": 13.2
+     },
+     {
+      "h": "13",
+      "t": 13.3
+     }
+    ]
+   },
+   "Crikvenica": {
+    "autom": true,
+    "mjerenja": []
+   },
+   "Dubrovnik": {
+    "autom": true,
+    "mjerenja": [
+     {
+      "h": "06",
+      "t": 15.5
+     },
+     {
+      "h": "07",
+      "t": 15.8
+     },
+     {
+      "h": "10",
+      "t": 16.1
+     },
+     {
+      "h": "13",
+      "t": 16.0
+     },
+     {
+      "h": "14",
+      "t": 16.1
+     }
+    ]
+   },
+   "Hvar": {
+    "autom": false,
+    "mjerenja": [
+     {
+      "h": "07",
+      "t": 15.7
+     },
+     {
+      "h": "14",
+      "t": 15.9
+     }
+    ]
+   },
+   "Komiža": {
+    "autom": false,
+    "mjerenja": [
+     {
+      "h": "07",
+      "t": 15.6
+     },
+     {
+      "h": "13",
+      "t": 15.8
+     },
+     {
+      "h": "14",
+      "t": 15.8
+     }
+    ]
+   },
+   "Mali Losinj": {
+    "autom": true,
+    "mjerenja": [
+     {
+      "h": "06",
+      "t": 14.3
+     },
+     {
+      "h": "07",
+      "t": 14.3
+     },
+     {
+      "h": "10",
+      "t": 14.2
+     },
+     {
+      "h": "13",
+      "t": 14.4
+     },
+     {
+      "h": "14",
+      "t": 14.4
+     }
+    ]
+   },
+   "Malinska": {
+    "autom": true,
+    "mjerenja": [
+     {
+      "h": "06",
+      "t": 12.6
+     },
+     {
+      "h": "07",
+      "t": 12.5
+     },
+     {
+      "h": "10",
+      "t": 12.6
+     },
+     {
+      "h": "13",
+      "t": 13.1
+     },
+     {
+      "h": "14",
+      "t": 13.2
+     }
+    ]
+   },
+   "Mljet-Malo jezero": {
+    "autom": true,
+    "mjerenja": [
+     {
+      "h": "06",
+      "t": 12.2
+     },
+     {
+      "h": "07",
+      "t": 12.2
+     },
+     {
+      "h": "10",
+      "t": 12.1
+     },
+     {
+      "h": "13",
+      "t": 12.1
+     },
+     {
+      "h": "14",
+      "t": 12.1
+     }
+    ]
+   },
+   "Mljet-Veliko jezero": {
+    "autom": true,
+    "mjerenja": [
+     {
+      "h": "06",
+      "t": 13.6
+     },
+     {
+      "h": "07",
+      "t": 13.7
+     },
+     {
+      "h": "10",
+      "t": 13.7
+     },
+     {
+      "h": "13",
+      "t": 13.7
+     },
+     {
+      "h": "14",
+      "t": 13.7
+     }
+    ]
+   },
+   "Mljet-otvoreno more": {
+    "autom": true,
+    "mjerenja": [
+     {
+      "h": "06",
+      "t": 15.1
+     },
+     {
+      "h": "07",
+      "t": 15.0
+     },
+     {
+      "h": "10",
+      "t": 15.0
+     },
+     {
+      "h": "13",
+      "t": 15.1
+     },
+     {
+      "h": "14",
+      "t": 15.1
+     }
+    ]
+   },
+   "Opatija": {
+    "autom": true,
+    "mjerenja": [
+     {
+      "h": "06",
+      "t": 12.2
+     },
+     {
+      "h": "07",
+      "t": 12.2
+     },
+     {
+      "h": "10",
+      "t": 11.9
+     },
+     {
+      "h": "13",
+      "t": 12.1
+     },
+     {
+      "h": "14",
+      "t": 12.1
+     }
+    ]
+   },
+   "Pula": {
+    "autom": false,
+    "mjerenja": [
+     {
+      "h": "07",
+      "t": 12.0
+     }
+    ]
+   },
+   "Rab": {
+    "autom": false,
+    "mjerenja": [
+     {
+      "h": "07",
+      "t": 13.5
+     },
+     {
+      "h": "14",
+      "t": 14.0
+     }
+    ]
+   },
+   "Rovinj-Sv.Ivan n/p": {
+    "autom": false,
+    "mjerenja": [
+     {
+      "h": "07",
+      "t": 12.3
+     }
+    ]
+   },
+   "Split": {
+    "autom": false,
+    "mjerenja": [
+     {
+      "h": "07",
+      "t": 14.0
+     },
+     {
+      "h": "13",
+      "t": 14.0
+     }
+    ]
+   },
+   "Šibenik": {
+    "autom": false,
+    "mjerenja": [
+     {
+      "h": "14",
+      "t": 15.0
+     }
+    ]
+   },
+   "Zadar": {
+    "autom": true,
+    "mjerenja": [
+     {
+      "h": "06",
+      "t": 13.7
+     },
+     {
+      "h": "07",
+      "t": 13.7
+     },
+     {
+      "h": "10",
+      "t": 13.3
+     },
+     {
+      "h": "13",
+      "t": 13.7
+     },
+     {
+      "h": "14",
+      "t": 13.6
+     }
+    ]
+   }
+  }
+ }
+}
